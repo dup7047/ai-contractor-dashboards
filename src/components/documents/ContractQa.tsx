@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { SecondaryButton, SolidButton } from "@/components/ui/PrimaryAction";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { inputClass, Field } from "@/components/ui/Field";
 import { QA_SUGGESTIONS } from "@/lib/contractQa";
 import type { QaAnswer } from "@/state/types";
@@ -38,7 +37,7 @@ export function ContractQa({ history, onAsk }: { history: { question: string; an
                 {latest.answer.citations.map((c) => <li key={c.clauseId}>§{c.clauseId}: “{c.quote}”</li>)}
               </ul>
             )}
-            <div className="mt-2"><SimulatedBadge /></div>
+
           </div>
         ) : (
           <p className="text-muted">Answers are built only from clause text, with citations.</p>

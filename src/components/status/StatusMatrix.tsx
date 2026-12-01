@@ -7,7 +7,7 @@ export function StatusMatrix() {
     <>
       <ul className="rounded-2xl border border-border bg-card p-4 text-sm shadow-card">
         <li><strong>Live</strong>: works fully in the browser.</li>
-        <li><strong>Simulated</strong>: deterministic rules or a script stand in for AI or an integration.</li>
+        <li><strong>Simulated</strong>: simulated rules or a script stand in for AI or an integration.</li>
         <li><strong>Future</strong>: not built in this demo.</li>
       </ul>
       <ScrollRegion label="Feature status matrix">

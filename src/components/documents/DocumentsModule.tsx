@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { moduleByKey } from "@/data/modules";
 import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { agreementsByProject } from "@/data/agreement";
 import { buildRiskRegister, extractFindings, findMissingFacts, parseAgreement, recommendedActions, clauseDomId } from "@/lib/contract";
@@ -150,7 +149,7 @@ export function DocumentsModule() {
           </div>
         ))}
       </div>
-      <PrimaryAction onClick={analyze} disabled={stage !== null}>Analyze agreement</PrimaryAction>
+      <PrimaryAction onClick={analyze} disabled={stage !== null} className="!w-auto self-start !px-5 !py-2.5 !text-sm">Analyze agreement</PrimaryAction>
       <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_320px]">
         <Card title="Documents" className="lg:row-span-1">
           <SourcePicker
@@ -191,8 +190,8 @@ export function DocumentsModule() {
           </div>
           <DocumentViewer parsed={parsed} title={title} activeClauseId={docs.activeClauseId} marks={marks} />
         </section>
-        <Card title="Insights" id="doc-insights" className="lg:col-span-2 xl:col-span-1" actions={<span className="rounded-full border border-teal-700 bg-teal-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-teal-800">SIMULATED</span>}>
-          <div data-testid="panel-findings" className="mb-3 rounded-xl border border-teal-700/30 bg-teal-50 p-3 text-xs text-ink"><div className="mb-1"><SimulatedBadge /></div><p>Review delay exposure and create draft notice reminder.</p></div>
+        <Card title="Insights" id="doc-insights" className="lg:col-span-2 xl:col-span-1" >
+          <div data-testid="panel-findings" className="mb-3 rounded-xl border border-teal-700/30 bg-teal-50 p-3 text-xs text-ink"><p>Review delay exposure and create draft notice reminder.</p></div>
           <InsightsPanel findings={findings} counts={counts} facts={facts} onSource={showSource} />
         </Card>
       </div>

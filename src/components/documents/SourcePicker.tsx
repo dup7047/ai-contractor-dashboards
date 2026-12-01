@@ -68,7 +68,7 @@ export function SourcePicker({ source, sampleName, sampleText, uploadName, uploa
           <li key={f.key} className={`flex items-center gap-2 rounded-xl border bg-white p-2 shadow-sm transition-shadow hover:shadow-md ${f.active ? "border-teal-700 ring-1 ring-teal-700/30" : "border-[#e5e7eb]"}`}>
             {f.key === "sample" ? (
               <button type="button" data-testid="doc-open-sample" aria-pressed={f.active} onClick={onSample} className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left">
-                <FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600">Sample (fictional, text copy) · <span className="tabular-nums">{kb(bytes(f.text))}</span></span></span>
+                <FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600">Sample agreement (fictional) · <span className="tabular-nums">{kb(bytes(f.text))}</span></span></span>
               </button>
             ) : (
               <span className="flex min-w-0 flex-1 items-center gap-2"><FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600 tabular-nums">{kb(bytes(f.text))}</span></span></span>

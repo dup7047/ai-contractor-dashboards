@@ -4,7 +4,6 @@ import { useState } from "react";
 import { SecondaryButton, SolidButton } from "@/components/ui/PrimaryAction";
 import { FINISH_LABELS } from "@/data/rates";
 import { extractScope, type ExtractedScope } from "@/lib/scopeExtract";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 
 export function ScopeExtractor({ onApply, sample }: { onApply: (s: ExtractedScope) => void; sample: string }) {
   const [text, setText] = useState("");
@@ -27,7 +26,6 @@ export function ScopeExtractor({ onApply, sample }: { onApply: (s: ExtractedScop
         <div aria-live="polite">
           {out && (
             <div data-testid="scope-extracted" className="rounded-lg border border-border bg-surface p-3 text-sm">
-              <SimulatedBadge />
               <dl className="mt-2 grid grid-cols-[8rem_1fr] gap-1">
                 <dt className="font-semibold">Square footage</dt>
                 <dd>{out.sqft ? `${out.sqft.toLocaleString("en-US")} sq. ft.` : "Unknown"}</dd>

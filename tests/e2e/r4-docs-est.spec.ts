@@ -84,3 +84,32 @@ test.describe("R4 docs + estimation", () => {
     await expect(page.getByRole("region", { name: "Supplier quote comparison" }).locator("h2")).toContainText(/premium/i);
   });
 });
+
+test.describe("R4 design G/A/D", () => {
+  for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    test(`estimation money inputs show $ and step at ${vp.width}`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto("/ai-solutions/estimation");
+      const mat = page.getByTestId("est-summary-materials-input");
+      await expect(mat).toHaveValue(/^\$[\d,]+$/);
+      await expect(mat).toHaveAttribute("title", "Step $1,000");
+      const before = Number((await mat.inputValue()).replace(/[$,]/g, ""));
+      await page.getByTestId("est-summary-materials-inc").click();
+      await expect(mat).toHaveValue("$" + (before + 1000).toLocaleString("en-US"));
+      await mat.fill("$210,000");
+      await expect(mat).toHaveValue("$210,000");
+    });
+  }
+
+  test("docs flag count is labeled; no 'deterministic'; few repeated chips", async ({ page }) => {
+    await page.goto(DOCS);
+    await expect(page.getByText(/\d+ contract clause flags/)).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(/deterministic/i);
+    expect(await page.getByTestId("simulated-badge").count()).toBeLessThanOrEqual(1);
+    await page.goto("/ai-solutions/estimation");
+    await expect(page.locator("body")).not.toContainText(/deterministic/i);
+    expect(await page.getByTestId("simulated-badge").count()).toBeLessThanOrEqual(1);
+    await page.goto("/roi-calculator");
+    await expect(page.locator("body")).not.toContainText(/deterministic/i);
+  });
+});

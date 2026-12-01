@@ -1,6 +1,5 @@
 import { ApprovalBar } from "@/components/ui/ApprovalBar";
 import { SecondaryButton } from "@/components/ui/PrimaryAction";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { addBusinessDays, DEMO_TODAY, formatDate } from "@/lib/demoDate";
 
 export function NoticeDraft({ status, available, onDraft, onApprove, onDiscard, days, onDays }: { status: "none" | "draft" | "approved" | "discarded"; available: boolean; onDraft: () => void; onApprove: () => void; onDiscard: () => void; days: number; onDays: (n: number) => void }) {
@@ -21,7 +20,7 @@ export function NoticeDraft({ status, available, onDraft, onApprove, onDiscard, 
       </div>
       {(status === "draft" || status === "approved" || status === "discarded") && (
         <section aria-label="Notice reminder draft" className="rounded-lg border border-border bg-card p-3">
-          <div className="mb-2 flex flex-wrap items-center gap-2"><SimulatedBadge /><span className="rounded-full border border-amber-700 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">Draft only, not sent</span></div>
+          <div className="mb-2 flex flex-wrap items-center gap-2"></div>
           <div data-testid="notice-draft" className="rounded-lg border border-border bg-surface p-3 text-sm">
             <p className="font-semibold">Reminder: change-order notice window</p>
             <p className="mt-1">
