@@ -5,10 +5,10 @@ import { moduleByKey } from "@/data/modules";
 import { NextStepLink } from "@/components/ui/NextStepLink";
 import { Panel } from "@/components/ui/Panel";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { CalcIcon, ChartIcon, ListIcon } from "./icons";
 import "./estimation.css";
 import { sampleScopes } from "@/data/sampleScope";
+import { FINISH_LABELS } from "@/data/rates";
 import { projectById, projectTypeById } from "@/data/projects";
 import { quotesByProject, quotePackageByProject } from "@/data/quotes";
 import type { CostLine, Finish } from "@/data/types";
@@ -97,7 +97,7 @@ export function EstimationModule() {
                 <dt className="text-muted">{k}</dt>
                 <dd className="font-semibold tabular-nums text-ink">
                   <span className="sr-only">{formatCurrency(est.lines[l])}</span>
-                  <Stepper id={`est-summary-${k.toLowerCase()}`} label={`${k} cost`} value={est.lines[l]} step={1000} onChange={(v) => patch({ overrides: { ...e.overrides, [l]: v } })} width="w-28" />
+                  <Stepper id={`est-summary-${k.toLowerCase()}`} label={`${k} cost`} value={est.lines[l]} step={1000} currency onChange={(v) => patch({ overrides: { ...e.overrides, [l]: v } })} width="w-28" />
                 </dd>
               </div>
             ))}
@@ -124,7 +124,6 @@ export function EstimationModule() {
         </div>
         </Panel>
         <Panel title="AI findings" testId="panel-findings" live>
-          <div className="mb-3"><SimulatedBadge /></div>
           <div className="space-y-3 text-sm">
             <section aria-label="Line-item risks" className="space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-wide text-slate-600">Line-item risks</h3>
@@ -176,7 +175,7 @@ export function EstimationModule() {
          patch({ overrides: next });
        }}
      />
-      <QuoteComparison cmp={cmp} packageName={quotePackageByProject[id]} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
+      <QuoteComparison cmp={cmp} packageName={quotePackageByProject[id].replace(/\((premium|standard|luxury), /i, `(${FINISH_LABELS[e.finish].toLowerCase()}, `)} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
       <ScopeExtractor
         key={id}
         sample={sampleScopes[id]}

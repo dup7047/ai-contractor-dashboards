@@ -4,6 +4,7 @@ import * as Select from "@radix-ui/react-select";
 import { usePathname } from "next/navigation";
 import { projects } from "@/data/projects";
 import { useDemo } from "@/state/DemoStateProvider";
+import { select } from "@/lib/demoStore";
 import type { ProjectId } from "@/state/types";
 import { isProjectScoped, PROJECT_NOTE } from "./projectScope";
 import "./projectSelector.css";
@@ -43,11 +44,11 @@ export function ProjectSelector() {
           <span className="ps-label max-sm:hidden">Active project</span>
           <Select.Value>
             <span className="flex min-w-0 items-center gap-2 overflow-hidden">
-              <span data-testid="active-project-label" className="ps-name truncate">
-                {active.name}
-                <span className="ps-id max-sm:sr-only"> · {active.id}</span>
+              <span data-testid="active-project-label" className="ps-label-row">
+                <span className="ps-name">{active.name}</span>
+                <span className="ps-id">{active.id}</span>
               </span>
-              <span aria-hidden="true" className={dotClass(active.risk)} />
+              <span className={dotClass(active.risk)} title={RISK_TEXT[active.risk]} aria-label={RISK_TEXT[active.risk]} />
             </span>
           </Select.Value>
           <Select.Icon className="ps-icon"><Chevron /></Select.Icon>
@@ -58,7 +59,7 @@ export function ProjectSelector() {
               {options.map((p) => (
                 <Select.Item key={p.id} value={p.id} className="ps-item" data-testid={`project-option-${p.id}`}>
                   <span className="ps-item-top">
-                    <span aria-hidden="true" className={dotClass(p.risk)} />
+                    <span className={dotClass(p.risk)} title={RISK_TEXT[p.risk]} aria-label={RISK_TEXT[p.risk]} />
                     <Select.ItemText>
                       <span className="ps-item-name">{p.name}</span>
                       <span className="ps-item-id">{p.id}</span>
@@ -66,7 +67,7 @@ export function ProjectSelector() {
                   </span>
                   <span className="ps-item-meta">
                     <span>{p.sqft.toLocaleString("en-US")} sf</span>
-                    <span>{p.percentComplete}% complete</span>
+                    <span>{select.overallProgress(state, p.id)}% complete</span>
                     <span>{p.phase}</span>
                     <span>{RISK_TEXT[p.risk]}</span>
                   </span>

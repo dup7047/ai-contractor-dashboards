@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { moduleByKey } from "@/data/modules";
 import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { agreementsByProject } from "@/data/agreement";
 import { buildRiskRegister, extractFindings, findMissingFacts, parseAgreement, recommendedActions, clauseDomId } from "@/lib/contract";
@@ -65,6 +64,7 @@ export function DocumentsModule() {
     const pick = parsed.sections.filter((x) => x.n === 8 || x.n === 12);
     return pick.length ? pick : parsed.sections.slice(0, 2);
   }, [parsed]);
+  const signedSum = parsed.clauses.find((c) => /Contract Sum is/i.test(c.text))?.text.match(/\$[\d,]+/)?.[0] ?? "Not found";
   const analyzed = docs.analyzed || docs.source === "sample";
   const rfiExhibit = facts.map((f) => /^(Exhibit [A-Z])\b/.exec(f)?.[1]).find(Boolean) ?? null;
   const [tab, setTab] = useState("doc-pane");
@@ -97,8 +97,12 @@ export function DocumentsModule() {
   };
 
   const defaultNoticeDays = parseInt(chg?.value ?? "", 10) || 5;
-  const [noticeDays, setNoticeDays] = useState(defaultNoticeDays);
-  useEffect(() => { setNoticeDays(parseInt(chg?.value ?? "", 10) || 5); }, [resetMessage, state.activeProjectId, chg?.value]);
+  // Edits are keyed to project + clause default + reset count, so a switch or Reset always falls back to the clause value.
+  const noticeKey = `${state.activeProjectId}|${defaultNoticeDays}|${resetMessage ?? ""}`;
+  const [noticeEdit, setNoticeEdit] = useState<{ key: string; days: number } | null>(null);
+  const noticeDays = noticeEdit && noticeEdit.key === noticeKey ? noticeEdit.days : defaultNoticeDays;
+  useEffect(() => { setNoticeEdit(null); }, [noticeKey]);
+  const setNoticeDays = (n: number) => setNoticeEdit({ key: noticeKey, days: n });
   const jump = (id: string) => { setTab(id); jumpTo(id); };
   const [focusClause, setFocusClause] = useState<{ id: string; n: number } | null>(null);
   useEffect(() => {
@@ -145,7 +149,7 @@ export function DocumentsModule() {
           </div>
         ))}
       </div>
-      <PrimaryAction onClick={analyze} disabled={stage !== null}>Analyze agreement</PrimaryAction>
+      <PrimaryAction onClick={analyze} disabled={stage !== null} className="!w-auto self-start !px-5 !py-2.5 !text-sm">Analyze agreement</PrimaryAction>
       <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_320px]">
         <Card title="Documents" className="lg:row-span-1">
           <SourcePicker
@@ -160,6 +164,7 @@ export function DocumentsModule() {
           <div data-testid="panel-workspace" className="mt-4 border-t border-[#e5e7eb] pt-3">
             <h3 className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">Key terms</h3>
             <p data-testid="docs-project-note" className="mb-2 text-xs font-semibold text-slate-700">Agreement on file for {state.activeProjectId}</p>
+            <p data-testid="signed-contract-sum" className="mb-2 text-xs text-ink"><span className="font-semibold">Signed contract sum:</span> {signedSum} <span className="text-slate-600">(per §4.1 of the agreement; estimate bids may differ)</span></p>
             <ul className="divide-y divide-[#e5e7eb] text-xs text-ink">
               {rows.map((r) => (
                 <li key={r.label} className="py-1.5">{r.f ? `${sectionOf(r.f.clauseId)} | ${r.label}` : r.label}</li>
@@ -185,8 +190,8 @@ export function DocumentsModule() {
           </div>
           <DocumentViewer parsed={parsed} title={title} activeClauseId={docs.activeClauseId} marks={marks} />
         </section>
-        <Card title="Insights" id="doc-insights" className="lg:col-span-2 xl:col-span-1" actions={<span className="rounded-full border border-teal-700 bg-teal-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-teal-800">SIMULATED</span>}>
-          <div data-testid="panel-findings" className="mb-3 rounded-xl border border-teal-700/30 bg-teal-50 p-3 text-xs text-ink"><div className="mb-1"><SimulatedBadge /></div><p>Review delay exposure and create draft notice reminder.</p></div>
+        <Card title="Insights" id="doc-insights" className="lg:col-span-2 xl:col-span-1" >
+          <div data-testid="panel-findings" className="mb-3 rounded-xl border border-teal-700/30 bg-teal-50 p-3 text-xs text-ink"><p>Review delay exposure and create draft notice reminder.</p></div>
           <InsightsPanel findings={findings} counts={counts} facts={facts} onSource={showSource} />
         </Card>
       </div>
@@ -236,7 +241,7 @@ export function DocumentsModule() {
         />
       </Card>
       <Card title="Draft RFI">
-        <RfiDraft key={text} exhibit={rfiExhibit} />
+        <RfiDraft key={text} exhibit={rfiExhibit} facts={facts} owner={parsed.clauses[0]?.text.match(/and ([^,]+?) \(fictional\)/)?.[1] ?? "the Owner"} />
       </Card>
       <LegalDisclaimer />
       <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-card">

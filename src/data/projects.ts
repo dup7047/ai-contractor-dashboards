@@ -23,7 +23,7 @@ export const estimateSeeds: Record<ProjectId, { sqft: number; finish: "standard"
 export const projectTypeById: Record<ProjectId, string> = {
   "AT-001": "Commercial office renovation",
   "AT-002": "Residential renovation",
-  "AT-003": "Retail fit-out",
+  "AT-003": "Showroom refresh",
 };
 
 export function projectById(id: string): Project {

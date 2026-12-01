@@ -21,7 +21,7 @@ export const FINISH_MULTIPLIERS: Record<Finish, Record<CostLine, number>> = {
 
 export const FINISH_LABELS: Record<Finish, string> = { standard: "Standard", premium: "Premium", luxury: "Luxury" };
 
-export const PROJECT_TYPES = ["Commercial office renovation", "Retail fit-out", "Residential renovation"] as const;
+export const PROJECT_TYPES = ["Commercial office renovation", "Retail fit-out", "Showroom refresh", "Residential renovation"] as const;
 
 export const RATES_NOTE = "Illustrative rates, not a quote";
 

@@ -22,11 +22,12 @@ test("Estimation: workspace lines and markup are editable and reset restores", a
 
   const bid0 = await bid(), cost0 = await cost(), prop0 = await proposal();
   const chart0 = await t("est-chart").innerText();
-  const mat0 = Number(await t("est-summary-materials-input").inputValue());
+  const mat0 = Number((await t("est-summary-materials-input").inputValue()).replace(/[$,]/g, ""));
+  const usd = (n: number) => "$" + n.toLocaleString("en-US");
   const mk0 = (await t("kpi-markup").textContent())!;
 
   await t("est-summary-materials-inc").click();
-  await expect(t("est-summary-materials-input")).toHaveValue(String(mat0 + 1000));
+  await expect(t("est-summary-materials-input")).toHaveValue(usd(mat0 + 1000));
   await expect.poll(cost).toBe(cost0 + 1000);
   expect(await bid()).toBeGreaterThan(bid0);
   expect(await t("est-chart").innerText()).not.toBe(chart0);
@@ -51,7 +52,7 @@ test("Estimation: workspace lines and markup are editable and reset restores", a
   await expect(t("proposal-preview")).toHaveCount(0);
   await t("primary-action").click();
   expect(await proposal()).toBe(prop0);
-  await expect(t("est-summary-materials-input")).toHaveValue(String(mat0));
+  await expect(t("est-summary-materials-input")).toHaveValue(usd(mat0));
   await expect(t("kpi-markup")).toHaveText(mk0);
 });
 
