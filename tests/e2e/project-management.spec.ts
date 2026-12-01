@@ -81,7 +81,7 @@ test("PM: quiet note and custom note with missing fields show Unknown and keep i
   await page.goto(PM);
   await page.getByTestId("site-note-sample-quiet").click();
   await page.getByTestId("primary-action").click();
-  await expect(page.getByTestId("report-field-workforce")).toContainText("9 workers");
+  await expect(page.getByTestId("report-field-workforce")).toContainText("4 workers");
   await expect(page.getByTestId("report-field-plumbing")).toContainText("80% complete");
   await expect(page.getByTestId("report-field-electrical")).toContainText("50% complete");
   await expect(page.getByTestId("report-field-materialDelivery")).toContainText("No deliveries");

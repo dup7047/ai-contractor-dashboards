@@ -41,13 +41,14 @@ const FINDING: Record<string, string> = {
 };
 
 export function ProjectsModule() {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch, resetMessage } = useDemo();
   const id = state.activeProjectId;
   const project = projectById(id);
   const pm = state.projects[id].pm;
   const patch = (p: Partial<PmState>) => dispatch({ type: "PM_PATCH", projectId: id, patch: p });
   const reportRef = useRef<HTMLDivElement>(null);
   const generated = useRef(false);
+  const prevIdRef = useRef(id);
 
   const reviewedAll = Array.from(new Set(Object.values(state.projects).flatMap((p) => p.pm.reviewedRiskIds)));
   const risks = risksForProject(id);
@@ -63,6 +64,17 @@ export function ProjectsModule() {
       generated.current = false;
     }
   }, [pm.report]);
+
+  // If a report is on screen, rebuild it for the newly selected project so stale trades cannot linger.
+  useEffect(() => {
+    if (prevIdRef.current === id) return;
+    const prevId = prevIdRef.current;
+    prevIdRef.current = id;
+    const wasShowing = state.projects[prevId]?.pm.report != null;
+    if (!wasShowing) return;
+    const progress = select.effectiveProgress(state, id);
+    dispatch({ type: "PM_PATCH", projectId: id, patch: { report: buildDailyReport(pm.siteNote, progress) } });
+  }, [id, dispatch, pm.siteNote, state]);
 
   const report = pm.report;
   const cleared = FINDING_CLEARED[id];
@@ -138,6 +150,7 @@ export function ProjectsModule() {
           <PrimaryAction onClick={generate} className="shadow-[0_6px_16px_-8px_rgba(15,118,110,.7)] transition hover:-translate-y-px">Generate daily report</PrimaryAction>
           <div ref={reportRef}>
             <DailyReport
+              key={`${id}|${resetMessage ?? ""}`}
               report={report}
               projectLabel={label}
               onDownload={() => report && downloadText(`atlas-${id}-daily-report-${DEMO_TODAY}.txt`, reportToText(report, id, project.name))}

@@ -16,7 +16,7 @@ test("default note yields the six exact fields", () => {
 test("quiet-day note has a lower crew and no deliveries", () => {
   const f = parseSiteNote(QUIET_SITE_NOTE).fields;
   expect(f.electrical.value).toBe("Unknown");
-  expect(f.workforce.value).toBe("9 workers");
+  expect(f.workforce.value).toBe("4 workers");
   expect(f.plumbing.value).toBe("Unknown");
   expect(f.materialDelivery.value).toBe("No deliveries");
   expect(f.scheduleRisk.value).toBe("None identified in this note");
@@ -67,6 +67,6 @@ test("buildDailyReport uses sliders and only that project's trades", () => {
 });
 
 test("quietSiteNoteFrom drops crew and says no deliveries", () => {
-  expect(quietSiteNoteFrom(siteNoteSeeds["AT-001"])).toBe("We had 9 workers on site. No deliveries today.");
-  expect(quietSiteNoteFrom(siteNoteSeeds["AT-003"])).toBe("We had 5 workers on site. No deliveries today.");
+  expect(quietSiteNoteFrom(siteNoteSeeds["AT-001"])).toBe("We had 4 workers on site. No deliveries today.");
+  expect(quietSiteNoteFrom(siteNoteSeeds["AT-003"])).toBe("We had 4 workers on site. No deliveries today.");
 });

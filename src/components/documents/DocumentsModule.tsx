@@ -80,6 +80,11 @@ export function DocumentsModule() {
 
   const [reanalyzeMsg, setReanalyzeMsg] = useState<string | null>(null);
   const [reanalyzeFlash, setReanalyzeFlash] = useState(false);
+  useEffect(() => {
+    setReanalyzeMsg(null);
+    setReanalyzeFlash(false);
+  }, [state.activeProjectId, resetMessage]);
+
 
   const analyze = () => {
     timers.current.forEach(clearTimeout);

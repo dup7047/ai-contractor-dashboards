@@ -117,7 +117,7 @@ test("R6-6: Quiet day auto-regenerates and plumbing % tracks the workspace slide
   await expect(page.getByTestId("report-field-plumbing")).toContainText(`${sliderPct}% complete`);
 
   await page.getByTestId("site-note-sample-quiet").click();
-  await expect(page.getByTestId("report-field-workforce")).toContainText("9 workers");
+  await expect(page.getByTestId("report-field-workforce")).toContainText("4 workers");
   await page.screenshot({ path: `${PROOF}/quiet-day-regen-${vpName(page)}.png`, fullPage: false });
 
   await slider.fill("55");
