@@ -111,7 +111,7 @@ test("EA opens ready, not dead: Ready pill, big start button, one past transcrip
   await expect(card).not.toContainText(/STANDBY/i);
   await expect(card.getByRole("button", { name: "Start simulated call" })).toBeVisible();
   await expect(card.getByTestId("past-transcript")).toHaveCount(1);
-  await expect(page.getByTestId("live-transcript")).not.toContainText(/Past call/);
+  await expect(page.getByTestId("live-transcript")).toContainText(/No call in progress/);
 });
 
 test("BD: no rail, no $0/0% placeholders, sample search is the one primary", async ({ page }) => {
