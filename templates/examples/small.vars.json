@@ -1,0 +1,14 @@
+{
+  "id": "T01",
+  "module": "estimation",
+  "owns": "src/app/estimation/**, src/lib/estimation/**",
+  "port": 4101,
+  "contract_path": "src/lib/store.ts",
+  "a": 10,
+  "b": 28,
+  "branch": "task/T01-estimation",
+  "mockup_path": "mockups/estimation.png",
+  "ref1": "refs/density.png",
+  "ref2": "refs/type.png",
+  "scenarios_file": "small.scenarios.txt"
+}

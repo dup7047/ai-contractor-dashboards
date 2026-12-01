@@ -1,0 +1,14 @@
+{
+  "id": "T02",
+  "module": "schedule",
+  "owns": "src/app/schedule/**, src/lib/schedule/**",
+  "port": 4102,
+  "contract_path": "src/lib/store.ts",
+  "a": 30,
+  "b": 48,
+  "branch": "task/T02-schedule",
+  "mockup_path": "mockups/schedule.png",
+  "ref1": "refs/density.png",
+  "ref2": "refs/type.png",
+  "scenarios_file": "large.scenarios.txt"
+}

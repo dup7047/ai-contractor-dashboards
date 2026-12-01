@@ -1,0 +1,21 @@
+{
+  "facts": [
+    {
+      "id": "at001-draft-bid",
+      "normalize": "money",
+      "sources": [
+        { "route": "/ai-solutions/estimation", "testid": "kpi-bid", "pattern": "(\\$[\\d,]+)" },
+        { "route": "/ai-solutions", "testid": "launch-metric-estimation", "pattern": "(\\$[\\d,]+)" },
+        { "route": "/", "testid": "solution-kpi-estimation", "pattern": "(\\$[\\d,]+)" }
+      ]
+    },
+    {
+      "id": "active-project-id",
+      "normalize": "text",
+      "sources": [
+        { "route": "/ai-solutions", "testid": "hub-active-project", "pattern": "(AT-\\d+)" },
+        { "route": "/ai-solutions", "testid": "active-project-label", "pattern": "(AT-\\d+)" }
+      ]
+    }
+  ]
+}

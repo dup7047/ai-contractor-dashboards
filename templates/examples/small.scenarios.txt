@@ -1,0 +1,5 @@
+EST-01 Changing the labor hours field updates the line total and the grand total.
+EST-02 A negative or empty hours value shows an inline error and keeps the old total.
+EST-03 Reloading the page keeps the edited hours.
+EST-04 The grand total equals the sum of all line totals to the cent.
+EST-05 At 390px width the table scrolls inside its card with no page overflow.

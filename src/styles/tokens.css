@@ -1,0 +1,46 @@
+/* TEMPLATE token file. Copy, then replace the values with the approved golden screen's.
+   Not imported anywhere yet. UI code should use these variables only. */
+:root {
+  /* colour: neutral scale */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f8f9fa;
+  --color-neutral-100: #f1f3f5;
+  --color-neutral-200: #e2e5e9;
+  --color-neutral-400: #9aa1ab;
+  --color-neutral-600: #5b6470;
+  --color-neutral-800: #272c33;
+  --color-neutral-900: #14171b;
+
+  /* colour: one brand, plus status */
+  --color-brand: #2f5fd0;
+  --color-brand-contrast: #ffffff;
+  --color-success: #1f7a4d;
+  --color-warn: #a96a00;
+  --color-danger: #b3261e;
+
+  /* type scale (6 steps) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  /* spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* radius */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  /* the only shadow */
+  --shadow-raised: 0 2px 8px rgb(20 23 27 / 12%);
+}
