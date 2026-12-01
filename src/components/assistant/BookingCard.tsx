@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Slot } from "@/data/types";
-import s from "./assistant.module.css";
+import "./assistant.css";
 import { IconCalendar, IconCheck, IconChevronLeft, IconChevronRight } from "./icons";
 
 const DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -14,7 +14,7 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
   const dow = (d: string) => DOW[new Date(`${d}T12:00:00Z`).getUTCDay()];
   const dayLabel = (d: string) => slots.find((x) => x.date === d)!.label.split(" · ")[0];
   return (
-    <section data-testid="booking-card" aria-label="Book appointment" className={`${s.card} ${s.card2} min-w-0 p-5`}>
+    <section data-testid="booking-card" aria-label="Book appointment" className={`ea-card ea-card2 min-w-0 p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100 text-violet-700"><IconCalendar size={18} /></span>
@@ -54,7 +54,7 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
                       data-testid={`slot-${x.id}`}
                       disabled={x.busy || isBooked}
                       onClick={() => { setSel(d); onPick(x); }}
-                      className={`${s.slot} relative flex w-full flex-col items-center rounded-lg border px-1 py-2 text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-gradient-to-br from-violet-700 to-violet-600 text-white shadow-md" : x.busy ? "border-slate-200 bg-slate-100 text-slate-600" : "border-slate-200 bg-white text-slate-800"}`}
+                      className={`ea-slot relative flex w-full flex-col items-center rounded-lg border px-1 py-2 text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-gradient-to-br from-violet-700 to-violet-600 text-white shadow-md" : x.busy ? "border-slate-200 bg-slate-100 text-slate-600" : "border-slate-200 bg-white text-slate-800"}`}
                     >
                       {isBooked && <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-white text-violet-700"><IconCheck size={10} /></span>}
                       {x.time}

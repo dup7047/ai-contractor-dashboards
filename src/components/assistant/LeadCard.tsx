@@ -1,6 +1,6 @@
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import type { Lead } from "@/data/types";
-import s from "./assistant.module.css";
+import "./assistant.css";
 import { IconMail, IconPhone } from "./icons";
 
 const FIELDS: { key: keyof Lead; label: string; testKey: string }[] = [
@@ -24,7 +24,7 @@ export function LeadCard({ lead, live }: { lead: Lead; live?: boolean }) {
   const email = lead.contact.match(/[\w.+-]+@[\w.-]+\.\w+/)?.[0];
   const name = lead.caller.split(" (")[0];
   return (
-    <section data-testid="lead-card" aria-live="polite" aria-label="Structured lead" className={`${s.card} ${s.card3} min-w-0 p-5`}>
+    <section data-testid="lead-card" aria-live="polite" aria-label="Structured lead" className={`ea-card ea-card3 min-w-0 p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-bold text-slate-900">Contact <span className="font-medium text-slate-600">(Auto-populated)</span></h2>
         <p className="text-[11px] font-semibold text-slate-700">{live ? "Lead being captured" : "Latest lead"} · {lead.id}</p>

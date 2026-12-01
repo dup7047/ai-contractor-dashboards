@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import s from "./assistant.module.css";
+import "./assistant.css";
 import { IconKeypad, IconMic, IconPause, IconPhoneOff, IconSparkle, IconUser } from "./icons";
 
 const BARS = Array.from({ length: 44 }, (_, i) => {
@@ -31,7 +31,7 @@ function Ctl({ label, onClick, pressed, danger, disabled, children }: { label: s
         disabled={disabled}
         aria-pressed={pressed}
         aria-label={`${label} (simulated)`}
-        className={`${s.ctl} flex h-11 w-11 items-center justify-center rounded-full shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:opacity-50 ${danger ? "bg-red-700 text-white hover:bg-red-800" : pressed ? "bg-violet-700 text-white" : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-violet-100"}`}
+        className={`ea-ctl flex h-11 w-11 items-center justify-center rounded-full shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:opacity-50 ${danger ? "bg-red-700 text-white hover:bg-red-800" : pressed ? "bg-violet-700 text-white" : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-violet-100"}`}
       >
         {children}
       </button>
@@ -45,12 +45,12 @@ export function CallCard({ active, done, leadId, lastText, onEnd, children }: { 
   const [hold, setHold] = useState(false);
   const [pad, setPad] = useState(false);
   return (
-    <section data-testid="call-card" aria-label="Call" className={`${s.card} flex min-w-0 flex-col gap-4 p-5`}>
+    <section data-testid="call-card" aria-label="Call" className={`ea-card flex min-w-0 flex-col gap-4 p-5`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold tracking-wide text-violet-800">
-              <span className={`h-1.5 w-1.5 rounded-full bg-violet-700 ${active ? s.pulse : ""}`} aria-hidden="true" />
+              <span className={`h-1.5 w-1.5 rounded-full bg-violet-700 ${active ? "ea-pulse" : ""}`} aria-hidden="true" />
               {active ? "LIVE CALL" : done ? "CALL ENDED" : "LIVE CALL · STANDBY"}
             </span>
             <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-600">Simulated</span>
@@ -66,7 +66,7 @@ export function CallCard({ active, done, leadId, lastText, onEnd, children }: { 
 
       <div className="flex h-24 items-center justify-center gap-[3px]" role="img" aria-label={active ? "Call audio waveform, animated" : "Call audio waveform, idle"}>
         {BARS.map((b, i) => (
-          <span key={i} className={`${active ? s.bar : ""} w-[3px] rounded-full bg-gradient-to-b from-violet-500 to-violet-800`} style={{ height: active ? `${b.h}%` : `${Math.max(8, b.h / 3)}%`, animationDelay: `${b.d}s`, opacity: active ? 1 : 0.55 }} />
+          <span key={i} className={`${active ? "ea-bar" : ""} w-[3px] rounded-full bg-gradient-to-b from-violet-500 to-violet-800`} style={{ height: active ? `${b.h}%` : `${Math.max(8, b.h / 3)}%`, animationDelay: `${b.d}s`, opacity: active ? 1 : 0.55 }} />
         ))}
       </div>
 

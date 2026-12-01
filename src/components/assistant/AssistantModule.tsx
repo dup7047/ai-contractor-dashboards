@@ -23,7 +23,7 @@ import { LeadsTable } from "./LeadsTable";
 import { AppNav } from "./AppNav";
 import { BookingCard } from "./BookingCard";
 import { CallCard } from "./CallCard";
-import s from "./assistant.module.css";
+import "./assistant.css";
 
 export function AssistantModule() {
   const { state, dispatch } = useDemo();
@@ -116,8 +116,8 @@ export function AssistantModule() {
         <KpiCard testId="kpi-calls" value={a.calls.length} label="sample calls" />
         <KpiCard testId="kpi-followups" value={followUpsAwaiting(state)} label="follow-ups" />
       </div>
-      <section data-testid="panel-workspace" aria-label="Workspace" className={`${s.hero} rounded-2xl p-3 sm:p-6 lg:p-8`}>
-        <div className={`${s.app} grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[150px_minmax(0,1.15fr)_minmax(0,1fr)]`}>
+      <section data-testid="panel-workspace" aria-label="Workspace" className={`ea-hero rounded-2xl p-3 sm:p-6 lg:p-8`}>
+        <div className={`ea-app grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[150px_minmax(0,1.15fr)_minmax(0,1fr)]`}>
           <AppNav />
           <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
             {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
