@@ -88,7 +88,7 @@ export function ScopeForm({
             {(Object.keys(FINISH_LABELS) as Finish[]).map((f) => (
               <label key={f} className="relative block cursor-pointer rounded-full">
                 <input type="radio" className="absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" name="Finish quality" value={f} checked={finish === f} onChange={() => onFinish(f)} data-testid={`est-finish-${f}`} />
-                <span className="block rounded-full px-4 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-white">{FINISH_LABELS[f]}</span>
+                <span data-selected={finish === f ? "true" : undefined} className={`est-seg-pill block rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${finish === f ? "bg-teal-700 text-white shadow-sm" : "text-ink hover:bg-white"}`}>{FINISH_LABELS[f]}</span>
               </label>
             ))}
           </div>

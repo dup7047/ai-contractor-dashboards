@@ -11,12 +11,12 @@ export const LINE_COLORS = { materials: "#0f766e", labor: "#24405e", subcontract
 const PROFIT = "#15803d";
 const INK = "#16263d";
 
-/** Overhead = the "Other" (general conditions) line; markup = overhead + profit on direct cost. */
+/** One profit %: profit as a share of total cost (= the markup %). "Other" is the overhead line; no separate Overhead label. */
 export function summaryFigures(est: Estimate) {
   const direct = est.lines.materials + est.lines.labor + est.lines.subcontractors;
   const overhead = est.lines.other;
   const markup = overhead + est.profit;
-  const pct = (v: number) => (direct ? (v / direct) * 100 : 0);
+  const pct = (v: number) => (est.cost ? (v / est.cost) * 100 : 0);
   return { direct, overhead, markup, overheadPct: pct(overhead), profitPct: pct(est.profit), markupPct: pct(markup), crewDays: est.lines.labor / CREW_DAY_RATE };
 }
 
@@ -80,13 +80,13 @@ export function CostChart({ est }: { est: Estimate }) {
   const pie: Slice[] = [...COST_LINES.map((l) => ({ label: LINE_LABELS[l], value: est.lines[l], color: LINE_COLORS[l] })), { label: "Profit", value: est.profit, color: PROFIT }];
   const donut: Slice[] = [
     { label: "Cost", value: f.direct, color: LINE_COLORS.labor },
-    { label: "Overhead", value: f.overhead, color: "#4ade80" },
+    { label: "Other", value: f.overhead, color: "#4ade80" },
     { label: "Profit", value: est.profit, color: "#f59e0b" },
   ];
   const max = Math.max(...COST_LINES.map((l) => est.lines[l]), 1);
   const chips: [string, string, string?][] = [
-    ["Overhead", formatCurrency(f.overhead), `${f.overheadPct.toFixed(2)} %`],
-    ["Profit", formatCurrency(est.profit), `${f.profitPct.toFixed(2)} %`],
+    ["Other", formatCurrency(f.overhead), `${f.overheadPct.toFixed(2)} %`],
+    ["Profit (% of cost)", formatCurrency(est.profit), `${f.profitPct.toFixed(2)} %`],
     ["Other + profit", formatCurrency(f.markup), `${f.markupPct.toFixed(2)} %`],
     ["Direct cost (excl. Other)", formatCurrency(f.direct)],
     ["Total cost", formatCurrency(est.cost)],

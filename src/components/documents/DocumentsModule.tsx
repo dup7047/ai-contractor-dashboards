@@ -34,7 +34,7 @@ const TABS = [
   { id: "doc-review", label: "Contract Review", icon: <ShieldIcon /> },
   { id: "doc-qa", label: "Q&A", icon: <ChatIcon /> },
 ];
-const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+const jumpTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
 function Card({ title, id, className = "", actions, children }: { title: string; id?: string; className?: string; actions?: ReactNode; children: ReactNode }) {
   return (
@@ -49,7 +49,7 @@ function Card({ title, id, className = "", actions, children }: { title: string;
 }
 
 export function DocumentsModule() {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch, resetMessage } = useDemo();
   const docs = activeDocs(state);
   const agreement = agreementsByProject[state.activeProjectId];
   const patch = (p: Partial<typeof docs>) => dispatch({ type: "DOCS_PATCH", patch: p });
@@ -96,6 +96,10 @@ export function DocumentsModule() {
     ];
   };
 
+  const defaultNoticeDays = parseInt(chg?.value ?? "", 10) || 5;
+  const [noticeDays, setNoticeDays] = useState(defaultNoticeDays);
+  useEffect(() => { setNoticeDays(parseInt(chg?.value ?? "", 10) || 5); }, [resetMessage, state.activeProjectId, chg?.value]);
+  const jump = (id: string) => { setTab(id); jumpTo(id); };
   const [focusClause, setFocusClause] = useState<{ id: string; n: number } | null>(null);
   useEffect(() => {
     if (!focusClause) return;
@@ -167,7 +171,7 @@ export function DocumentsModule() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <nav aria-label="Document sections" className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
               {TABS.map((t) => (
-                <button key={t.label} type="button" data-testid={`doc-tab-${t.id}`} aria-current={t.id === tab ? "true" : undefined} onClick={() => { setTab(t.id); jump(t.id); }} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${t.id === tab ? "bg-white text-ink shadow-sm" : "text-slate-700 hover:bg-white/70"}`}>
+                <button key={t.label} type="button" data-testid={`doc-tab-${t.id}`} aria-current={t.id === tab ? "true" : undefined} onClick={() => jump(t.id)} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${t.id === tab ? "bg-white text-ink shadow-sm" : "text-slate-700 hover:bg-white/70"}`}>
                   {t.icon}{t.label}
                 </button>
               ))}
@@ -224,7 +228,8 @@ export function DocumentsModule() {
         <NoticeDraft
           status={docs.notice.status}
           available={!!chg}
-          days={chg ? chg.value : undefined}
+          days={noticeDays}
+          onDays={setNoticeDays}
           onDraft={() => patch({ notice: { status: "draft" } })}
           onApprove={() => patch({ notice: { status: "approved" } })}
           onDiscard={() => patch({ notice: { status: "discarded" } })}

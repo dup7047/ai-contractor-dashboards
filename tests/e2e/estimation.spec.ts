@@ -24,6 +24,7 @@ test("Estimation: workspace summary rows and early primary button", async ({ pag
   await expect(page.getByTestId("est-summary-subcontractors")).toContainText("$100,000");
   await expect(page.getByTestId("est-summary-other")).toContainText("$25,000");
   await expect(ws.getByTestId("est-summary-rows")).toBeVisible();
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("proposal-preview")).toBeVisible();
   await page.getByTestId("est-sqft").fill("3000");
   await expect(page.getByTestId("est-summary-materials")).toContainText("$105,000");
@@ -173,8 +174,8 @@ test("Estimation: proposal preview, download content, approval", async ({ page }
   await page.getByTestId("est-sqft").fill("3000");
   await page.getByTestId("est-project-type").selectOption("Retail fit-out");
   await page.getByTestId("quote-select-C").click();
-  await expect(page.getByTestId("proposal-preview")).toBeVisible();
   await page.getByTestId("primary-action").click();
+  await expect(page.getByTestId("proposal-preview")).toBeVisible();
   const prev = page.getByTestId("proposal-preview");
   await expect(prev).toContainText("Harborview Office Partners");
   await expect(prev).toContainText("AT-001");

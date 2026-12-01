@@ -136,14 +136,14 @@ export function CostTable({
         </table>
       </div>
       <details data-testid="est-figures-details" className="group">
-        <summary className="cursor-pointer rounded-md py-1 text-xs font-bold text-ink">Overhead, profit, cost and price figures</summary>
+        <summary className="cursor-pointer rounded-md py-1 text-xs font-bold text-ink">Other, profit, cost and price figures</summary>
       <div className="mt-2 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Group title="Overhead Figures" delay={"est-d1"}>
-          <Figure label="Overhead (% of direct cost)" value={`${f.overheadPct.toFixed(2)}%`} ok />
-          <Figure label="Overhead ($)" value={formatCurrency(f.overhead)} ok />
+        <Group title="Other Figures" delay={"est-d1"}>
+          <Figure label="Other (% of total cost)" value={`${f.overheadPct.toFixed(2)}%`} ok />
+          <Figure label="Other ($)" value={formatCurrency(f.overhead)} ok />
         </Group>
         <Group title="Profit Figures" delay={"est-d2"}>
-          <Figure label="Profit markup (% of cost)" value={`${markupPct.toFixed(4)}`} ok />
+          <Figure label="Profit markup (% of cost)" value={`${markupPct.toFixed(2)}%`} ok />
           <Figure label="Profit ($)" value={formatCurrency(est.profit)} ok />
         </Group>
         <Group title="Cost Figures" delay={"est-d3"}>
