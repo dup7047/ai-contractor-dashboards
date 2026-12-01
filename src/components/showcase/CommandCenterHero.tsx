@@ -1,6 +1,7 @@
 "use client";
 
 import { modules } from "@/data/modules";
+import { select } from "@/lib/demoStore";
 import { useDemo } from "@/state/DemoStateProvider";
 import { activeProjectLabel, launchMetrics } from "@/state/selectors";
 import { LaunchTile, type TileStyle } from "./LaunchTile";
@@ -19,9 +20,9 @@ export function CommandCenterHero() {
   const metrics = launchMetrics(state);
   const kpis = [
     { label: "AI applications", value: "5" },
-    { label: "Active projects", value: metrics.pm.split(" ")[0] },
+    { label: "Projects in portfolio", value: metrics.pm.split(" ")[0] },
     { label: "Active project bid", value: metrics.estimation.split(" ")[0] },
-    { label: "Qualified opportunities", value: metrics.bd.split(" ")[0] },
+    { label: `Qualified on ${state.activeProjectId}`, value: String(select.projectQualified(state)) },
     { label: `Risks on ${state.activeProjectId}`, value: metrics.documents.split(" · ")[1].split(" ")[0] },
   ];
   return (

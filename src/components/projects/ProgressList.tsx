@@ -1,7 +1,7 @@
 "use client";
 
-import { progressByProject } from "@/data/schedule";
 import { projectById } from "@/data/projects";
+import { select } from "@/lib/demoStore";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { ProjectId } from "@/state/types";
@@ -12,18 +12,14 @@ export function ProgressList({ projectId }: { projectId: string }) {
   const { state, dispatch } = useDemo();
   const p = projectById(projectId);
   const edits = state.projects[projectId as ProjectId].pm.progressEdits;
-  const items = (progressByProject[projectId as keyof typeof progressByProject] ?? []).map((i) => {
-    const e = edits?.[i.key];
-    if (e === undefined || e === i.percent) return i;
-    return { ...i, percent: e, note: e >= 100 ? "Complete" : `${e}%`, tone: e >= 100 ? ("ok" as const) : ("neutral" as const) };
-  });
+  const items = select.effectiveProgress(state, projectId as ProjectId);
   const set = (key: string, v: number) =>
     dispatch({ type: "PM_PATCH", projectId: projectId as ProjectId, patch: { progressEdits: { ...edits, [key]: clamp(v) } } });
-  const overall = items.length ? Math.round((items.reduce((s, i) => s + i.percent, 0) / items.length) * 10) / 10 : 0;
+  const overall = select.overallProgress(state, projectId as ProjectId);
   const btn = "pm-focus h-7 w-7 shrink-0 rounded-md border border-[#cbd5e1] bg-white text-sm font-bold text-slate-800";
   return (
     <div>
-      <p className="mb-1 text-xs text-muted">{p.id} · {p.name} · phase: {p.phase}</p>
+      <p className="mb-1 text-xs text-muted">{p.id} · {p.name} · phase: <span data-testid="pm-phase">{select.projectPhase(state, projectId as ProjectId)}</span></p>
       <p className="mb-2 text-sm font-semibold text-slate-900">Overall progress: <span data-testid="pm-progress-overall" className="tabular-nums">{overall}%</span></p>
       {items.map((i) => (
         <div key={i.key} className="flex items-end gap-2">

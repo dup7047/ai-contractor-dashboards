@@ -51,6 +51,7 @@ export function Gantt({ projectId, selectedId, onSelect, tasks: tasksProp }: { p
   const weeks = Array.from({ length: WEEKS }, (_, i) => addDays(RANGE_START, i * 7));
   const dep = tasks.find((t) => t.dependsOn);
   const depOn = dep ? tasks.find((t) => t.id === dep.dependsOn) : null;
+  const depBlocked = !!depOn?.delayedDays;
   const today = pos(DEMO_TODAY);
   let n = 0;
   const labels = Array.from(new Set(tasks.map(groupOf)));
@@ -75,7 +76,7 @@ export function Gantt({ projectId, selectedId, onSelect, tasks: tasksProp }: { p
       {dep && depOn && (
         <p className="mx-4 mb-3 rounded-lg border border-amber-700/40 bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-800">
           {dep.name} depends on {depOn.name}
-          {depOn.delayedDays ? ` (delayed ${depOn.delayedDays} days)` : ""}
+          {depBlocked ? ` (delayed ${depOn.delayedDays} days)` : " (no longer blocking)"}
         </p>
       )}
       {list ? (

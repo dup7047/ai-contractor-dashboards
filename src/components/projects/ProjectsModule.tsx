@@ -11,6 +11,7 @@ import { risksForProject } from "@/data/risks";
 import { addDays, DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { downloadText } from "@/lib/download";
 import { parseSiteNote, reportToText } from "@/lib/siteReport";
+import { select } from "@/lib/demoStore";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { PmState } from "@/state/types";
 import "./pm.css";
@@ -26,6 +27,11 @@ import { RiskList } from "./RiskList";
 import { SiteNoteForm } from "./SiteNoteForm";
 import { SubcontractorTable } from "./SubcontractorTable";
 import { TaskQueue } from "./TaskQueue";
+
+const FINDING_CLEARED: Record<string, { key: string; text: string }> = {
+  "AT-001": { key: "drywall", text: "Drywall is complete; interior finishing is no longer blocked." },
+  "AT-002": { key: "windows", text: "Window delivery is complete; protect the Dec 7 framing inspection. Insulation is no longer blocked." },
+};
 
 const FINDING: Record<string, string> = {
   "AT-001": "Confirm revised drywall delivery; review finishing dependency.",
@@ -58,6 +64,8 @@ export function ProjectsModule() {
   }, [pm.report]);
 
   const report = pm.report;
+  const cleared = FINDING_CLEARED[id];
+  const finding = cleared && select.effectiveProgress(state, id).find((i) => i.key === cleared.key)?.percent === 100 ? cleared.text : FINDING[id];
 
   const generate = () => {
     generated.current = true;
@@ -74,8 +82,8 @@ export function ProjectsModule() {
 
   const meta = moduleByKey("pm");
   const kpis = [
-    { key: "active-jobs", value: projects.length, label: "active jobs", sub: "" },
-    { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review` },
+    { key: "active-jobs", value: projects.length, label: "jobs in portfolio", sub: "" },
+    { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review · ${risks.filter((r) => r.projectId === id).length} on ${id}, ${risks.length - risks.filter((r) => r.projectId === id).length} portfolio-wide` },
     { key: "deadlines", value: deadlines, label: "deadlines", sub: "" },
   ];
   return (
@@ -99,7 +107,7 @@ export function ProjectsModule() {
         <Card title="AI findings" testId="panel-findings" live>
           <div className="mb-2"><SimulatedBadge /></div>
           <div className="space-y-2 text-sm text-slate-800">
-            <p>{FINDING[id]}</p>
+            <p data-testid="pm-finding">{finding}</p>
             {report && report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {report.fields.recommendedAction.value}</p>}
           </div>
         </Card>

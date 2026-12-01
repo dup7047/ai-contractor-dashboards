@@ -102,3 +102,51 @@ export const seedTasksByProject: Record<ProjectId, Task[]> = {
   ],
 };
 export const seedTasks = seedTasksByProject["AT-001"];
+
+
+/* -------------------- derived progress (single source of truth) -------------------- */
+
+/** Progress item key -> Gantt task id when they differ. */
+const PROGRESS_TO_GANTT: Record<string, string> = { demolition: "demo" };
+export const ganttIdForProgressKey = (key: string) => PROGRESS_TO_GANTT[key] ?? key;
+
+const FEATURED: ProjectId[] = ["AT-001", "AT-002", "AT-003"];
+
+/** Seed progress with PM edits applied. */
+export function effectiveProgressItems(projectId: ProjectId, edits?: Record<string, number>): ProgressItem[] {
+  return (progressByProject[projectId] ?? []).map((i) => {
+    const e = edits?.[i.key];
+    if (e === undefined || e === i.percent) return i;
+    return { ...i, percent: e, note: e >= 100 ? "Complete" : `${e}%`, tone: e >= 100 ? ("ok" as const) : ("neutral" as const) };
+  });
+}
+
+export function overallFromItems(items: ProgressItem[]): number {
+  return items.length ? Math.round((items.reduce((s, i) => s + i.percent, 0) / items.length) * 10) / 10 : 0;
+}
+
+export const formatPercent = (n: number) => `${n}%`;
+
+export const hasTaskProgress = (projectId: string): projectId is ProjectId => FEATURED.includes(projectId as ProjectId);
+
+const firstIncomplete = (items: ProgressItem[]) => items.findIndex((i) => i.percent < 100);
+
+/** Phase: static catalog value until edits move the first incomplete task. */
+export function derivedPhase(projectId: ProjectId, seedPhase: string, edits?: Record<string, number>): string {
+  const seed = progressByProject[projectId] ?? [];
+  const items = effectiveProgressItems(projectId, edits);
+  const idx = firstIncomplete(items);
+  if (idx === firstIncomplete(seed)) return seedPhase;
+  return idx === -1 ? "Complete" : items[idx].label;
+}
+
+/** Gantt tasks with progress and delay edits applied: completed tasks are never delayed. */
+export function effectiveGanttTasks(projectId: ProjectId, edits?: Record<string, number>, delayEdits?: Record<string, number>): GanttTask[] {
+  const items = effectiveProgressItems(projectId, edits);
+  const done = new Set(items.filter((i) => i.percent >= 100).map((i) => ganttIdForProgressKey(i.key)));
+  return ganttTasks[projectId].map((t) => {
+    const d = delayEdits?.[t.id];
+    const base = d === undefined ? t : { ...t, delayedDays: d || undefined };
+    return done.has(t.id) && base.delayedDays ? { ...base, delayedDays: undefined } : base;
+  });
+}
