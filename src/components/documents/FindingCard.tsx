@@ -1,5 +1,5 @@
 import { SEVERITY_LABEL, type Finding, type Severity } from "@/lib/contract";
-import s from "./documents.module.css";
+import "./documents.css";
 
 const STYLE: Record<Severity, { head: string; box: string }> = {
   high: { head: "text-red-700", box: "border-l-red-600" },
@@ -12,7 +12,7 @@ const btn = "rounded-lg border border-[#e5e7eb] bg-white px-2.5 py-1.5 text-xs f
 export function FindingCard({ finding, onSource }: { finding: Finding; onSource: (clauseId: string) => void }) {
   const st = STYLE[finding.severity];
   return (
-    <li data-testid={`finding-${finding.id}`} className={`${s.rise} ${s.lift} rounded-xl border border-l-4 border-[#e5e7eb] bg-white p-3 ${st.box}`}>
+    <li data-testid={`finding-${finding.id}`} className={`doc-rise doc-lift rounded-xl border border-l-4 border-[#e5e7eb] bg-white p-3 ${st.box}`}>
       <p className={`text-sm font-bold ${st.head}`}>{SEVERITY_LABEL[finding.severity]}</p>
       <p className="text-sm font-semibold text-ink">{finding.title}</p>
       <p className={`mt-0.5 text-lg font-bold tabular-nums ${finding.severity === "high" ? "text-red-700" : "text-teal-800"}`}>{finding.value}</p>

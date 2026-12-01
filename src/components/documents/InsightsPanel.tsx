@@ -1,4 +1,4 @@
-import s from "./documents.module.css";
+import "./documents.css";
 import type { Finding } from "@/lib/contract";
 import { MissingFacts } from "./MissingFacts";
 import { ArrowRightIcon } from "./icons";
@@ -18,7 +18,7 @@ export function InsightsPanel({ analyzed, findings, counts, facts, onSource }: {
   const top = [...findings].sort((a, b) => ["high", "deadline", "medium", "info"].indexOf(a.severity) - ["high", "deadline", "medium", "info"].indexOf(b.severity)).slice(0, 4);
   const pos = 50 + favor / 2;
   return (
-    <div className={`flex flex-col gap-3 ${s.rise}`}>
+    <div className={`flex flex-col gap-3 doc-rise`}>
       <div className={card}>
         <div className="flex items-center gap-4">
           <div className="relative h-[84px] w-[84px] shrink-0" role="img" aria-label={`Overall risk ${score} out of 100, ${label}`}>

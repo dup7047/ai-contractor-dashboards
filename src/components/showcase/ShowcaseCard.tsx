@@ -5,7 +5,7 @@ export function ShowcaseCard({ icon, iconClass, title, subtitle, children, testI
   return (
     <section data-testid={testId} aria-label={title} className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6">
       <div className="flex flex-col items-center text-center">
-        <span className={iconClass}><Icon name={icon} /></span>
+        <span className={`grid h-12 w-12 place-items-center rounded-2xl bg-slate-50 ${iconClass}`}><Icon name={icon} /></span>
         <h3 className="mt-2 text-lg font-semibold text-ink">{title}</h3>
         <p className="text-sm text-slate-600">{subtitle}</p>
       </div>

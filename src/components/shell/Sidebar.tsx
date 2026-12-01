@@ -15,11 +15,14 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         }`}
       >
         <aside data-testid="sidebar" aria-label="Primary" className="flex h-full flex-col bg-navy-900 px-3 py-5 text-white">
-          <div className="mb-6 px-3 text-lg font-bold tracking-tight">Construction AI</div>
+          <div className="mb-6 flex items-center gap-2.5 px-3 text-lg font-bold tracking-tight">
+            <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg bg-teal-600 text-sm font-bold text-white">AI</span>
+            <span>Construction AI</span>
+          </div>
           <nav aria-label="Main navigation" className="flex-1">
             <NavLinks onNavigate={onClose} />
           </nav>
-          <p className="px-3 text-xs text-slate-300">Simulated AI · fictional data</p>
+          <p className="mx-3 border-t border-white/10 pt-3 text-xs text-slate-300">Simulated AI · fictional data</p>
         </aside>
       </div>
     </>

@@ -6,21 +6,36 @@ import { launchMetrics } from "@/state/selectors";
 import { LaunchTile, type TileStyle } from "./LaunchTile";
 
 const STYLES: Record<string, TileStyle> = {
-  bd: { icon: "target", iconClass: "text-teal-600", metricClass: "text-teal-700", subtitle: "Find new construction contracts" },
-  estimation: { icon: "calculator", iconClass: "text-blue-500", metricClass: "text-blue-700", subtitle: "Protect profit margins" },
-  pm: { icon: "hardhat", iconClass: "text-orange-500", metricClass: "text-amber-800", subtitle: "Monitor construction activities" },
-  documents: { icon: "shield", iconClass: "text-purple-500", metricClass: "text-purple-700", subtitle: "Protect your business" },
-  assistant: { icon: "headset", iconClass: "text-emerald-500", metricClass: "text-emerald-800", subtitle: "Automate communications" },
-  roi: { icon: "chart", iconClass: "text-blue-500", metricClass: "text-blue-700", subtitle: "Measure your business performance" },
+  bd: { icon: "target", iconClass: "text-teal-600", tintClass: "bg-teal-50", metricClass: "text-teal-700", subtitle: "Find new construction contracts" },
+  estimation: { icon: "calculator", iconClass: "text-blue-500", tintClass: "bg-blue-50", metricClass: "text-blue-700", subtitle: "Protect profit margins" },
+  pm: { icon: "hardhat", iconClass: "text-orange-500", tintClass: "bg-orange-50", metricClass: "text-amber-800", subtitle: "Monitor construction activities" },
+  documents: { icon: "shield", iconClass: "text-purple-500", tintClass: "bg-purple-50", metricClass: "text-purple-700", subtitle: "Protect your business" },
+  assistant: { icon: "headset", iconClass: "text-emerald-500", tintClass: "bg-emerald-50", metricClass: "text-emerald-800", subtitle: "Automate communications" },
+  roi: { icon: "chart", iconClass: "text-blue-500", tintClass: "bg-blue-50", metricClass: "text-blue-700", subtitle: "Measure your business performance" },
 };
 
 export function CommandCenterHero() {
   const { state } = useDemo();
   const metrics = launchMetrics(state);
+  const kpis = [
+    { label: "AI applications", value: "5" },
+    { label: "Active projects", value: metrics.pm.split(" ")[0] },
+    { label: "Qualified opportunities", value: metrics.bd.split(" ")[0] },
+    { label: "Risks identified", value: metrics.documents.split(" ")[0] },
+  ];
   return (
     <section data-testid="hero-command-center" aria-labelledby="hero-title">
       <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-slate-600">ATLAS CONSTRUCTION / DEMO MODE</p>
-      <h1 id="hero-title" data-testid="module-title" className="mt-1 text-2xl font-bold text-ink sm:text-3xl">Construction AI Command Center</h1>
+      <h1 id="hero-title" data-testid="module-title" className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-4xl">Construction AI Command Center</h1>
+      <p className="mt-2 max-w-2xl text-base text-slate-600">Five AI applications and one ROI view, working together on fictional Atlas Construction data.</p>
+      <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {kpis.map((k) => (
+          <div key={k.label} className="rounded-xl border border-border bg-card px-4 py-3 shadow-card">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{k.label}</dt>
+            <dd className="mt-1 text-xl font-bold tabular-nums text-teal-700">{k.value}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         {modules.map((m) => (
           <LaunchTile key={m.key} id={m.key} name={m.key === "roi" ? "Business Analytics" : m.name} metric={metrics[m.key]} href={m.route} style={STYLES[m.key]} />

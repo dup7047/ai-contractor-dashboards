@@ -26,7 +26,7 @@ export function Panel({
       className={`min-w-0 rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5 ${className}`}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
-        <H className={`text-sm font-bold ${titleClassName}`}>{title}</H>
+        <H className={`text-sm font-bold tracking-tight ${titleClassName}`}>{title}</H>
         {actions}
       </div>
       {children}
