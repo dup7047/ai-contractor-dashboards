@@ -10,9 +10,9 @@ import type { ProjectId } from "@/state/types";
 import { Gantt, effectiveDates, groupOf } from "./Gantt";
 import { BarChartIcon, CalendarIcon, CameraIcon, ExternalIcon, FileTextIcon, PauseIcon, PlayIcon, SettingsIcon } from "./icons";
 
-const NAV = [
+const NAV: { label: string; href: string; Icon: typeof CameraIcon }[] = [
   { label: "Site cameras", href: "#site-photos", Icon: CameraIcon },
-  { label: "Schedule", href: "#schedule", Icon: CalendarIcon, active: true },
+  { label: "Schedule", href: "#schedule", Icon: CalendarIcon },
   { label: "Daily report", href: "#daily-report", Icon: FileTextIcon },
   { label: "Reports", href: "#alerts", Icon: BarChartIcon },
   { label: "Settings", href: "#task-queue", Icon: SettingsIcon },
@@ -45,6 +45,7 @@ export function ScheduleApp() {
   const tasks = ganttTasks[pid];
   const [sel, setSel] = useState("drywall");
   const [tab, setTab] = useState("am");
+  const [navKey, setNavKey] = useState("Schedule");
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [pos, setPos] = useState(35);
@@ -73,10 +74,12 @@ export function ScheduleApp() {
             </select>
           </div>
           <ul className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
-            {NAV.map(({ label, href, Icon, active }) => (
+            {NAV.map(({ label, href, Icon }) => { const active = navKey === label; return (
               <li key={label} className="shrink-0">
                 <a
                   href={href}
+                  data-testid={`pm-nav-${label.toLowerCase().replace(/\s+/g, "-")}`}
+                  onClick={() => setNavKey(label)}
                   aria-current={active ? "page" : undefined}
                   className={`pm-focus flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition ${active ? "bg-[#14181f] text-amber-300" : "text-slate-200 hover:bg-white/10"}`}
                 >
@@ -84,7 +87,7 @@ export function ScheduleApp() {
                   {label}
                 </a>
               </li>
-            ))}
+            ); })}
           </ul>
         </nav>
 

@@ -21,7 +21,8 @@ import { OutreachDraft } from "./OutreachDraft";
 import { PipelineBoard } from "./PipelineBoard";
 import { Rail } from "./Rail";
 import { SearchBar } from "./SearchBar";
-import { TopBar } from "./TopBar";
+import { TopBar, type CrmTab } from "./TopBar";
+import { ActivitiesView, CompaniesView, TasksView } from "./CrmViews";
 import { dark } from "./crm";
 import "./opportunities.module.css";
 
@@ -36,6 +37,7 @@ export function OpportunitiesModule() {
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
   const outreach = bd.outreach && bd.outreach.oppId === selected.id ? bd.outreach : null;
+  const [tab, setTab] = useState<CrmTab>("Pipeline");
   const [toast, setToast] = useState<string | null>(null);
 
   const avgDays =
@@ -44,6 +46,10 @@ export function OpportunitiesModule() {
       : Math.round(results.reduce((a, o) => a + daysBetween(DEMO_TODAY, o.deadline), 0) / results.length);
 
   const runSearch = (q: string) => {
+    if (q.trim() === "") {
+      stub("Describe what you are looking for, or use Try sample search.");
+      return;
+    }
     const p = parseOpportunityQuery(q);
     patch({ query: q, filters: { type: p.type, location: p.location, min: p.min, max: p.max, keywords: p.keywords } });
   };
@@ -67,7 +73,8 @@ export function OpportunitiesModule() {
       <div className={`bd-surface overflow-hidden rounded-2xl border border-[#1b2c4d] text-slate-200 shadow-[0_24px_60px_-24px_rgba(8,15,35,0.85),0_2px_0_rgba(255,255,255,0.04)_inset]`}>
         <TopBar
           search={<SearchBar query={bd.query} onChange={(q) => patch({ query: q })} onSearch={runSearch} />}
-          onStub={stub}
+          tab={tab}
+          onTab={setTab}
         />
         <div className="flex min-w-0">
           <Rail />
@@ -116,7 +123,8 @@ export function OpportunitiesModule() {
                 <p className="font-semibold text-white">No opportunities match these filters</p>
                 <p className="mt-1 text-sm text-slate-400">Try Clear filters or the sample search.</p>
               </div>
-            ) : (
+            ) : null}
+            {results.length > 0 && tab === "Pipeline" && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <div role="region" aria-label="Opportunity pipeline board, scrollable" tabIndex={0} className="bd-scroll min-w-0 overflow-x-auto [background:linear-gradient(to_right,transparent_calc(100%-1.25rem),rgba(8,15,30,.55))] bg-right bg-no-repeat">
                   <p className="mb-2 text-[11px] text-slate-400 xl:hidden">Scroll sideways to see the Approval column.</p>
@@ -133,17 +141,24 @@ export function OpportunitiesModule() {
                 <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
               </div>
             )}
-
-            {results.length > 0 && <Forecast rows={results} />}
-
-            {results.length > 0 && (
+            {results.length > 0 && tab === "Insights" && (
+              <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
+                <Forecast rows={results} />
+                <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
+              </div>
+            )}
+            {results.length > 0 && tab === "Pipeline" && <Forecast rows={results} />}
+            {results.length > 0 && tab === "Companies" && <CompaniesView rows={results} onSelect={(id) => { select(id); setTab("Opportunities"); }} />}
+            {results.length > 0 && tab === "Activities" && <ActivitiesView rows={results} decisions={bd.decisions} />}
+            {results.length > 0 && tab === "Tasks" && <TasksView rows={results} decisions={bd.decisions} />}
+            {results.length > 0 && (tab === "Pipeline" || tab === "Opportunities") && (
               <>
                 <OpportunityTable rows={results} selectedId={selected.id} decisions={bd.decisions} activeProjectId={state.activeProjectId} onSelect={select} />
                 <OpportunityCards rows={results} selectedId={selected.id} decisions={bd.decisions} onSelect={select} />
               </>
             )}
 
-            <OpportunityDetail opp={selected} decision={bd.decisions[selected.id]} onDecide={(d) => dispatch({ type: "BD_DECIDE", oppId: selected.id, decision: d })} />
+            {(tab === "Pipeline" || tab === "Opportunities") && <OpportunityDetail opp={selected} decision={bd.decisions[selected.id]} onDecide={(d) => dispatch({ type: "BD_DECIDE", oppId: selected.id, decision: d })} />}
             {outreach && (
               <OutreachDraft
                 opp={selected}
