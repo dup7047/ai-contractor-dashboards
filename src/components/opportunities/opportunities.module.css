@@ -1,0 +1,17 @@
+@keyframes bd-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bd-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes bd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.bd-rise { animation: bd-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.bd-grow { transform-origin: left; animation: bd-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.bd-draw { stroke-dasharray: 1; animation: bd-draw 1.1s ease-out both; }
+.bd-lift { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.bd-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3); border-color: rgba(125, 211, 252, 0.35); }
+.bd-surface { background: radial-gradient(1200px 500px at 20% -10%, #14284a 0%, transparent 60%), linear-gradient(180deg, #0b1427 0%, #080f1f 100%); }
+.bd-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.bd-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .bd-rise, .bd-grow, .bd-draw { animation: none; }
+  .bd-draw { stroke-dasharray: none; }
+  .bd-lift { transition: none; }
+  .bd-lift:hover { transform: none; }
+}

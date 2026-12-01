@@ -23,12 +23,16 @@ async function expectResults(page: Page, info: TestInfo, expected: typeof opport
 }
 
 test("BD: defaults and sample search", async ({ page }, info) => {
-  await page.goto(BD);
+  await page.goto(BD, { waitUntil: "networkidle" });
   await expect(page.getByTestId("kpi-qualified")).toContainText("7");
   await expect(page.getByTestId("kpi-discovered")).toContainText("28");
   await expect(page.getByTestId("kpi-pipeline")).toContainText("$12.4M");
   await expect(page.getByTestId("opp-detail")).toContainText("Midtown office fit-out");
-  await page.getByTestId("bd-sample-query").click();
+  // Retry the click until hydration has attached the handler (an early click is a no-op).
+  await expect(async () => {
+    await page.getByTestId("bd-sample-query").click();
+    await expect(page.getByTestId("bd-filter-location")).toHaveValue("Manhattan", { timeout: 1500 });
+  }).toPass({ timeout: 15000 });
   await expect(page.getByTestId("kpi-discovered")).toContainText("8");
   await expect(page.getByTestId("kpi-qualified")).toContainText("4");
   await expect(page.getByTestId("kpi-pipeline")).toContainText("$4.5M");
@@ -46,7 +50,7 @@ test("BD: defaults and sample search", async ({ page }, info) => {
 });
 
 test("BD: free-text query fills filters and changes rows/KPIs", async ({ page }, info) => {
-  await page.goto(BD);
+  await page.goto(BD, { waitUntil: "networkidle" });
   const q = "Residential renovations in Brooklyn over $400k";
   await page.getByTestId("bd-query-input").fill(q);
   await page.getByTestId("bd-query-submit").click();
@@ -71,7 +75,7 @@ test("BD: free-text query fills filters and changes rows/KPIs", async ({ page },
 });
 
 test("BD: each structured filter changes rows and KPIs, ranked by fit", async ({ page }, info) => {
-  await page.goto(BD);
+  await page.goto(BD, { waitUntil: "networkidle" });
   await expectResults(page, info, opportunities);
 
   // Type
@@ -114,7 +118,7 @@ test("BD: each structured filter changes rows and KPIs, ranked by fit", async ({
 
 test("BD: min-fit threshold drives the qualified KPI", async ({ page }) => {
   // The UI has no min-fit control; "qualified" is the fit >= 85 threshold. Narrow filters so only sub-85 rows remain.
-  await page.goto(BD);
+  await page.goto(BD, { waitUntil: "networkidle" });
   const low = filterOpportunities(opportunities, { ...EMPTY_FILTERS, max: 300_000 });
   expect(low.every((o) => o.fitScore < 85)).toBe(true);
   await page.getByTestId("bd-filter-max").fill("300000");
@@ -125,7 +129,7 @@ test("BD: min-fit threshold drives the qualified KPI", async ({ page }) => {
 });
 
 test("BD: non-default opportunity detail, outreach for that project, reject flow", async ({ page }, info) => {
-  await page.goto(BD);
+  await page.goto(BD, { waitUntil: "networkidle" });
   const o = byId("OPP-003");
   await selectOpp(page, info, "OPP-003");
   const detail = page.getByTestId("opp-detail");
