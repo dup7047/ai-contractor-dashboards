@@ -4,7 +4,7 @@ import { formatCompactCurrency, formatCurrency } from "@/lib/format";
 import { effectiveStage } from "@/lib/opportunities";
 import { IconCalendar } from "./Icons";
 import { avatarBg, fitTone, initials, ownerOf, tier } from "./crm";
-import css from "./opportunities.module.css";
+import "./opportunities.module.css";
 
 const STAGES: { key: OppStage; label: string }[] = [
   { key: "discovery", label: "Discovery" },
@@ -36,7 +36,7 @@ export function PipelineBoard({
   onSelect: (id: string) => void;
 }) {
   return (
-    <ol aria-label="Pipeline stages" className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+    <ol aria-label="Pipeline stages" className="grid grid-cols-4 gap-3">
       {STAGES.map((s, si) => {
         const list = rows.filter((o) => effectiveStage(o, decisions) === s.key);
         const total = list.reduce((a, o) => a + o.value, 0);
@@ -47,7 +47,7 @@ export function PipelineBoard({
             data-testid={`bd-stage-${s.key}`}
             aria-current={on ? "step" : undefined}
             style={{ animationDelay: `${si * 60}ms` }}
-            className={`${css.rise} min-w-0 rounded-2xl border bg-[#0e192f] p-2.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.7)] ${on ? "border-sky-400/60 ring-1 ring-sky-400/30" : "border-white/10"}`}
+            className={`bd-rise min-w-0 rounded-2xl border bg-[#0e192f] p-2.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.7)] ${on ? "border-sky-400/60 ring-1 ring-sky-400/30" : "border-white/10"}`}
           >
             <div className="rounded-xl bg-white/5 px-3 py-2">
               <div className="flex items-center justify-between gap-2">
@@ -65,7 +65,7 @@ export function PipelineBoard({
                 const sel = o.id === selectedId;
                 const owner = ownerOf(o);
                 return (
-                  <li key={o.id} data-testid={`opp-kcard-${o.id}`} className={`${css.lift} rounded-xl border bg-[#15233f] p-3 ${sel ? "border-sky-400/70" : "border-white/10"}`}>
+                  <li key={o.id} data-testid={`opp-kcard-${o.id}`} className={`bd-lift rounded-xl border bg-[#15233f] p-3 ${sel ? "border-sky-400/70" : "border-white/10"}`}>
                     <button type="button" aria-pressed={sel} onClick={() => onSelect(o.id)} className="block w-full truncate text-left text-[13px] font-semibold text-white hover:text-sky-200">
                       {o.title}
                     </button>
@@ -76,7 +76,7 @@ export function PipelineBoard({
                       <span className="font-semibold tabular-nums text-white">{o.fitScore}%</span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-                      <div className={`${css.grow} h-full rounded-full ${fitTone(o.fitScore)}`} style={{ width: `${o.fitScore}%` }} />
+                      <div className={`bd-grow h-full rounded-full ${fitTone(o.fitScore)}`} style={{ width: `${o.fitScore}%` }} />
                     </div>
                     <div className="mt-2.5 flex items-center justify-between gap-2">
                       <span className="flex -space-x-1.5">

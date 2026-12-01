@@ -18,7 +18,7 @@ export const fitTone = (f: number) => (f >= 85 ? "bg-emerald-400" : f >= 70 ? "b
 export const dark = {
   panel: "rounded-2xl border border-white/10 bg-[#101c34]/90 shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_12px_32px_-12px_rgba(0,0,0,0.6),0_2px_6px_rgba(0,0,0,0.25)]",
   input: "rounded-full border border-white/15 bg-[#0c162b] px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-400 shadow-sm",
-  ghost: "rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-100 hover:bg-white/10",
+  ghost: "rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15",
   solid: "rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.8)] hover:bg-blue-500 disabled:opacity-50",
   muted: "text-slate-400",
 };

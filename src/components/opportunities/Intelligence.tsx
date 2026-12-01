@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import type { Opportunity } from "@/data/types";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
@@ -8,7 +8,7 @@ import { formatCompactCurrency } from "@/lib/format";
 import type { BidRecommendation } from "@/lib/opportunities";
 import { IconActivity, IconCheck, IconClock, IconSpark } from "./Icons";
 import { dark } from "./crm";
-import css from "./opportunities.module.css";
+import "./opportunities.module.css";
 
 function Gauge({ value }: { value: number }) {
   const r = 52;
@@ -37,12 +37,12 @@ const ACTIVITY = [
   { t: "2 days ago", d: "Customer contacts matched to Atlas past projects" },
 ];
 
-export function Intelligence({ opp, rec, pipeline, qualified, children }: { opp: Opportunity; rec: BidRecommendation; pipeline: number; qualified: number; children?: React.ReactNode }) {
+export function Intelligence({ opp, rec, pipeline, qualified, children }: { opp: Opportunity; rec: BidRecommendation; pipeline: number; qualified: number; children?: ReactNode }) {
   const [tab, setTab] = useState<"insights" | "activity">("insights");
   const days = daysBetween(DEMO_TODAY, opp.deadline);
   const verdictCls = rec.verdict === "Bid" ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/40" : rec.verdict === "Review" ? "bg-amber-500/20 text-amber-200 border-amber-400/40" : "bg-slate-500/25 text-slate-200 border-slate-400/40";
   return (
-    <section data-testid="panel-findings" aria-live="polite" className={`${dark.panel} ${css.rise} flex min-w-0 flex-col gap-3 p-4`} style={{ animationDelay: "120ms" }}>
+    <section data-testid="panel-findings" aria-live="polite" className={`${dark.panel} bd-rise flex min-w-0 flex-col gap-3 p-4`} style={{ animationDelay: "120ms" }}>
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-sm font-bold text-white">
           <span className="grid h-6 w-6 place-items-center rounded-lg bg-sky-500/20 text-sky-300"><IconSpark size={13} /></span>

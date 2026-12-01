@@ -1,6 +1,6 @@
 import type { Opportunity } from "@/data/types";
 import { formatCompactCurrency } from "@/lib/format";
-import css from "./opportunities.module.css";
+import "./opportunities.module.css";
 import { dark } from "./crm";
 
 
@@ -25,7 +25,7 @@ export function Forecast({ rows }: { rows: Opportunity[] }) {
   const area = pts.length ? `${line("weighted")} L${x(pts.length - 1)} ${H - B} L${x(0)} ${H - B}Z` : "";
   const mon = (m: string) => new Date(`${m}-15T00:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
   return (
-    <section aria-label="Pipeline value forecast" className={`${dark.panel} ${css.rise} p-4`} style={{ animationDelay: "200ms" }}>
+    <section aria-label="Pipeline value forecast" className={`${dark.panel} bd-rise p-4`} style={{ animationDelay: "200ms" }}>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold text-white">Pipeline value forecast</h2>
@@ -36,7 +36,7 @@ export function Forecast({ rows }: { rows: Opportunity[] }) {
           <li className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-2.5 py-1"><span className="h-2 w-2 rounded-full bg-violet-400" />Expected (fit-weighted)</li>
         </ul>
       </div>
-      <div role="region" aria-label="Pipeline forecast chart, scrollable" tabIndex={0} className={`${css.scroll} max-w-full overflow-x-auto rounded-lg`}>
+      <div role="region" aria-label="Pipeline forecast chart, scrollable" tabIndex={0} className={`bd-scroll max-w-full overflow-x-auto rounded-lg`}>
         {pts.length === 0 ? (
           <p className="py-8 text-center text-sm text-slate-400">No opportunities to forecast.</p>
         ) : (
@@ -54,8 +54,8 @@ export function Forecast({ rows }: { rows: Opportunity[] }) {
               </g>
             ))}
             <path d={area} fill="url(#bd-area)" />
-            <path d={line("total")} pathLength={1} className={css.draw} fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d={line("weighted")} pathLength={1} className={css.draw} fill="none" stroke="#a78bfa" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={line("total")} pathLength={1} className="bd-draw" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={line("weighted")} pathLength={1} className="bd-draw" fill="none" stroke="#a78bfa" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             {pts.map((p, i) => (
               <g key={p.m}>
                 <circle cx={x(i)} cy={y(p.total)} r="3.5" fill="#38bdf8" stroke="#0b1427" strokeWidth="1.5" />

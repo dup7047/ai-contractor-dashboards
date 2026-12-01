@@ -1,84 +1,172 @@
 "use client";
 
-import { useMemo } from "react";
-import { ModuleTemplate } from "@/components/module/ModuleTemplate";
+import { useMemo, useState } from "react";
+import { NextStepLink } from "@/components/ui/NextStepLink";
+import { moduleByKey } from "@/data/modules";
 import { opportunities } from "@/data/opportunities";
+import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
-import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankOpportunities, recommendBid, stageCounts, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
+import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankOpportunities, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { OppFilters } from "@/state/types";
 import { FilterPanel } from "./FilterPanel";
+import { Forecast } from "./Forecast";
+import { IconPlus } from "./Icons";
+import { Intelligence } from "./Intelligence";
+import { KpiStrip } from "./KpiStrip";
 import { OpportunityCards } from "./OpportunityCards";
 import { OpportunityDetail } from "./OpportunityDetail";
 import { OpportunityTable } from "./OpportunityTable";
 import { OutreachDraft } from "./OutreachDraft";
+import { PipelineBoard } from "./PipelineBoard";
+import { Rail } from "./Rail";
 import { SearchBar } from "./SearchBar";
-import { StageStrip } from "./StageStrip";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { TopBar } from "./TopBar";
+import { dark } from "./crm";
+import "./opportunities.module.css";
 
 export function OpportunitiesModule() {
   const { state, dispatch } = useDemo();
   const { bd } = state.global;
+  const meta = moduleByKey("bd");
   const results = useMemo(() => rankOpportunities(filterOpportunities(opportunities, bd.filters)), [bd.filters]);
   const summary = summarizeOpportunities(results, bd.decisions);
   const selected = opportunities.find((o) => o.id === bd.selectedOppId) ?? opportunities[0];
   const rec = recommendBid(selected);
-  const counts = stageCounts(results, bd.decisions);
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
   const outreach = bd.outreach && bd.outreach.oppId === selected.id ? bd.outreach : null;
+  const [toast, setToast] = useState<string | null>(null);
+
+  const avgDays =
+    results.length === 0
+      ? 0
+      : Math.round(results.reduce((a, o) => a + daysBetween(DEMO_TODAY, o.deadline), 0) / results.length);
 
   const runSearch = (q: string) => {
     const p = parseOpportunityQuery(q);
     patch({ query: q, filters: { type: p.type, location: p.location, min: p.min, max: p.max, keywords: p.keywords } });
   };
   const select = (id: string) => patch({ selectedOppId: id });
+  const stub = (m: string) => {
+    setToast(m);
+    window.setTimeout(() => setToast((cur) => (cur === m ? null : cur)), 3200);
+  };
 
   return (
-    <ModuleTemplate
-      moduleKey="bd"
-      kpis={[
-        { key: "qualified", value: summary.qualified, label: "qualified" },
-        { key: "discovered", value: summary.discovered, label: "discovered" },
-        { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline" },
-      ]}
-      workspace={
-        <div className="flex flex-col gap-4">
-          <SearchBar query={bd.query} onChange={(q) => patch({ query: q })} onSearch={runSearch} />
-          <FilterPanel filters={bd.filters} onChange={setFilters} onClear={() => patch({ query: "", filters: { ...EMPTY_FILTERS } })} />
-          <p data-testid="bd-results-count" aria-live="polite" className="text-sm font-medium">
-            Showing {results.length} of {opportunities.length} opportunities
-          </p>
-          <StageStrip counts={counts} selected={effectiveStage(selected, bd.decisions)} />
-          {results.length === 0 ? (
-            <EmptyState title="No opportunities match these filters">Try Clear filters or the sample search.</EmptyState>
-          ) : (
-            <>
-              <OpportunityTable rows={results} selectedId={selected.id} decisions={bd.decisions} activeProjectId={state.activeProjectId} onSelect={select} />
-              <OpportunityCards rows={results} selectedId={selected.id} decisions={bd.decisions} onSelect={select} />
-            </>
-          )}
-        </div>
-      }
-      findings={
-        <div className="space-y-2 text-sm">
-          <p>Recommend Midtown: commercial fit-out experience.</p>
-          <p>
-            {selected.title}: <strong>{rec.verdict}</strong>. {rec.reasons[rec.reasons.length - 1]}
-          </p>
-        </div>
-      }
-      primary={{ label: "Draft outreach", onClick: () => patch({ outreach: { oppId: selected.id, status: "draft" } }) }}
-    >
-      <OpportunityDetail opp={selected} decision={bd.decisions[selected.id]} onDecide={(d) => dispatch({ type: "BD_DECIDE", oppId: selected.id, decision: d })} />
-      {outreach && (
-        <OutreachDraft
-          opp={selected}
-          status={outreach.status}
-          onApprove={() => patch({ outreach: { oppId: selected.id, status: "approved" } })}
-          onDiscard={() => patch({ outreach: { oppId: selected.id, status: "discarded" } })}
+    <div className="flex flex-col gap-4">
+      <header>
+        <h1 data-testid="module-title" className="text-2xl font-bold text-ink">
+          {meta.title}
+        </h1>
+        <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">
+          ATLAS CONSTRUCTION / SAMPLE DATA
+        </p>
+      </header>
+
+      <div className={`bd-surface overflow-hidden rounded-2xl border border-[#1b2c4d] text-slate-200 shadow-[0_24px_60px_-24px_rgba(8,15,35,0.85),0_2px_0_rgba(255,255,255,0.04)_inset]`}>
+        <TopBar
+          search={<SearchBar query={bd.query} onChange={(q) => patch({ query: q })} onSearch={runSearch} />}
+          onStub={stub}
         />
+        <div className="flex min-w-0">
+          <Rail />
+          <div className="min-w-0 flex-1 space-y-4 p-4 sm:p-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold tracking-tight text-white">Opportunity Pipeline</h2>
+                <p className="text-xs text-slate-400">Track deal progress, pipeline health, and bid deadlines.</p>
+              </div>
+              <button
+                type="button"
+                className={`${dark.solid} inline-flex items-center gap-1.5`}
+                onClick={() => stub("Adding an opportunity is simulated in this demo and is not saved.")}
+              >
+                <IconPlus size={14} /> Add opportunity
+              </button>
+            </div>
+
+            <FilterPanel filters={bd.filters} onChange={setFilters} onClear={() => patch({ query: "", filters: { ...EMPTY_FILTERS } })} />
+
+            <KpiStrip
+              items={[
+                { key: "discovered", value: summary.discovered, label: "Active opportunities", sub: "in the current view" },
+                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "Pipeline value", sub: "sum of listed bids" },
+                { key: "qualified", value: summary.qualified, label: "Qualified", sub: "fit score 85% or higher" },
+                { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "Avg days to bid", sub: "until the bid deadline" },
+              ]}
+            />
+
+            <p data-testid="bd-results-count" aria-live="polite" className="text-sm font-medium text-slate-300">
+              Showing {results.length} of {opportunities.length} opportunities
+            </p>
+
+            {results.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-white/20 bg-white/5 px-4 py-10 text-center">
+                <p className="font-semibold text-white">No opportunities match these filters</p>
+                <p className="mt-1 text-sm text-slate-400">Try Clear filters or the sample search.</p>
+              </div>
+            ) : (
+              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+                <div role="region" aria-label="Opportunity pipeline board, scrollable" tabIndex={0} className={`bd-scroll min-w-0 overflow-x-auto`}>
+                  <div className="min-w-[52rem]">
+                    <PipelineBoard
+                      rows={results}
+                      decisions={bd.decisions}
+                      selectedId={selected.id}
+                      selectedStage={effectiveStage(selected, bd.decisions)}
+                      onSelect={select}
+                    />
+                  </div>
+                </div>
+                <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
+              </div>
+            )}
+
+            {results.length > 0 && <Forecast rows={results} />}
+
+            {results.length > 0 && (
+              <>
+                <OpportunityTable rows={results} selectedId={selected.id} decisions={bd.decisions} activeProjectId={state.activeProjectId} onSelect={select} />
+                <OpportunityCards rows={results} selectedId={selected.id} decisions={bd.decisions} onSelect={select} />
+              </>
+            )}
+
+            <OpportunityDetail opp={selected} decision={bd.decisions[selected.id]} onDecide={(d) => dispatch({ type: "BD_DECIDE", oppId: selected.id, decision: d })} />
+            {outreach && (
+              <OutreachDraft
+                opp={selected}
+                status={outreach.status}
+                onApprove={() => patch({ outreach: { oppId: selected.id, status: "approved" } })}
+                onDiscard={() => patch({ outreach: { oppId: selected.id, status: "discarded" } })}
+              />
+            )}
+          </div>
+        </div>
+      </div>
+
+      {toast && (
+        <p role="status" aria-live="polite" className="rounded-xl border border-sky-400/30 bg-[#101c34] px-4 py-2 text-sm text-slate-100">
+          {toast}
+        </p>
       )}
-    </ModuleTemplate>
+
+      <button
+        type="button"
+        data-testid="primary-action"
+        onClick={() => patch({ outreach: { oppId: selected.id, status: "draft" } })}
+        className="flex w-full items-center justify-between rounded-2xl bg-blue-600 px-5 py-4 text-left text-base font-semibold text-white shadow-[0_12px_28px_-12px_rgba(37,99,235,0.9)] hover:bg-blue-500"
+      >
+        <span>Draft outreach</span>
+        <span aria-hidden="true">›</span>
+      </button>
+
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
+        <p data-testid="agent-workflow" className="text-sm text-muted">
+          <span className="font-semibold text-ink">Agent workflow:</span> {meta.workflow}
+        </p>
+        <NextStepLink href={meta.nextStep.href} label={meta.nextStep.label} />
+      </footer>
+    </div>
   );
 }

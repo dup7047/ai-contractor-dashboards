@@ -2,7 +2,7 @@
 
 import { Pill } from "./Pill";
 import { dark } from "./crm";
-import css from "./opportunities.module.css";
+import "./opportunities.module.css";
 import type { Opportunity } from "@/data/types";
 import { DEMO_TODAY, daysBetween, formatDate } from "@/lib/demoDate";
 import { formatCurrency } from "@/lib/format";
@@ -21,7 +21,7 @@ export function OpportunityDetail({
   const rec = recommendBid(opp);
   const days = daysBetween(DEMO_TODAY, opp.deadline);
   return (
-    <section data-testid="opp-detail" aria-label="Opportunity detail" className={`${dark.panel} ${css.rise} p-4 text-slate-200`}>
+    <section data-testid="opp-detail" aria-label="Opportunity detail" className={`${dark.panel} bd-rise p-4 text-slate-200`}>
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-base font-bold text-white">{opp.title}</h2>
         <Pill tone="info">Fictional sample opportunity, not a real bid</Pill>

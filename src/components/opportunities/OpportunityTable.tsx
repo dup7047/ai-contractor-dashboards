@@ -4,7 +4,7 @@ import { formatCurrency } from "@/lib/format";
 import { effectiveStage, recommendBid, type BidVerdict } from "@/lib/opportunities";
 import { Pill } from "./Pill";
 import { dark } from "./crm";
-import css from "./opportunities.module.css";
+import "./opportunities.module.css";
 
 const TONE: Record<BidVerdict, "ok" | "warn" | "neutral"> = { Bid: "ok", Review: "warn", "No-bid": "neutral" };
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -21,7 +21,7 @@ export function OpportunityTable({ rows, selectedId, decisions, activeProjectId,
   return (
     <div className={`hidden md:block ${dark.panel} p-3`}>
       <h3 className="mb-2 px-1 text-sm font-bold text-white">Ranked opportunities</h3>
-      <div role="region" aria-label="Ranked opportunities" tabIndex={0} className={`${css.scroll} max-h-[28rem] max-w-full overflow-auto rounded-lg`}>
+      <div role="region" aria-label="Ranked opportunities" tabIndex={0} className={`bd-scroll max-h-[28rem] max-w-full overflow-auto rounded-lg`}>
         <table className="w-full text-left text-xs text-slate-200">
           <caption className="sr-only">Opportunities ranked by fit, then bid deadline</caption>
           <thead className="sticky top-0 bg-[#16243f]">

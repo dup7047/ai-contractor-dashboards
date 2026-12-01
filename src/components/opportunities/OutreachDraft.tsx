@@ -2,7 +2,7 @@
 
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { dark } from "./crm";
-import css from "./opportunities.module.css";
+import "./opportunities.module.css";
 import type { Opportunity } from "@/data/types";
 import { draftOutreach } from "@/lib/opportunities";
 
@@ -20,7 +20,7 @@ export function OutreachDraft({
   const d = draftOutreach(opp);
   const text = status === "approved" ? "Approved (demo, not sent)" : status === "discarded" ? "Discarded (demo, not sent)" : "Draft only, not sent. Awaiting approval (demo, not sent)";
   return (
-    <section aria-label="Outreach draft" className={`${dark.panel} ${css.rise} p-4 text-slate-200`}>
+    <section aria-label="Outreach draft" className={`${dark.panel} bd-rise p-4 text-slate-200`}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-bold text-white">Outreach draft</h3>
         <SimulatedBadge />
