@@ -9,6 +9,15 @@ const TILES: [string, string, string, string, string][] = [
   ["roi", "Measure your business performance", "View AI impact & ROI", "/roi-calculator", "Business ROI calculator"],
 ];
 
+const TAGLINES: Record<string, string> = {
+  bd: "Win more contracts",
+  estimation: "Protect profit margins",
+  pm: "Deliver projects on time",
+  documents: "Prevent costly mistakes",
+  assistant: "Reduce administrative work",
+  roi: "Measure recovered time",
+};
+
 const SITES = ["portfolio", "commercial", "luxury", "ai", "portal"];
 
 test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ page }) => {
@@ -19,6 +28,7 @@ test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ 
   for (const [key, tagline, metric, route] of TILES) {
     const tile = page.getByTestId(`launch-tile-${key}`);
     await expect(tile).toContainText(tagline);
+    await expect(page.getByTestId(`launch-tagline-${key}`)).toHaveText(TAGLINES[key]);
     await expect(page.getByTestId(`launch-metric-${key}`)).toContainText(metric);
     await expect(tile.getByRole("link", { name: /Launch application/ })).toHaveAttribute("href", new RegExp(route.replace(/\//g, "\\/") + "\\/?$"));
   }
