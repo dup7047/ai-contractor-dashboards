@@ -22,9 +22,9 @@ export function AnalysisPanel({ analyzed, stage, findings, actions, onSource }: 
         <>
           <ul className="flex flex-col gap-3">{findings.map((f) => <FindingCard key={f.id} finding={f} onSource={onSource} />)}</ul>
           {actions.length > 0 && (
-            <div>
-              <h3 className="text-sm font-bold text-teal-700">Recommended actions</h3>
-              <ul className="list-disc pl-5 text-sm">{actions.map((a) => <li key={a}>{a}</li>)}</ul>
+            <div className="rounded-xl bg-slate-50 p-3">
+              <h3 className="text-sm font-bold text-teal-800">Recommended actions</h3>
+              <ul className="mt-1 list-disc pl-5 text-sm text-ink">{actions.map((a) => <li key={a}>{a}</li>)}</ul>
             </div>
           )}
         </>

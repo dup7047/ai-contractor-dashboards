@@ -1,11 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { SecondaryButton } from "@/components/ui/PrimaryAction";
-import { AGREEMENT_TITLE } from "@/data/agreement";
+import { AGREEMENT_TITLE, agreementText } from "@/data/agreement";
+import { DownloadIcon, FileIcon, UploadIcon, XIcon } from "./icons";
 
-export function SourcePicker({ source, uploadName, onSample, onUpload }: { source: "sample" | "upload"; uploadName?: string; onSample: () => void; onUpload: (name: string, text: string) => void }) {
+const kb = (n: number) => `${(n / 1024).toFixed(2)} KB`;
+const bytes = (s: string) => new TextEncoder().encode(s).length;
+
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = /\.txt$/i.test(name) ? name : `${name.replace(/\.pdf$/i, "")}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+export function SourcePicker({ source, uploadName, uploadText, onSample, onUpload }: { source: "sample" | "upload"; uploadName?: string; uploadText?: string; onSample: () => void; onUpload: (name: string, text: string) => void }) {
   const [status, setStatus] = useState("");
+  const [over, setOver] = useState(false);
   const handle = (file: File | undefined) => {
     if (!file) return;
     if (/\.pdf$/i.test(file.name)) {
@@ -24,19 +37,48 @@ export function SourcePicker({ source, uploadName, onSample, onUpload }: { sourc
     r.onerror = () => setStatus("Could not read that file.");
     r.readAsText(file);
   };
+  const files = [
+    { key: "sample", name: AGREEMENT_TITLE, text: agreementText, active: source === "sample" },
+    ...(uploadName && uploadText != null ? [{ key: "upload", name: uploadName, text: uploadText, active: source === "upload" }] : []),
+  ];
+  const total = files.reduce((a, f) => a + bytes(f.text), 0);
+  const iconBtn = "grid h-7 w-7 place-items-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink";
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <SecondaryButton data-testid="doc-open-sample" aria-pressed={source === "sample"} onClick={onSample}>
-          Open sample: {AGREEMENT_TITLE} (fictional)
-        </SecondaryButton>
-        <label htmlFor="doc-upload" className="text-xs font-semibold text-ink">Upload .txt agreement</label>
-        <input id="doc-upload" data-testid="doc-upload" type="file" accept=".txt,text/plain,.pdf" className="max-w-full text-sm" onChange={(e) => handle(e.target.files?.[0])} />
+      <div
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => { e.preventDefault(); setOver(false); handle(e.dataTransfer.files?.[0]); }}
+        className={`relative rounded-xl border-2 border-dashed p-4 text-center transition-colors ${over ? "border-teal-700 bg-teal-50" : "border-sky-300 bg-sky-50/60"}`}
+      >
+        <input id="doc-upload" data-testid="doc-upload" type="file" accept=".txt,text/plain,.pdf" className="peer sr-only" onChange={(e) => { handle(e.target.files?.[0]); e.target.value = ""; }} />
+        <label htmlFor="doc-upload" className="flex cursor-pointer flex-col items-center gap-1 rounded-lg text-sm text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal-700">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-teal-700 shadow-sm"><UploadIcon size={20} /></span>
+          <span className="font-semibold">Upload .txt agreement</span>
+          <span>Drop files here or <span className="font-semibold text-teal-700 underline">browse</span></span>
+          <span className="text-xs text-slate-600">.txt only · read locally, never uploaded</span>
+        </label>
       </div>
-      <p className="text-sm text-muted">
-        Showing: <strong className="text-ink">{source === "upload" ? uploadName : `${AGREEMENT_TITLE} (fictional sample)`}</strong>
-      </p>
-      <p data-testid="doc-upload-status" role="status" aria-live="polite" className="text-sm text-ink">{status}</p>
+      <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">
+        <span>Total: <strong className="tabular-nums text-ink">{kb(total)}</strong></span>
+        <span className="font-semibold">{files.length} file{files.length > 1 ? "s" : ""}</span>
+      </div>
+      <ul className="flex flex-col gap-2" aria-label="Documents">
+        {files.map((f) => (
+          <li key={f.key} className={`flex items-center gap-2 rounded-xl border bg-white p-2 shadow-sm transition-shadow hover:shadow-md ${f.active ? "border-teal-700 ring-1 ring-teal-700/30" : "border-[#e5e7eb]"}`}>
+            {f.key === "sample" ? (
+              <button type="button" data-testid="doc-open-sample" aria-pressed={f.active} aria-label={`Open sample: ${f.name} (fictional)`} onClick={onSample} className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left">
+                <FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600">Sample (fictional) · <span className="tabular-nums">{kb(bytes(f.text))}</span></span></span>
+              </button>
+            ) : (
+              <span className="flex min-w-0 flex-1 items-center gap-2"><FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600 tabular-nums">{kb(bytes(f.text))}</span></span></span>
+            )}
+            <button type="button" className={iconBtn} aria-label={`Download ${f.name}`} onClick={() => download(f.name, f.text)}><DownloadIcon /></button>
+            {f.key === "upload" && <button type="button" className={iconBtn} aria-label={`Remove ${f.name}`} onClick={onSample}><XIcon /></button>}
+          </li>
+        ))}
+      </ul>
+      <p data-testid="doc-upload-status" role="status" aria-live="polite" className="text-xs text-ink">{status}</p>
     </div>
   );
 }
