@@ -30,6 +30,7 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   await expect(page.getByTestId("kpi-qualified")).toContainText("7");
   await page.goto("/ai-solutions/estimation");
   await expect(page.getByTestId("kpi-bid")).toContainText("$575,000");
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("proposal-preview")).toBeVisible();
   await page.goto("/ai-solutions/project-management");
   await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
@@ -99,7 +100,8 @@ test("reset after persisted edits in several modules restores seeds, also after 
     await expect(page.getByTestId("kpi-bid")).toContainText("$575,000");
     await expect(page.getByTestId("est-sqft")).toHaveValue("5000");
     await expect(page.getByTestId("est-line-materials")).toHaveValue("175000");
-    await expect(page.getByTestId("proposal-preview")).toBeVisible();
+    // generating would mark the step done (story 0/5 below), so assert it is hidden again
+    await expect(page.getByTestId("proposal-preview")).toHaveCount(0);
     await expect(page.getByTestId("quote-select-A")).toHaveAttribute("aria-pressed", "false");
     await page.goto("/ai-solutions/project-management");
     await expect(page.getByTestId("kpi-risks")).toContainText("3 awaiting review");
