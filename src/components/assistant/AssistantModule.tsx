@@ -19,7 +19,8 @@ import { ExecBriefing } from "./ExecBriefing";
 import { FollowUps } from "./FollowUps";
 import { LeadCard } from "./LeadCard";
 import { LeadsTable } from "./LeadsTable";
-import { AppNav } from "./AppNav";
+import { AppNav, type EaView } from "./AppNav";
+import { AnalyticsView, ContactsView, DashboardView, SettingsView } from "./EaViews";
 import { BookingCard } from "./BookingCard";
 import { CallCard } from "./CallCard";
 import { IconPhone, IconUsers, IconCheck } from "./icons";
@@ -40,6 +41,7 @@ function EaKpi({ testId, value, label, tone, icon }: { testId: string; value: nu
 export function AssistantModule() {
   const { state, dispatch } = useDemo();
   const a = state.global.assistant;
+  const [view, setView] = useState<EaView>("calls");
   const [bookingMsg, setBookingMsg] = useState("No appointment booked yet (mock).");
   const patch = (p: Partial<typeof a>) => dispatch({ type: "ASSISTANT_PATCH", patch: p });
   const nextLeadId = () => `L-${101 + a.leads.length}`;
@@ -49,7 +51,8 @@ export function AssistantModule() {
 
   const start = () => {
     patch({ call: startSession(nextLeadId()) });
-    setBookingMsg("Call started. A time can be picked at the end of the call.");
+    setView("calls");
+    setBookingMsg(inProgress ? "Call restarted. A time can be picked at the end of the call." : "Call started. A time can be picked at the end of the call.");
   };
 
   const advance = (input: string) => {
@@ -137,14 +140,23 @@ export function AssistantModule() {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
       <section data-testid="panel-workspace" aria-label="Workspace" className={`ea-hero rounded-2xl p-2 sm:p-4 lg:p-5 self-start`}>
         <div className={`ea-app grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[128px_minmax(0,1fr)_minmax(0,1.3fr)]`}>
-          <div className="lg:row-span-2"><AppNav /></div>
-          <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
-            {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
-          </CallCard>
-          <BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
-          <div className="min-w-0 lg:col-span-2 lg:col-start-2">
-            <LeadCard lead={shown} live={inProgress} />
-          </div>
+          <div className="lg:row-span-2"><AppNav view={view} onView={setView} /></div>
+          {view === "dashboard" && <DashboardView leads={a.leads} calls={a.calls} followUps={a.followUps} />}
+          {view === "contacts" && <ContactsView leads={a.leads} />}
+          {view === "analytics" && <AnalyticsView leads={a.leads} calls={a.calls} />}
+          {view === "settings" && <SettingsView />}
+          {view === "calendar" && <div className="min-w-0 lg:col-span-2"><BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} /></div>}
+          {view === "calls" && (
+            <>
+              <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
+                {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
+              </CallCard>
+              <BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+              <div className="min-w-0 lg:col-span-2 lg:col-start-2">
+                <LeadCard lead={shown} live={inProgress} />
+              </div>
+            </>
+          )}
         </div>
       </section>
         <Panel title="AI findings" testId="panel-findings" live>

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { IconBell, IconLayers } from "./Icons";
 
-const TABS = ["Pipeline", "Opportunities", "Companies", "Activities", "Tasks", "Insights"];
+export const TABS = ["Pipeline", "Opportunities", "Companies", "Activities", "Tasks", "Insights"] as const;
+export type CrmTab = (typeof TABS)[number];
 
-export function TopBar({ search, onStub }: { search: ReactNode; onStub: (m: string) => void }) {
+export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab; onTab: (t: CrmTab) => void }) {
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-white/10 px-4 py-3">
       <div className="flex items-center gap-2 text-sm font-bold text-white">
@@ -13,13 +14,14 @@ export function TopBar({ search, onStub }: { search: ReactNode; onStub: (m: stri
         Atlas CRM
       </div>
       <nav aria-label="CRM sections" className="order-3 flex max-w-full flex-wrap gap-1 py-0.5 lg:order-none">
-        {TABS.map((t, i) => (
+        {TABS.map((t) => (
           <button
             key={t}
             type="button"
-            aria-current={i === 0 ? "page" : undefined}
-            onClick={i === 0 ? undefined : () => onStub(`${t} view is not part of this demo (simulated)`)}
-            className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition-colors ${i === 0 ? "bg-blue-600 text-white shadow-[0_4px_12px_-4px_rgba(37,99,235,0.9)]" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}
+            data-testid={`crm-tab-${t.toLowerCase()}`}
+            aria-current={tab === t ? "page" : undefined}
+            onClick={() => onTab(t)}
+            className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition-colors ${tab === t ? "bg-blue-600 text-white shadow-[0_4px_12px_-4px_rgba(37,99,235,0.9)]" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}
           >
             {t}
           </button>

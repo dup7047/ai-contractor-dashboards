@@ -44,6 +44,7 @@ export function CallCard({ active, done, leadId, lastText, onEnd, children }: { 
   const [muted, setMuted] = useState(false);
   const [hold, setHold] = useState(false);
   const [pad, setPad] = useState(false);
+  const [dialed, setDialed] = useState("");
   return (
     <section data-testid="call-card" aria-label="Call" className={`ea-card flex min-w-0 flex-col gap-4 p-5`}>
       <div className="flex items-start justify-between gap-3">
@@ -81,7 +82,17 @@ export function CallCard({ active, done, leadId, lastText, onEnd, children }: { 
         <Ctl label="Hold" pressed={hold} onClick={() => setHold(!hold)}><IconPause size={18} /></Ctl>
         <Ctl label="End Call" danger disabled={!active} onClick={onEnd}><IconPhoneOff size={18} /></Ctl>
       </div>
-      <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-violet-800"><IconSparkle size={13} />{active ? "AI is listening..." : "AI is standing by · start a simulated call"}</p>
+      {pad && (
+        <div data-testid="call-keypad" role="group" aria-label="Keypad (simulated)" className="mx-auto flex w-full max-w-[220px] flex-col gap-2">
+          <output data-testid="call-keypad-display" className="block h-7 rounded-lg bg-violet-50 px-3 py-1 text-center text-sm font-semibold tabular-nums text-slate-900">{dialed || "Tap digits (simulated)"}</output>
+          <div className="grid grid-cols-3 gap-1.5">
+            {["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((k) => (
+              <button key={k} type="button" onClick={() => setDialed((d) => (d + k).slice(-12))} className="h-9 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-800 hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-violet-700">{k}</button>
+            ))}
+          </div>
+        </div>
+      )}
+      <p data-testid="call-status-line" className="flex items-center justify-center gap-1.5 text-xs font-medium text-violet-800"><IconSparkle size={13} />{hold ? "Caller on hold (simulated)" : muted ? "Microphone muted (simulated)" : active ? "AI is listening..." : "AI is standing by · start a simulated call"}</p>
       {children}
     </section>
   );

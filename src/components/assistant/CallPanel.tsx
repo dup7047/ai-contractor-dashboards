@@ -11,10 +11,12 @@ import { Transcript } from "./Transcript";
 
 export function CallPanel({ session, booked, onSend }: { session: CallSession; booked: string[]; onSend: (text: string) => void }) {
   const [text, setText] = useState("");
+  const [hint, setHint] = useState(false);
   const idx = STEPS.indexOf(session.step as (typeof STEPS)[number]);
   const send = (v: string) => {
     onSend(v);
     setText("");
+    setHint(false);
   };
   return (
     <section data-testid="call-panel" aria-label="Simulated call" className="flex flex-col gap-3 border-t border-slate-200 pt-4">
@@ -28,12 +30,13 @@ export function CallPanel({ session, booked, onSend }: { session: CallSession; b
       {!session.done && (
         <>
           <QuickReplies options={stepOptions(session, booked)} onPick={send} />
-          <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (text.trim()) send(text); }}>
+          <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (text.trim()) send(text); else setHint(true); }}>
             <Field id="call-input" label="Or type the caller's reply" className="min-w-[200px] flex-1">
               <input id="call-input" data-testid="call-input" className={inputClass} value={text} onChange={(e) => setText(e.target.value)} />
             </Field>
             <button type="submit" data-testid="call-send" className="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700">Send</button>
           </form>
+          {hint && <p role="status" data-testid="call-input-hint" className="text-xs font-medium text-slate-800">Type the caller&apos;s reply or pick a quick reply first.</p>}
         </>
       )}
     </section>
