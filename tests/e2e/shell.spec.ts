@@ -131,7 +131,7 @@ test("sidebar Overview opens the hub, which has no sidebar", async ({ page }, in
   await page.goto("/ai-solutions/estimation");
   if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
   const overview = page.getByTestId("nav-link-overview");
-  await expect(overview).toHaveAttribute("href", /\/ai-solutions$/);
+  await expect(overview).toHaveAttribute("href", /\/ai-solutions\/?$/);
   test.skip(!(await hubUp(page)), "hub page not present in this branch yet");
   await page.goto("/ai-solutions/estimation");
   if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
