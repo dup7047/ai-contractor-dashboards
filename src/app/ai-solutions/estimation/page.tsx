@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ModuleStub } from "@/components/module/ModuleStub";
+import { EstimationModule } from "@/components/estimation/EstimationModule";
 
 export const metadata: Metadata = { title: "Estimation" };
 
 export default function Page() {
-  return <ModuleStub moduleKey="estimation" />;
+  return <EstimationModule />;
 }
