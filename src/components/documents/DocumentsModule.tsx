@@ -109,7 +109,7 @@ export function DocumentsModule() {
   // Edits are keyed to project + clause default + reset count, so a switch or Reset always falls back to the clause value.
   const noticeKey = `${state.activeProjectId}|${defaultNoticeDays}|${resetMessage ?? ""}`;
   const [noticeEdit, setNoticeEdit] = useState<{ key: string; days: number } | null>(null);
-  const noticeDays = noticeEdit && noticeEdit.key === noticeKey ? noticeEdit.days : (docs.notice.days ?? defaultNoticeDays);
+  const noticeDays = noticeEdit && noticeEdit.key === noticeKey ? noticeEdit.days : defaultNoticeDays;
   useEffect(() => { setNoticeEdit(null); }, [noticeKey]);
   const setNoticeDays = (n: number) => setNoticeEdit({ key: noticeKey, days: n });
   const jump = (id: string) => { setTab(id); jumpTo(id); };
