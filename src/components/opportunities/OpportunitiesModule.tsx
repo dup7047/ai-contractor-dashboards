@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { NextStepLink } from "@/components/ui/NextStepLink";
+import { projectById } from "@/data/projects";
 import { moduleByKey } from "@/data/modules";
 import { opportunities } from "@/data/opportunities";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
 import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankOpportunities, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
+import { select as demoSelect } from "@/lib/demoStore";
+import { inboundToOpportunity } from "@/lib/inboundOpportunity";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { OppFilters } from "@/state/types";
 import { FilterPanel } from "./FilterPanel";
@@ -30,15 +33,36 @@ export function OpportunitiesModule() {
   const { state, dispatch } = useDemo();
   const { bd } = state.global;
   const meta = moduleByKey("bd");
-  const results = useMemo(() => rankOpportunities(filterOpportunities(opportunities, bd.filters)), [bd.filters]);
+  const project = projectById(state.activeProjectId);
+  const inbound = useMemo(
+    () => demoSelect.inboundOpportunities(state).map((row) => inboundToOpportunity(row, state.activeProjectId)),
+    [state],
+  );
+  const scoped = useMemo(
+    () => [...opportunities.filter((o) => o.linkedProjectId === state.activeProjectId), ...inbound],
+    [state.activeProjectId, inbound],
+  );
+  const inboundCount = inbound.length;
+  const results = useMemo(() => rankOpportunities(filterOpportunities(scoped, bd.filters)), [scoped, bd.filters]);
   const summary = summarizeOpportunities(results, bd.decisions);
-  const selected = opportunities.find((o) => o.id === bd.selectedOppId) ?? opportunities[0];
+  const qualifiedRows = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] !== "rejected");
+  const qualifiedValue = qualifiedRows.reduce((s, o) => s + o.value, 0);
+  const rejectedHigh = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] === "rejected").length;
+  const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? results[0] ?? scoped[0] ?? opportunities[0];
   const rec = recommendBid(selected);
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
   const outreach = bd.outreach && bd.outreach.oppId === selected.id ? bd.outreach : null;
   const [tab, setTab] = useState<CrmTab>("Pipeline");
   const [toast, setToast] = useState<string | null>(null);
+  const outreachRef = useRef<HTMLDivElement>(null);
+  const toastRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (outreach) outreachRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
+  }, [outreach?.oppId, outreach?.status]);
+  useEffect(() => {
+    if (toast) toastRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
+  }, [toast]);
 
   const avgDays =
     results.length === 0
@@ -107,7 +131,7 @@ export function OpportunitiesModule() {
 
             <KpiStrip
               items={[
-                { key: "qualified", value: summary.qualified, label: "qualified", sub: "fit score 85% or higher" },
+                { key: "qualified", value: summary.qualified, label: "qualified", sub: rejectedHigh > 0 ? `fit score 85% or higher, excluding ${rejectedHigh} rejected` : "fit score 85% or higher" },
                 { key: "discovered", value: summary.discovered, label: "discovered", sub: "opportunities in the current view" },
                 { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: "sum of listed bids" },
                 { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "avg to bid", sub: "until the bid deadline" },
@@ -115,7 +139,8 @@ export function OpportunitiesModule() {
             />
 
             <p data-testid="bd-results-count" aria-live="polite" className="text-sm font-medium text-slate-300">
-              Showing {results.length} of {opportunities.length} opportunities
+              Showing {results.length} of {scoped.length} opportunities linked to {project.id} {project.name}
+              {inboundCount > 0 ? <span data-testid="bd-inbound-count"> · {inboundCount} inbound from EA</span> : null}
             </p>
 
             {results.length === 0 ? (
@@ -138,13 +163,13 @@ export function OpportunitiesModule() {
                     />
                   </div>
                 </div>
-                <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
+                <Intelligence opp={selected} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
               </div>
             )}
             {results.length > 0 && tab === "Insights" && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <Forecast rows={results} />
-                <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
+                <Intelligence opp={selected} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
               </div>
             )}
             {results.length > 0 && tab === "Pipeline" && <Forecast rows={results} />}
@@ -160,19 +185,21 @@ export function OpportunitiesModule() {
 
             {(tab === "Pipeline" || tab === "Opportunities") && <OpportunityDetail opp={selected} decision={bd.decisions[selected.id]} onDecide={(d) => dispatch({ type: "BD_DECIDE", oppId: selected.id, decision: d })} />}
             {outreach && (
+              <div ref={outreachRef} data-testid="outreach-anchor" className="scroll-mt-24">
               <OutreachDraft
                 opp={selected}
                 status={outreach.status}
                 onApprove={() => patch({ outreach: { oppId: selected.id, status: "approved" } })}
                 onDiscard={() => patch({ outreach: { oppId: selected.id, status: "discarded" } })}
               />
+              </div>
             )}
           </div>
         </div>
       </div>
 
       {toast && (
-        <p role="status" aria-live="polite" className="rounded-xl border border-sky-400/30 bg-[#101c34] px-4 py-2 text-sm text-slate-100">
+        <p ref={toastRef} data-testid="bd-toast" role="status" aria-live="polite" className="rounded-xl border border-sky-400/30 bg-[#101c34] px-4 py-2 text-sm text-slate-100">
           {toast}
         </p>
       )}

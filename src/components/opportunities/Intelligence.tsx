@@ -77,7 +77,7 @@ export function Intelligence({ opp, rec, pipeline, qualified, children }: { opp:
             {opp.title}: <strong className={`ml-0.5 inline-block rounded-full border px-2 py-0.5 text-[11px] ${verdictCls}`}>{rec.verdict}</strong> <span className="text-slate-300">{rec.reasons[rec.reasons.length - 1]}</span>
           </p>
           <ul className="space-y-1.5 text-xs text-slate-300">
-            <li className="flex gap-2"><span className="mt-0.5 text-emerald-300"><IconCheck size={13} /></span>{qualified} qualified opportunities worth {formatCompactCurrency(pipeline)} in the current view.</li>
+            <li className="flex gap-2"><span className="mt-0.5 text-emerald-300"><IconCheck size={13} /></span><span data-testid="bd-qualified-worth">{qualified} qualified {qualified === 1 ? "opportunity" : "opportunities"} worth {formatCompactCurrency(pipeline)} in the current view.</span></li>
             <li className="flex gap-2"><span className="mt-0.5 text-sky-300"><IconClock size={13} /></span>Bid due in {days} days; submitting a draft this week keeps estimating on schedule.</li>
           </ul>
         </div>

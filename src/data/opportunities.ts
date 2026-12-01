@@ -1,4 +1,4 @@
-import type { FitFactors, OppStage, OppType, Opportunity } from "./types";
+import type { FitFactors, ProjectId, OppStage, OppType, Opportunity } from "./types";
 
 /** Deterministic split of a fit score into the four weighted factors (max 40/25/20/15). */
 export function splitFit(fit: number): FitFactors {
@@ -13,7 +13,7 @@ type Row = [string, string, OppType, string, string, number, number, string, Opp
 
 const rows: Row[] = [
   ["001", "Midtown office fit-out", "Commercial office", "Manhattan", "Midtown", 575000, 96, "2026-12-18", "proposal", "Harborview Office Partners (fictional)", "Dana Whitfield", "Director of Real Estate"],
-  ["002", "Brooklyn residential renovation", "Residential", "Brooklyn", "Park Slope", 420000, 91, "2026-12-22", "qualification", "Larkspur Family Trust (fictional)", "Miguel Alvarez", "Trustee"],
+  ["002", "Brooklyn residential renovation", "Residential", "Brooklyn", "Park Slope", 624456, 91, "2026-12-22", "qualification", "Larkspur Family Trust (fictional)", "Miguel Alvarez", "Trustee"],
   ["003", "Queens hotel renovation", "Hospitality", "Queens", "Long Island City", 1800000, 88, "2027-01-12", "qualification", "Bayside Hospitality Group (fictional)", "Priya Raman", "VP Development"],
   ["004", "Chelsea gallery retail build-out", "Retail", "Manhattan", "Chelsea", 640000, 87, "2026-12-08", "qualification", "Northlight Gallery LLC (fictional)", "Evan Brooks", "Operations Manager"],
   ["005", "Financial District law office refresh", "Commercial office", "Manhattan", "Financial District", 1150000, 86, "2026-12-30", "discovery", "Calloway & Reyes LLP (fictional)", "Sofia Marin", "Office Administrator"],
@@ -41,6 +41,14 @@ const rows: Row[] = [
   ["027", "Garden City medical imaging suite", "Healthcare", "Long Island", "Garden City", 160000, 45, "2027-02-20", "discovery", "Meridian Imaging (fictional)", "Dr. Paul Lindgren", "Medical Director"],
   ["028", "Brooklyn Heights co-op lobby", "Residential", "Brooklyn", "Brooklyn Heights", 120000, 41, "2027-02-25", "discovery", "Montague Court Co-op (fictional)", "Ines Duarte", "Board President"],
 ];
+
+/** Every deal belongs to the selectable project it is most relevant to (AT-001 Midtown, AT-002 Brooklyn, AT-003 Queens/LIC). */
+const LINKS: Record<string, ProjectId> = {};
+for (const [pid, ns] of Object.entries({
+  "AT-001": ["001", "004", "005", "006", "008", "009", "011", "014", "017", "020", "024"],
+  "AT-002": ["002", "010", "012", "013", "016", "019", "022", "025", "026", "028"],
+  "AT-003": ["003", "007", "015", "018", "021", "023", "027"],
+}) as [ProjectId, string[]][]) for (const n of ns) LINKS[n] = pid;
 
 function slug(s: string): string {
   return s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a-z ]/g, "").trim().replace(/\s+/g, ".");
@@ -88,6 +96,6 @@ export const opportunities: Opportunity[] = rows.map(
       email: `${slug(contact)}@example.com`,
       phone: `212-555-01${String(10 + i).padStart(2, "0")}`,
     },
-    ...(n === "001" ? { linkedProjectId: "AT-001" as const } : n === "002" ? { linkedProjectId: "AT-002" as const } : {}),
+    linkedProjectId: LINKS[n],
   }),
 );

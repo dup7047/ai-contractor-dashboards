@@ -2,6 +2,7 @@ import type { Opportunity } from "@/data/types";
 import { formatDate } from "@/lib/demoDate";
 import { formatCurrency } from "@/lib/format";
 import { effectiveStage, recommendBid, type BidVerdict } from "@/lib/opportunities";
+import { isInboundOpportunityId } from "@/lib/inboundOpportunity";
 import { Pill } from "./Pill";
 import { dark } from "./crm";
 import "./opportunities.module.css";
@@ -44,7 +45,8 @@ export function OpportunityTable({ rows, selectedId, decisions, activeProjectId,
                     <button type="button" aria-pressed={sel} onClick={() => onSelect(o.id)} className="text-left font-semibold text-sky-300 underline-offset-2 hover:underline">
                       {o.title}
                     </button>
-                    {o.linkedProjectId === activeProjectId && <span className="ml-2"><Pill tone="info">Active project</Pill></span>}
+                    {isInboundOpportunityId(o.id) && <span data-testid={`inbound-badge-${o.id}`} className="ml-2"><Pill tone="ok">Inbound</Pill></span>}
+                    {o.linkedProjectId === activeProjectId && !isInboundOpportunityId(o.id) && <span className="ml-2"><Pill tone="info">Active project</Pill></span>}
                     {decisions[o.id] && <span className="ml-2"><Pill tone={decisions[o.id] === "approved" ? "ok" : "danger"}>{cap(decisions[o.id])}</Pill></span>}
                   </th>
                   <td className="px-3 py-2">{o.type}</td>

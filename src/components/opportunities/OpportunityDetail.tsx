@@ -53,6 +53,11 @@ export function OpportunityDetail({
           </div>
         </div>
         <FitBreakdown opp={opp} />
+        {opp.id === "OPP-001" && (
+          <p data-testid="opp-under-construction" className="text-xs text-amber-200 md:col-span-2">
+            Note: this job (AT-001 Midtown) is already under construction; the proposal stage here is historical.
+          </p>
+        )}
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
         <button type="button" className={dark.solid} data-testid="opp-approve" onClick={() => onDecide("approved")} disabled={decision === "approved"}>
