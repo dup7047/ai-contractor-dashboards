@@ -117,7 +117,7 @@ export function OpportunitiesModule() {
                 <p className="mt-1 text-sm text-slate-400">Try Clear filters or the sample search.</p>
               </div>
             ) : (
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+              <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <div role="region" aria-label="Opportunity pipeline board, scrollable" tabIndex={0} className="bd-scroll min-w-0 overflow-x-auto [background:linear-gradient(to_right,transparent_calc(100%-1.25rem),rgba(8,15,30,.55))] bg-right bg-no-repeat">
                   <p className="mb-2 text-[11px] text-slate-400 xl:hidden">Scroll sideways to see the Approval column.</p>
                   <div className="min-w-[44rem]">
