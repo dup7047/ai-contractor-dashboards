@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { Slot } from "@/data/types";
+import type { ProjectId } from "@/data/types";
+import { slotById } from "@/data/slots";
 import "./assistant.css";
 import { IconCalendar, IconCheck, IconChevronLeft, IconChevronRight } from "./icons";
 
@@ -10,7 +12,7 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; booked: string[]; status: string; onPick: (s: Slot) => void }) {
+export function BookingCard({ projectId, slots, booked, status, onPick }: { projectId: ProjectId; slots: Slot[]; booked: string[]; status: string; onPick: (s: Slot) => void }) {
   const baseDays = Array.from(new Set(slots.map((x) => x.date)));
   const [week, setWeek] = useState(0);
   const days = week === 0 ? baseDays : baseDays.map((d) => shift(d, week * 7));
@@ -21,8 +23,10 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
   const dayNum = (d: string) => Number(d.slice(8));
   const dow = (d: string) => DOW[new Date(`${d}T12:00:00Z`).getUTCDay()];
   const dayLabel = (d: string) => `${dow(d)[0]}${dow(d).slice(1).toLowerCase()}, ${MON[Number(d.slice(5, 7)) - 1]} ${dayNum(d)}`;
-  const slotsFor = (d: string) => (isReal ? slots.filter((x) => x.date === d) : slots.filter((x) => x.date === baseDays[days.indexOf(d)]).map((x, i) => ({ ...x, id: `${x.id}-w${week}`, date: d, busy: (i + days.indexOf(d) + week) % 4 === 0 })));
-  const weekLabel = `${MON[Number(days[0].slice(5, 7)) - 1]} ${dayNum(days[0])}–${dayNum(days[4])}, 2026`;
+  const slotsFor = (d: string) => (isReal ? slots.filter((x) => x.date === d) : slots.filter((x) => x.date === baseDays[days.indexOf(d)]).map((x, i) => slotById(projectId, `${x.id}-w${week}`)!));
+  const mon = (d: string) => MON[Number(d.slice(5, 7)) - 1];
+  const last = days[days.length - 1];
+  const weekLabel = `${mon(days[0])} ${dayNum(days[0])}–${mon(last) === mon(days[0]) ? "" : `${mon(last)} `}${dayNum(last)}, 2026`;
   const monthLabel = `${MONTHS[Number(days[0].slice(5, 7)) - 1]} 2026`;
   return (
     <section data-testid="booking-card" aria-label="Book appointment" className={`ea-card ea-card2 min-w-0 p-5`}>
@@ -63,7 +67,7 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
                     <button
                       type="button"
                       data-testid={`slot-${x.id}`}
-                      disabled={x.busy || isBooked || !isReal}
+                      disabled={x.busy || isBooked}
                       onClick={() => { setSel(d); onPick(x); }}
                       className={`ea-slot relative flex w-full flex-col items-center rounded-lg border px-1 py-2 whitespace-nowrap text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-gradient-to-br from-violet-700 to-violet-600 text-white shadow-md" : x.busy ? "border-slate-200 bg-slate-100 text-slate-600" : "border-slate-200 bg-white text-slate-800"}`}
                     >

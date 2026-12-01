@@ -54,7 +54,7 @@ test("addLead, bookSlot, logCall append without duplicates", () => {
     transcript: [],
   };
   s = reducer(s, logCallTo(s, rec));
-  expect(s.global.assistant.calls.some((c) => c.id === "C-TEST")).toBe(true);
+  expect(s.projects[s.activeProjectId].assistant.calls.some((c) => c.id === "C-TEST")).toBe(true);
 });
 
 test("assignTask, flagRisk, decideOpportunity", () => {

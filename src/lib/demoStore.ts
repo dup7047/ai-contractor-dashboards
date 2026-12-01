@@ -69,19 +69,19 @@ export function setActiveProject(id: ProjectId): Action {
 
 /** Builders take the current state slice so they stay pure and testable. Prefer `useDemoStore()`. */
 export function addLeadTo(state: DemoState, lead: Lead): Action {
-  const cur = state.global.assistant.leads;
+  const cur = state.projects[state.activeProjectId].assistant.leads;
   if (cur.some((l) => l.id === lead.id)) return { type: "ASSISTANT_PATCH", patch: {} };
   return { type: "ASSISTANT_PATCH", patch: { leads: [...cur, lead] } };
 }
 
 export function logCallTo(state: DemoState, record: CallRecord): Action {
-  const cur = state.global.assistant.calls;
+  const cur = state.projects[state.activeProjectId].assistant.calls;
   if (cur.some((c) => c.id === record.id)) return { type: "ASSISTANT_PATCH", patch: {} };
   return { type: "ASSISTANT_PATCH", patch: { calls: [...cur, record] } };
 }
 
 export function bookSlotTo(state: DemoState, slotId: string): Action {
-  const cur = state.global.assistant.bookings;
+  const cur = state.projects[state.activeProjectId].assistant.bookings;
   if (cur.includes(slotId)) return { type: "ASSISTANT_PATCH", patch: {} };
   return { type: "ASSISTANT_PATCH", patch: { bookings: [...cur, slotId] } };
 }
@@ -135,9 +135,9 @@ export const select = {
   qualifiedCount,
   storyFlags,
   storyProgress,
-  leads: (s: DemoState) => s.global.assistant.leads,
-  bookings: (s: DemoState) => s.global.assistant.bookings,
-  calls: (s: DemoState) => s.global.assistant.calls,
+  leads: (s: DemoState) => s.projects[s.activeProjectId].assistant.leads,
+  bookings: (s: DemoState) => s.projects[s.activeProjectId].assistant.bookings,
+  calls: (s: DemoState) => s.projects[s.activeProjectId].assistant.calls,
   tasks: (s: DemoState, id?: ProjectId) => s.projects[id ?? s.activeProjectId].pm.tasks,
 };
 

@@ -52,17 +52,19 @@ export interface DocsState {
   notice: { status: "none" | "draft" | "approved" | "discarded" };
 }
 
+export type EaSettingKey = "greeting" | "draft" | "voicemail" | "sms";
+
 export interface AssistantState {
   call: CallSession | null;
   leads: Lead[];
   calls: CallRecord[];
   bookings: string[];
   followUps: FollowUp[];
+  settings: Record<EaSettingKey, boolean>;
 }
 
 export interface GlobalState {
   bd: BdState;
-  assistant: AssistantState;
 }
 
 export interface EstimateState {
@@ -86,6 +88,7 @@ export interface ProjectState {
   estimate: EstimateState;
   pm: PmState;
   docs: DocsState;
+  assistant: AssistantState;
 }
 
 export interface DemoState {

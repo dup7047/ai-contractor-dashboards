@@ -32,7 +32,7 @@ export function LeadCard({ lead, live }: { lead: Lead; live?: boolean }) {
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-violet-100 text-base font-bold text-violet-800 ring-4 ring-violet-50" aria-hidden="true">{pending(name) ? "?" : initials(name)}</div>
         <div className="min-w-0 flex-1 text-sm">
-          <p className="truncate font-semibold text-slate-900">{pending(name) ? "Caller pending" : name}</p>
+          <p className="break-words font-semibold text-slate-900">{pending(name) ? "Caller pending" : name}</p>
           <p className="flex items-center gap-1.5 text-xs tabular-nums text-slate-600"><IconPhone size={13} />{phone ?? "Phone pending"}</p>
           <p className="flex items-center gap-1.5 break-all text-xs text-slate-600"><IconMail size={13} />{email ?? "Email pending"}</p>
           <span className="mt-1.5 inline-block rounded-md bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800">New Lead</span>

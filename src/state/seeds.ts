@@ -1,8 +1,9 @@
-import { calls } from "@/data/calls";
-import { followUps } from "@/data/followUps";
-import { leads } from "@/data/leads";
+import { callsByProject } from "@/data/calls";
+import { followUpsByProject } from "@/data/followUps";
+import { leadsByProject } from "@/data/leads";
 import { estimateSeeds, PROJECT_IDS } from "@/data/projects";
 import { seedTasksByProject } from "@/data/schedule";
+import { bookingSeeds } from "@/data/slots";
 import { siteNoteSeeds } from "@/data/siteNotes";
 import type { DemoState, GlobalState, ProjectId, ProjectState } from "./types";
 
@@ -14,13 +15,6 @@ export function seedGlobal(): GlobalState {
       selectedOppId: "OPP-001",
       decisions: {},
       outreach: null,
-    },
-    assistant: {
-      call: null,
-      leads: leads.map((l) => ({ ...l })),
-      calls: calls.map((c) => ({ ...c })),
-      bookings: [],
-      followUps: followUps.map((f) => ({ ...f })),
     },
   };
 }
@@ -35,6 +29,14 @@ export function seedProject(id: ProjectId): ProjectState {
       reviewedRiskIds: [],
       inspectedRiskId: null,
       tasks: seedTasksByProject[id].map((t) => ({ ...t })),
+    },
+    assistant: {
+      call: null,
+      leads: leadsByProject[id].map((l) => ({ ...l })),
+      calls: callsByProject[id].map((c) => ({ ...c })),
+      bookings: [...bookingSeeds[id]],
+      followUps: followUpsByProject[id].map((f) => ({ ...f })),
+      settings: { greeting: true, draft: true, voicemail: false, sms: false },
     },
     docs: { source: "sample", analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } },
   };

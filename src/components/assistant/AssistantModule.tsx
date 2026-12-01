@@ -6,7 +6,9 @@ import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { Panel } from "@/components/ui/Panel";
-import { slots } from "@/data/slots";
+import { slotById, slotsByProject } from "@/data/slots";
+import { callBase } from "@/data/calls";
+import { leadBase } from "@/data/leads";
 import type { Slot } from "@/data/types";
 import { buildBriefing } from "@/lib/briefing";
 import { DEMO_TODAY } from "@/lib/demoDate";
@@ -40,11 +42,16 @@ function EaKpi({ testId, value, label, tone, icon }: { testId: string; value: nu
 
 export function AssistantModule() {
   const { state, dispatch } = useDemo();
-  const a = state.global.assistant;
+  const pid = state.activeProjectId;
+  const a = state.projects[pid].assistant;
+  const slots = slotsByProject[pid];
   const [view, setView] = useState<EaView>("calls");
-  const [bookingMsg, setBookingMsg] = useState("No appointment booked yet (mock).");
+  const [msgState, setMsgState] = useState<{ pid: string; text: string } | null>(null);
+  const bookingMsg = msgState && msgState.pid === pid ? msgState.text : a.bookings.length ? `${a.bookings.length} consultation${a.bookings.length === 1 ? "" : "s"} already booked for ${pid} (mock).` : "No appointment booked yet (mock).";
+  const setBookingMsg = (text: string) => setMsgState({ pid, text });
+  const [settingNote, setSettingNote] = useState<{ pid: string; text: string } | null>(null);
   const patch = (p: Partial<typeof a>) => dispatch({ type: "ASSISTANT_PATCH", patch: p });
-  const nextLeadId = () => `L-${101 + a.leads.length}`;
+  const nextLeadId = () => `L-${leadBase[pid] + a.leads.length}`;
   const latest = a.leads[a.leads.length - 1];
   const call = a.call;
   const inProgress = !!call && !call.done;
@@ -57,7 +64,7 @@ export function AssistantModule() {
 
   const advance = (input: string) => {
     if (!call || call.done) return;
-    const next = step(call, input, { booked: a.bookings });
+    const next = step(call, input, { booked: a.bookings, slots });
     if (!next.done) {
       patch({ call: next });
       return;
@@ -72,7 +79,7 @@ export function AssistantModule() {
       calls: [
         ...a.calls,
         {
-          id: `C-${String(n).padStart(3, "0")}`,
+          id: `C-${String(callBase[pid] + n).padStart(3, "0")}`,
           date: DEMO_TODAY,
           caller: lead.caller,
           summary: `${lead.scope} in ${lead.location}`,
@@ -81,7 +88,7 @@ export function AssistantModule() {
           transcript: next.turns,
         },
       ],
-      followUps: [
+      followUps: !a.settings.draft ? a.followUps : [
         ...a.followUps,
         {
           id: `FU-${a.followUps.length + 1}`,
@@ -96,12 +103,13 @@ export function AssistantModule() {
 
   const pickSlot = (s: Slot) => {
     if (inProgress) {
-      if (call!.step === "slots") advance(s.id);
+      if (call!.step === "slots" && /-w-?\d+$/.test(s.id)) setBookingMsg("During a call, pick a time from this week's open slots (or type one).");
+      else if (call!.step === "slots") advance(s.id);
       else setBookingMsg("Answer the call questions first, then pick a time.");
       return;
     }
     if (!latest) return;
-    const label = slots.find((x) => x.id === s.id)!.label;
+    const label = slotById(pid, s.id)?.label ?? s.label;
     patch({
       bookings: [...a.bookings, s.id],
       leads: a.leads.map((l) => (l.id === latest.id ? { ...l, nextStep: `Consultation booked (mock): ${label}` } : l)),
@@ -118,13 +126,9 @@ export function AssistantModule() {
     setBookingMsg("Call ended before completion. No lead created (mock).");
   };
   const meta = moduleByKey("assistant");
-  const sample = a.calls.find((c) => c.id === "C-001");
-  const sampleLine = sample ? sample.transcript[sample.transcript.length - 1] : undefined;
   const lastText = call && call.turns.length
     ? call.turns[call.turns.length - 1].text
-    : sampleLine
-      ? `Sample past call ${sample!.id} (simulated transcript): ${sampleLine.speaker === "AI" ? "AI receptionist" : "Caller"}: "${sampleLine.text}"`
-      : "Start a simulated call to see the live transcript.";
+    : "No call in progress. Live captions appear here once a simulated call starts. Past call transcripts are in Call history below.";
 
   return (
     <div className="flex flex-col gap-4">
@@ -141,17 +145,21 @@ export function AssistantModule() {
       <section data-testid="panel-workspace" aria-label="Workspace" className={`ea-hero rounded-2xl p-2 sm:p-4 lg:p-5 self-start`}>
         <div className={`ea-app grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[128px_minmax(0,1fr)_minmax(0,1.3fr)]`}>
           <div className="lg:row-span-2"><AppNav view={view} onView={setView} /></div>
-          {view === "dashboard" && <DashboardView leads={a.leads} calls={a.calls} followUps={a.followUps} />}
+          {view === "dashboard" && <DashboardView projectId={pid} leads={a.leads} calls={a.calls} followUps={a.followUps} bookings={a.bookings} />}
           {view === "contacts" && <ContactsView leads={a.leads} />}
-          {view === "analytics" && <AnalyticsView leads={a.leads} calls={a.calls} />}
-          {view === "settings" && <SettingsView />}
-          {view === "calendar" && <div className="min-w-0 lg:col-span-2"><BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} /></div>}
+          {view === "analytics" && <AnalyticsView projectId={pid} leads={a.leads} calls={a.calls} bookings={a.bookings} />}
+          {view === "settings" && <SettingsView settings={a.settings} note={settingNote && settingNote.pid === pid ? settingNote.text : null} onToggle={(k, label) => {
+            const nextOn = !a.settings[k];
+            patch({ settings: { ...a.settings, [k]: nextOn } });
+            setSettingNote({ pid, text: `${label} turned ${nextOn ? "On" : "Off"} for ${pid} (demo only).` });
+          }} />}
+          {view === "calendar" && <div className="min-w-0 lg:col-span-2"><BookingCard key={pid} projectId={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} /></div>}
           {view === "calls" && (
             <>
               <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
-                {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
+                {call && <CallPanel session={call} booked={a.bookings} slots={slots} onSend={advance} />}
               </CallCard>
-              <BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+              <BookingCard key={pid} projectId={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
               <div className="min-w-0 lg:col-span-2 lg:col-start-2">
                 <LeadCard lead={shown} live={inProgress} />
               </div>

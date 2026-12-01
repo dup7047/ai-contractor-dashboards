@@ -44,11 +44,14 @@ export function loadState(): DemoState {
   const projects = { ...seeds.projects };
   for (const id of PROJECT_IDS) {
     const p = read<DemoState["projects"][ProjectId]>(KEYS.project(id));
-    if (p) projects[id] = { ...seeds.projects[id], ...p };
+    if (p) {
+      const seed = seeds.projects[id];
+      projects[id] = { ...seed, ...p, assistant: { ...seed.assistant, ...(p.assistant ?? {}), settings: { ...seed.assistant.settings, ...(p.assistant?.settings ?? {}) } } };
+    }
   }
   return {
     activeProjectId: active && PROJECT_IDS.includes(active) ? active : seeds.activeProjectId,
-    global: global ?? seeds.global,
+    global: global ? { ...seeds.global, ...global } : seeds.global,
     projects,
   };
 }

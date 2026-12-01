@@ -9,9 +9,9 @@ test("seeds", () => {
   expect(estimateFor(s, "AT-001").bid).toBe(575000);
   expect(estimateFor(s, "AT-003").bid).toBe(345000);
   expect(qualifiedCount(s)).toBe(7);
-  expect(s.global.assistant.leads).toHaveLength(4);
-  expect(s.global.assistant.calls).toHaveLength(8);
-  expect(s.global.assistant.followUps).toHaveLength(3);
+  expect(s.projects["AT-001"].assistant.leads).toHaveLength(4);
+  expect(s.projects["AT-001"].assistant.calls).toHaveLength(8);
+  expect(s.projects["AT-001"].assistant.followUps).toHaveLength(3);
 });
 
 test("project state is isolated", () => {
