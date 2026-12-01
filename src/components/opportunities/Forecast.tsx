@@ -8,15 +8,16 @@ import { dark } from "./crm";
 export function Forecast({ rows }: { rows: Opportunity[] }) {
   const keys = [...new Set(rows.map((o) => o.deadline.slice(0, 7)))].sort();
   const months = keys.length ? keys : [];
-  let a = 0;
-  let b = 0;
-  const pts = months.map((m) => {
-    for (const o of rows.filter((x) => x.deadline.startsWith(m))) {
-      a += o.value;
-      b += (o.value * o.fitScore) / 100;
-    }
-    return { m, total: a, weighted: b };
-  });
+  const pts = months.reduce<{ m: string; total: number; weighted: number }[]>((acc, m) => {
+    const chunk = rows.filter((x) => x.deadline.startsWith(m));
+    const prev = acc.at(-1);
+    acc.push({
+      m,
+      total: (prev?.total ?? 0) + chunk.reduce((s, o) => s + o.value, 0),
+      weighted: (prev?.weighted ?? 0) + chunk.reduce((s, o) => s + (o.value * o.fitScore) / 100, 0),
+    });
+    return acc;
+  }, []);
   const W = 640, H = 190, L = 48, R = 16, T = 14, B = 28;
   const max = Math.max(1, ...pts.map((p) => p.total));
   const x = (i: number) => L + (pts.length < 2 ? (W - L - R) / 2 : (i * (W - L - R)) / (pts.length - 1));
