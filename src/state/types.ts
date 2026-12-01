@@ -1,0 +1,95 @@
+import type { CallRecord, CallTurn, CostLine, Finish, FollowUp, Lead, ProjectId, Task } from "@/data/types";
+
+export type { ProjectId };
+
+export interface OppFilters {
+  type: string; // "" = any
+  location: string; // "" = any
+  min: number | null;
+  max: number | null;
+  keywords: string[];
+}
+
+export interface QaAnswer {
+  found: boolean;
+  text: string;
+  citations: { clauseId: string; quote: string }[];
+}
+
+export interface CallSession {
+  step: string;
+  turns: CallTurn[];
+  fields: Record<string, string>;
+  done: boolean;
+  leadId?: string;
+}
+
+export interface ReportField {
+  value: string;
+  source?: string;
+}
+
+export interface SiteReport {
+  fields: Record<string, ReportField>;
+  additionalNotes: string[];
+}
+
+export interface BdState {
+  filters: OppFilters;
+  query: string;
+  selectedOppId: string;
+  decisions: Record<string, "approved" | "rejected">;
+  outreach: { oppId: string; status: "draft" | "approved" | "discarded" } | null;
+}
+
+export interface DocsState {
+  source: "sample" | "upload";
+  uploadName?: string;
+  uploadText?: string;
+  analyzed: boolean;
+  activeClauseId: string | null;
+  qa: { question: string; answer: QaAnswer }[];
+  notice: { status: "none" | "draft" | "approved" | "discarded" };
+}
+
+export interface AssistantState {
+  call: CallSession | null;
+  leads: Lead[];
+  calls: CallRecord[];
+  bookings: string[];
+  followUps: FollowUp[];
+}
+
+export interface GlobalState {
+  bd: BdState;
+  docs: DocsState;
+  assistant: AssistantState;
+}
+
+export interface EstimateState {
+  sqft: number;
+  finish: Finish;
+  markupPct: number;
+  overrides: Partial<Record<CostLine, number>>;
+  selectedQuoteId: string | null;
+  proposal: "none" | "draft" | "approved";
+}
+
+export interface PmState {
+  siteNote: string;
+  report: SiteReport | null;
+  reviewedRiskIds: string[];
+  inspectedRiskId: string | null;
+  tasks: Task[];
+}
+
+export interface ProjectState {
+  estimate: EstimateState;
+  pm: PmState;
+}
+
+export interface DemoState {
+  activeProjectId: ProjectId;
+  global: GlobalState;
+  projects: Record<ProjectId, ProjectState>;
+}

@@ -1,0 +1,26 @@
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+.DS_Store
+*.pem
+.env*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+/test-results/
+/playwright-report/
+# private working files (never published)
+/PLAN.md
+/CLAUDE.md
+/AGENTS.md
+/TASK*.md
+/logs-*
+/reports/
+/reports-*
+/AUDIT*.md
+/source-docs/
+/.claude/
+/screenshots/
+/run-tasks.sh
