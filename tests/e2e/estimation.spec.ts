@@ -15,6 +15,23 @@ async function expectLines(page: Page, vals: [number, number, number, number]) {
   for (const [i, l] of LINES.entries()) await expect(page.getByTestId(`est-line-${l}`)).toHaveValue(String(vals[i]));
 }
 
+test("Estimation: workspace summary rows and early primary button", async ({ page }) => {
+  await page.goto(EST);
+  const ws = page.getByTestId("panel-workspace");
+  await expect(page.getByTestId("est-summary-materials")).toContainText("Materials");
+  await expect(page.getByTestId("est-summary-materials")).toContainText("$175,000");
+  await expect(page.getByTestId("est-summary-labor")).toContainText("$200,000");
+  await expect(page.getByTestId("est-summary-subcontractors")).toContainText("$100,000");
+  await expect(page.getByTestId("est-summary-other")).toContainText("$25,000");
+  await expect(ws.getByTestId("est-summary-rows")).toBeVisible();
+  await expect(page.getByTestId("proposal-preview")).toBeVisible();
+  await page.getByTestId("est-sqft").fill("3000");
+  await expect(page.getByTestId("est-summary-materials")).toContainText("$105,000");
+  const b = await page.getByTestId("primary-action").boundingBox();
+  const t = await page.getByTestId("est-total-cost").boundingBox();
+  expect(b!.y).toBeLessThan(t!.y);
+});
+
 test("Estimation: defaults and illustrative-rates label", async ({ page }) => {
   await page.goto(EST);
   await expect(page.getByTestId("kpi-cost")).toContainText("$500,000");
@@ -151,7 +168,7 @@ test("Estimation: proposal preview, download content, approval", async ({ page }
   await page.getByTestId("est-sqft").fill("3000");
   await page.getByTestId("est-project-type").selectOption("Retail fit-out");
   await page.getByTestId("quote-select-C").click();
-  await expect(page.getByTestId("proposal-preview")).toHaveCount(0);
+  await expect(page.getByTestId("proposal-preview")).toBeVisible();
   await page.getByTestId("primary-action").click();
   const prev = page.getByTestId("proposal-preview");
   await expect(prev).toContainText("Harborview Office Partners");
