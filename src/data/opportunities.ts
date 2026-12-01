@@ -13,7 +13,7 @@ type Row = [string, string, OppType, string, string, number, number, string, Opp
 
 const rows: Row[] = [
   ["001", "Midtown office fit-out", "Commercial office", "Manhattan", "Midtown", 575000, 96, "2026-12-18", "proposal", "Harborview Office Partners (fictional)", "Dana Whitfield", "Director of Real Estate"],
-  ["002", "Brooklyn residential renovation", "Residential", "Brooklyn", "Park Slope", 420000, 91, "2026-12-22", "qualification", "Larkspur Family Trust (fictional)", "Miguel Alvarez", "Trustee"],
+  ["002", "Brooklyn residential renovation", "Residential", "Brooklyn", "Park Slope", 624456, 91, "2026-12-22", "qualification", "Larkspur Family Trust (fictional)", "Miguel Alvarez", "Trustee"],
   ["003", "Queens hotel renovation", "Hospitality", "Queens", "Long Island City", 1800000, 88, "2027-01-12", "qualification", "Bayside Hospitality Group (fictional)", "Priya Raman", "VP Development"],
   ["004", "Chelsea gallery retail build-out", "Retail", "Manhattan", "Chelsea", 640000, 87, "2026-12-08", "qualification", "Northlight Gallery LLC (fictional)", "Evan Brooks", "Operations Manager"],
   ["005", "Financial District law office refresh", "Commercial office", "Manhattan", "Financial District", 1150000, 86, "2026-12-30", "discovery", "Calloway & Reyes LLP (fictional)", "Sofia Marin", "Office Administrator"],

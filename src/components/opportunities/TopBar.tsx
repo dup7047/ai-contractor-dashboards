@@ -29,11 +29,11 @@ export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab;
       </nav>
       <div className="ml-auto flex w-full min-w-0 basis-full items-center gap-3 lg:max-w-xl lg:basis-auto lg:flex-1">
         {search}
-        <span className="relative hidden text-slate-300 sm:block" aria-hidden="true">
+        <span className="pointer-events-none relative hidden cursor-default select-none text-slate-300 sm:block" aria-hidden="true" role="presentation">
           <IconBell size={17} />
           <span className="absolute -right-1.5 -top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-red-600 text-[9px] font-bold text-white">3</span>
         </span>
-        <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-teal-400 to-sky-600 text-[11px] font-bold text-white ring-2 ring-white/20">
+        <span aria-hidden="true" role="presentation" className="pointer-events-none grid cursor-default select-none h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-teal-400 to-sky-600 text-[11px] font-bold text-white ring-2 ring-white/20">
           AC
         </span>
       </div>

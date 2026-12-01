@@ -35,6 +35,9 @@ export function OpportunitiesModule() {
   const scoped = useMemo(() => opportunities.filter((o) => o.linkedProjectId === state.activeProjectId), [state.activeProjectId]);
   const results = useMemo(() => rankOpportunities(filterOpportunities(scoped, bd.filters)), [scoped, bd.filters]);
   const summary = summarizeOpportunities(results, bd.decisions);
+  const qualifiedRows = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] !== "rejected");
+  const qualifiedValue = qualifiedRows.reduce((s, o) => s + o.value, 0);
+  const rejectedHigh = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] === "rejected").length;
   const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? results[0] ?? scoped[0] ?? opportunities[0];
   const rec = recommendBid(selected);
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
@@ -118,7 +121,7 @@ export function OpportunitiesModule() {
 
             <KpiStrip
               items={[
-                { key: "qualified", value: summary.qualified, label: "qualified", sub: "fit score 85% or higher" },
+                { key: "qualified", value: summary.qualified, label: "qualified", sub: rejectedHigh > 0 ? `fit score 85% or higher, excluding ${rejectedHigh} rejected` : "fit score 85% or higher" },
                 { key: "discovered", value: summary.discovered, label: "discovered", sub: "opportunities in the current view" },
                 { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: "sum of listed bids" },
                 { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "avg to bid", sub: "until the bid deadline" },
@@ -149,13 +152,13 @@ export function OpportunitiesModule() {
                     />
                   </div>
                 </div>
-                <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
+                <Intelligence opp={selected} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
               </div>
             )}
             {results.length > 0 && tab === "Insights" && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <Forecast rows={results} />
-                <Intelligence opp={selected} rec={rec} pipeline={summary.pipeline} qualified={summary.qualified} />
+                <Intelligence opp={selected} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
               </div>
             )}
             {results.length > 0 && tab === "Pipeline" && <Forecast rows={results} />}
