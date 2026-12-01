@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { NavLinks } from "./NavLinks";
 
 /** One nav for both layouts: fixed sidebar on desktop, slide-over drawer (<1024px). */
@@ -19,6 +20,15 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg bg-teal-800 text-sm font-bold text-white">AI</span>
             <span>Construction AI</span>
           </div>
+          <Link
+            href="/"
+            data-testid="sidebar-back-to-showcase"
+            onClick={onClose}
+            className="mb-4 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-teal-200 hover:bg-white/10 hover:text-white"
+          >
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+            Back to showcase
+          </Link>
           <nav aria-label="Main navigation" className="flex-1">
             <NavLinks onNavigate={onClose} />
           </nav>

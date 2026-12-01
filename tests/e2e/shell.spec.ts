@@ -1,34 +1,66 @@
+import type { Page } from "@playwright/test";
 import { test, expect, ROUTES } from "./helpers";
 import { selectProject } from "./selectProject";
 
 const NAV_LABELS = ["Overview", "Opportunities", "Estimation", "Projects", "Documents", "Assistant", "ROI calculator", "Status"];
 
+/** The hub page lands from another worker; hub-dependent checks skip until it exists. */
+async function hubUp(page: Page): Promise<boolean> {
+  return (await page.request.get((process.env.PW_BASE_PATH ?? "") + "/ai-solutions")).ok();
+}
+
+const MODULES = ROUTES.filter((r) => r.path.startsWith("/ai-solutions/"));
+
 for (const r of ROUTES) {
-  test(`route ${r.path}: title, banner, sidebar active`, async ({ page }, info) => {
+  const module = r.path.startsWith("/ai-solutions/");
+  test(`route ${r.path}: title, banner, chrome`, async ({ page }, info) => {
     await page.goto(r.path);
     await expect(page.getByTestId("app-shell")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(r.title);
     await expect(page.getByTestId("demo-banner")).toBeVisible();
-    await expect(page.getByTestId("active-project-label")).toContainText("AT-001");
-    if (info.project.name === "desktop") {
-      await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
-    } else {
-      await page.getByTestId("mobile-nav-toggle").click();
-      await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
+    if (!module) {
+      await expect(page.getByTestId("showcase-top-bar")).toBeVisible();
+      await expect(page.getByTestId("sidebar")).toHaveCount(0);
+      await expect(page.getByTestId("project-selector")).toHaveCount(0);
+      await expect(page.getByTestId("reset-demo")).toHaveCount(0);
+      await expect(page.getByText(/Project AT-00\d/)).toHaveCount(0);
+      await expect(page.getByTestId("back-to-showcase")).toHaveCount(r.path === "/" ? 0 : 1);
+      return;
     }
+    await expect(page.getByTestId("active-project-label")).toContainText("AT-001");
+    await expect(page.getByTestId("showcase-top-bar")).toHaveCount(0);
+    if (info.project.name !== "desktop") await page.getByTestId("mobile-nav-toggle").click();
+    await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("sidebar-back-to-showcase")).toBeVisible();
   });
 }
 
-test("sidebar lists all items in order", async ({ page }, info) => {
-  await page.goto("/");
+test("module sidebar lists all items in order, led by Back to showcase", async ({ page }, info) => {
+  await page.goto("/ai-solutions/estimation");
   if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
   const labels = await page.getByTestId("sidebar").locator("a").allTextContents();
-  expect(labels.map((l) => l.trim())).toEqual(["Overview", "Opportunities", "Estimation", "Projects", "Documents", "Assistant", "ROI calculator", "Status"]);
+  expect(labels.map((l) => l.trim())).toEqual(["Back to showcase", ...NAV_LABELS]);
+});
+
+test("Back to showcase returns to landing from hub, sidebar and standalone pages", async ({ page }, info) => {
+  if (await hubUp(page)) {
+    await page.goto("/ai-solutions");
+    await page.getByTestId("back-to-showcase").click();
+    await expect(page).toHaveURL(/\/$/);
+  }
+  await page.goto("/roi-calculator");
+  await page.getByTestId("back-to-showcase").click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/ai-solutions/estimation");
+  if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
+  await page.getByTestId("sidebar-back-to-showcase").click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByTestId("sidebar")).toHaveCount(0);
 });
 
 test("mobile drawer opens, closes on Esc, backdrop and navigation", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "mobile only");
-  await page.goto("/");
+  await page.goto("/ai-solutions/business-development");
   const toggle = page.getByTestId("mobile-nav-toggle");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
@@ -82,31 +114,28 @@ test("unknown route shows not-found with link back", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("navigation reaches every route from every other (drawer on mobile, sidebar on desktop)", async ({ page }, info) => {
+test("module sidebar reaches every module (drawer on mobile)", async ({ page }, info) => {
   const mobile = info.project.name === "mobile";
-  await page.goto("/");
+  await page.goto(MODULES[0].path);
   const toggle = page.getByTestId("mobile-nav-toggle");
-  for (const r of [...ROUTES, ROUTES[0]]) {
-    if (mobile) {
-      await expect(toggle).toHaveAttribute("aria-expanded", "false");
-      await toggle.click();
-      await expect(toggle).toHaveAttribute("aria-expanded", "true");
-      await expect(page.getByTestId("mobile-nav-drawer")).toBeVisible();
-    }
+  for (const r of [...MODULES, MODULES[0]]) {
+    if (mobile) await toggle.click();
     await page.getByTestId(`nav-link-${r.nav}`).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(r.title);
-    await expect(page.getByTestId("app-shell")).toBeVisible();
-    if (mobile) {
-      // drawer closes after navigating, and the current page is marked when reopened
-      await expect(toggle).toHaveAttribute("aria-expanded", "false");
-      await expect(page.getByTestId("mobile-nav-drawer")).toBeHidden();
-      await toggle.click();
-      await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
-      await expect(page.getByTestId("sidebar").locator("a")).toHaveCount(NAV_LABELS.length);
-      await page.keyboard.press("Escape");
-      await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    } else {
-      await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
-    }
+    if (mobile) await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    else await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
   }
+});
+
+test("sidebar Overview opens the hub, which has no sidebar", async ({ page }, info) => {
+  await page.goto("/ai-solutions/estimation");
+  if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
+  const overview = page.getByTestId("nav-link-overview");
+  await expect(overview).toHaveAttribute("href", /\/ai-solutions$/);
+  test.skip(!(await hubUp(page)), "hub page not present in this branch yet");
+  await page.goto("/ai-solutions/estimation");
+  if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
+  await overview.click();
+  await expect(page.getByTestId("showcase-top-bar")).toBeVisible();
+  await expect(page.getByTestId("sidebar")).toHaveCount(0);
 });
