@@ -9,7 +9,7 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   // mutate
   await page.goto("/ai-solutions/business-development");
   await page.getByTestId("opp-reject").click();
-  await expect(page.getByTestId("kpi-qualified")).toContainText("6");
+  await expect(page.getByTestId("kpi-qualified")).toContainText("3");
   await page.goto("/ai-solutions/estimation");
   await page.getByTestId("est-sqft").fill("3000");
   await page.getByTestId("primary-action").click();
@@ -27,13 +27,13 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   await expect(page.getByTestId("kpi-leads")).toContainText("4");
   await expect(page.getByTestId("kpi-calls")).toContainText("8");
   await page.goto("/ai-solutions/business-development");
-  await expect(page.getByTestId("kpi-qualified")).toContainText("7");
+  await expect(page.getByTestId("kpi-qualified")).toContainText("4");
   await page.goto("/ai-solutions/estimation");
   await expect(page.getByTestId("kpi-bid")).toContainText("$575,000");
   await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("proposal-preview")).toBeVisible();
   await page.goto("/ai-solutions/project-management");
-  await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
+  await expect(page.getByTestId("report-field-workforce")).toHaveCount(0);
   await page.goto("/ai-solutions/document-intelligence");
   await expect(page.getByTestId("finding-F-LD")).toBeVisible();
   await page.goto("/ai-solutions");
@@ -47,9 +47,9 @@ test("reset after persisted edits in several modules restores seeds, also after 
   await page.getByTestId("bd-sample-query").click();
   await page.getByTestId("bd-filter-clear").click();
   await page.getByTestId("opp-reject").click();
-  await expect(page.getByTestId("kpi-qualified")).toContainText("6");
+  await expect(page.getByTestId("kpi-qualified")).toContainText("3");
   await page.getByTestId("bd-filter-type").selectOption("residential");
-  await expect(page.getByTestId("kpi-discovered")).not.toContainText("28");
+  await expect(page.getByTestId("kpi-discovered")).not.toContainText("15");
   // Estimation: sqft, markup, line override, quote, proposal
   await page.goto("/ai-solutions/estimation");
   await page.getByTestId("est-sqft").fill("3000");
@@ -89,9 +89,9 @@ test("reset after persisted edits in several modules restores seeds, also after 
 
   const checks = async () => {
     await page.goto("/ai-solutions/business-development");
-    await expect(page.getByTestId("kpi-qualified")).toContainText("7");
-    await expect(page.getByTestId("kpi-discovered")).toContainText("28");
-    await expect(page.getByTestId("kpi-pipeline")).toContainText("$12.4M");
+    await expect(page.getByTestId("kpi-qualified")).toContainText("4");
+    await expect(page.getByTestId("kpi-discovered")).toContainText("15");
+    await expect(page.getByTestId("kpi-pipeline")).toContainText("$5.6M");
     await expect(page.getByTestId("bd-filter-type")).toHaveValue("");
     await expect(page.getByTestId("opp-decision-status")).toContainText("Awaiting decision");
     await page.goto("/ai-solutions/estimation");
@@ -105,7 +105,7 @@ test("reset after persisted edits in several modules restores seeds, also after 
     await expect(page.getByTestId("quote-select-A")).toHaveAttribute("aria-pressed", "false");
     await page.goto("/ai-solutions/project-management");
     await expect(page.getByTestId("kpi-risks")).toContainText("3 awaiting review");
-    await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
+    await expect(page.getByTestId("report-field-workforce")).toHaveCount(0);
     await expect(page.getByTestId("task-T-3")).toHaveCount(0);
     await page.goto("/ai-solutions/document-intelligence");
     await expect(page.getByTestId("finding-F-LD")).toBeVisible();

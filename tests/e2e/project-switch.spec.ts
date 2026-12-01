@@ -113,13 +113,12 @@ test("selection persists across routes and reload; Reset returns AT-001", async 
   await expect(page.getByTestId("kpi-completion")).toContainText("180 days");
 });
 
-test("selector is disabled with a visible note on firm-wide pages and keeps the value", async ({ page }) => {
+test("selector stays enabled on BD and keeps the value; ROI and status have no selector", async ({ page }) => {
   await page.goto(EST);
   await selectProject(page, "AT-003");
   await page.goto("/ai-solutions/business-development");
-  await expect(page.getByTestId("project-selector")).toBeDisabled();
-  await expect(page.getByTestId("project-selector-note")).toBeVisible();
-  await expect(page.getByTestId("project-selector-note")).toContainText("Pipeline is firm-wide");
+  await expect(page.getByTestId("project-selector")).toBeEnabled();
+  await expect(page.getByTestId("project-selector-note")).toHaveCount(0);
   await expect(page.getByTestId("active-project-label")).toContainText("AT-003");
   for (const path of ["/roi-calculator", "/status"]) {
     await page.goto(path);

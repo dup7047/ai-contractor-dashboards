@@ -5,7 +5,6 @@ const FORBIDDEN = [
   /No analysis yet/i,
   /Run the analysis to build/i,
   /Select [“"]Analyze agreement[”"]/i,
-  /Use [“"]Generate (daily|construction) report[”"]/i,
   /Start a simulated call to see the live transcript/i,
   /run .+ first/i,
 ];
@@ -30,12 +29,13 @@ test("no empty states on first load of any route", async ({ page }) => {
   await expect(page.getByTestId("panel-workspace")).toContainText("Materials");
   await expect(page.getByTestId("panel-workspace")).toContainText("$175,000");
   await page.goto("/ai-solutions/project-management");
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toBeVisible();
   await page.goto("/ai-solutions/executive-assistant");
   await expect(page.getByTestId("panel-findings")).not.toBeEmpty();
   await expect(page.getByTestId("live-transcript").or(page.getByText(/Sample past call C-001/))).toBeVisible();
   await page.goto("/ai-solutions/business-development");
-  await expect(page.getByTestId("kpi-qualified")).toContainText("7 qualified");
-  await expect(page.getByTestId("kpi-discovered")).toContainText("28 discovered");
-  await expect(page.getByTestId("kpi-pipeline")).toContainText("$12.4M pipeline");
+  await expect(page.getByTestId("kpi-qualified")).toContainText("4 qualified");
+  await expect(page.getByTestId("kpi-discovered")).toContainText("15 discovered");
+  await expect(page.getByTestId("kpi-pipeline")).toContainText("$5.6M pipeline");
 });

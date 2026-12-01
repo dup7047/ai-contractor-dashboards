@@ -1,4 +1,4 @@
-import type { Opportunity, ProjectId } from "@/data/types";
+import type { Lead, Opportunity, ProjectId } from "@/data/types";
 import { addDays, DEMO_TODAY } from "@/lib/demoDate";
 import type { InboundOpportunity } from "@/lib/demoStore";
 
@@ -41,4 +41,25 @@ export function inboundToOpportunity(row: InboundOpportunity, projectId: Project
     },
     linkedProjectId: projectId,
   };
+}
+
+export function fromLead(lead: Lead, projectId: ProjectId): Opportunity {
+  const title =
+    lead.scope && lead.scope !== "Unknown" ? `${lead.caller} — ${lead.scope}` : `${lead.caller} (inbound lead)`;
+  return inboundToOpportunity(
+    {
+      id: `INBOUND-${lead.id}`,
+      title,
+      stage: "discovery",
+      inbound: true,
+      leadId: lead.id,
+      caller: lead.caller,
+      scope: lead.scope,
+      location: lead.location,
+      budget: lead.budget,
+      contact: lead.contact,
+      source: lead.source,
+    },
+    projectId,
+  );
 }
