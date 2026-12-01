@@ -23,10 +23,11 @@ const ROWS = [
 
 export function AiApplications() {
   const { state } = useDemo();
-  const est = estimateFor(state, "AT-001");
+  const pid = state.activeProjectId;
+  const est = estimateFor(state, pid);
   const kpis = [
     `Firm-wide: ${opportunities.length} found · ${firmWideQualified(state)} qualified`,
-    `${formatCurrency(est.bid)} bid · ${state.projects["AT-001"].estimate.markupPct}% markup`,
+    `${formatCurrency(est.bid)} bid · ${state.projects[pid].estimate.markupPct}% markup`,
     `${projects.length} projects in portfolio`,
     `${risks.length} portfolio risks identified`,
     `${newLeadCount(state)} new customer leads for ${state.activeProjectId}`,

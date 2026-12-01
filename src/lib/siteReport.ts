@@ -87,6 +87,9 @@ export function parseSiteNote(text: string): SiteReport {
     } else if (ok && !fields.materialDelivery) {
       used = set("materialDelivery", `${cap(ok[1])} delivered`, s) || used;
       deliveredOk = true;
+    } else if (/\bno deliveries\b/i.test(s) && !fields.materialDelivery) {
+      used = set("materialDelivery", "No deliveries", s) || used;
+      deliveredOk = true;
     }
     if (!used) additionalNotes.push(s);
   }
@@ -106,14 +109,44 @@ export function parseSiteNote(text: string): SiteReport {
   return { fields, additionalNotes };
 }
 
-/** Overlay workspace trade sliders onto a parsed site report so the generated % matches the workspace. */
-export function applyProgressToReport(report: SiteReport, progress: { key: string; percent: number }[]): SiteReport {
-  const fields = { ...report.fields };
-  for (const key of ["electrical", "plumbing"] as const) {
-    const item = progress.find((p) => p.key === key);
-    if (item) fields[key] = { value: `${item.percent}% complete`, source: fields[key]?.source };
+const META_KEYS = new Set(["workforce", "materialDelivery", "scheduleRisk", "recommendedAction"]);
+
+export type TradeProgress = { key: string; label: string; percent: number };
+
+/** Build a daily report from the site note plus the active project's workspace sliders. Trade lines come only from those sliders. */
+export function buildDailyReport(siteNote: string, progress: TradeProgress[]): SiteReport {
+  const parsed = parseSiteNote(siteNote);
+  const fields: SiteReport["fields"] = {
+    workforce: parsed.fields.workforce ?? { value: "Unknown" },
+    materialDelivery: parsed.fields.materialDelivery ?? { value: "Unknown" },
+    scheduleRisk: parsed.fields.scheduleRisk ?? { value: "Unknown" },
+    recommendedAction: parsed.fields.recommendedAction ?? { value: "Unknown" },
+  };
+  if (/\bno deliveries\b/i.test(siteNote)) {
+    fields.materialDelivery = { value: "No deliveries", source: siteNote.trim() || undefined };
+    if (!fields.scheduleRisk || fields.scheduleRisk.value === "Unknown") {
+      fields.scheduleRisk = { value: "None identified in this note", source: siteNote.trim() || undefined };
+    }
   }
-  return { ...report, fields };
+  const trades = progress.map((p) => {
+    fields[p.key] = { value: `${p.percent}% complete` };
+    return { key: p.key, label: p.label };
+  });
+  return { fields, additionalNotes: parsed.additionalNotes, trades };
+}
+
+/** Overlay workspace trade sliders onto a report so each trade % matches the workspace, and drop trades not on this project. */
+export function applyProgressToReport(report: SiteReport, progress: TradeProgress[]): SiteReport {
+  const keep = new Set(progress.map((p) => p.key));
+  const fields = { ...report.fields };
+  for (const k of Object.keys(fields)) {
+    if (!META_KEYS.has(k) && !keep.has(k)) delete fields[k];
+  }
+  const trades = progress.map((p) => {
+    fields[p.key] = { value: `${p.percent}% complete`, source: fields[p.key]?.source };
+    return { key: p.key, label: p.label };
+  });
+  return { ...report, fields, trades };
 }
 
 export function reportToText(report: SiteReport, projectId: string, projectName: string): string {
@@ -123,7 +156,15 @@ export function reportToText(report: SiteReport, projectId: string, projectName:
     "Simulated AI",
     "",
   ];
-  for (const k of REPORT_FIELD_KEYS) lines.push(`${REPORT_FIELD_LABELS[k]}: ${report.fields[k]?.value ?? "Unknown"}`);
+  if (report.trades?.length) {
+    lines.push(`Workforce: ${report.fields.workforce?.value ?? "Unknown"}`);
+    for (const tr of report.trades) lines.push(`${tr.label}: ${report.fields[tr.key]?.value ?? "Unknown"}`);
+    lines.push(`Material delivery: ${report.fields.materialDelivery?.value ?? "Unknown"}`);
+    lines.push(`Schedule risk: ${report.fields.scheduleRisk?.value ?? "Unknown"}`);
+    lines.push(`Recommended action: ${report.fields.recommendedAction?.value ?? "Unknown"}`);
+  } else {
+    for (const k of REPORT_FIELD_KEYS) lines.push(`${REPORT_FIELD_LABELS[k]}: ${report.fields[k]?.value ?? "Unknown"}`);
+  }
   lines.push("", "Additional notes:");
   if (report.additionalNotes.length === 0) lines.push("- None");
   for (const n of report.additionalNotes) lines.push(`- ${n}`);

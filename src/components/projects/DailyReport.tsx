@@ -29,18 +29,28 @@ export function DailyReport({ report, projectLabel, onDownload }: { report: Site
               </tr>
             </thead>
             <tbody>
-              {REPORT_FIELD_KEYS.filter((k) => k !== "recommendedAction").map((k) => {
-                const f = report.fields[k];
-                const unknown = f.value === "Unknown";
-                return (
-                  <tr key={k} data-testid={`report-field-${k}`} className="border-b border-[#eef0f3] align-top">
-                    <th scope="row" className="px-4 py-2.5 font-medium text-slate-900">{REPORT_FIELD_LABELS[k]}</th>
-                    <td className="px-4 py-2.5 text-slate-800">
-                      {unknown ? <span className="inline-block rounded-full border border-slate-400 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">Unknown</span> : f.value}
-                    </td>
-                  </tr>
-                );
-              })}
+              {(() => {
+                const rows = report.trades?.length
+                  ? [
+                      { key: "workforce", label: REPORT_FIELD_LABELS.workforce },
+                      ...report.trades,
+                      { key: "materialDelivery", label: REPORT_FIELD_LABELS.materialDelivery },
+                      { key: "scheduleRisk", label: REPORT_FIELD_LABELS.scheduleRisk },
+                    ]
+                  : REPORT_FIELD_KEYS.filter((k) => k !== "recommendedAction").map((k) => ({ key: k, label: REPORT_FIELD_LABELS[k] }));
+                return rows.map((row) => {
+                  const f = report.fields[row.key];
+                  const unknown = !f || f.value === "Unknown";
+                  return (
+                    <tr key={row.key} data-testid={`report-field-${row.key}`} className="border-b border-[#eef0f3] align-top">
+                      <th scope="row" className="px-4 py-2.5 font-medium text-slate-900">{row.label}</th>
+                      <td className="px-4 py-2.5 text-slate-800">
+                        {unknown ? <span className="inline-block rounded-full border border-slate-400 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">Unknown</span> : f.value}
+                      </td>
+                    </tr>
+                  );
+                });
+              })()}
             </tbody>
           </table>
           {(() => {

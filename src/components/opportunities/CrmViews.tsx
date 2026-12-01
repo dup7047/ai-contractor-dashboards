@@ -16,7 +16,7 @@ export function CompaniesView({ rows, onSelect }: { rows: Opportunity[]; onSelec
   const [open, setOpen] = useState<string | null>(null);
   return (
     <div data-testid="crm-view-companies" className={`${dark.panel} p-3`}>
-      <h3 className="mb-2 px-1 text-sm font-bold text-white">Companies ({orgs.size})</h3>
+      <h3 data-testid="crm-view-heading" className="mb-2 px-1 text-sm font-bold text-white">Companies</h3>
       <ul className="flex flex-col gap-2">
         {[...orgs.entries()].map(([org, list]) => {
           const isOpen = open === org;
@@ -51,7 +51,7 @@ export function ActivitiesView({ rows, decisions }: { rows: Opportunity[]; decis
   });
   return (
     <div data-testid="crm-view-activities" className={`${dark.panel} p-3`}>
-      <h3 className="mb-2 px-1 text-sm font-bold text-white">Recent activity (sample data)</h3>
+      <h3 data-testid="crm-view-heading" className="mb-2 px-1 text-sm font-bold text-white">Activities</h3>
       <ol className="flex flex-col gap-2">
         {items.map((a) => (
           <li key={a.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-white/5 px-3 py-2 text-xs text-slate-100"><Pill tone={a.tone}>{a.when}</Pill>{a.text}</li>
@@ -66,7 +66,7 @@ export function TasksView({ rows, decisions }: { rows: Opportunity[]; decisions:
   const tasks = [...rows].sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 8);
   return (
     <div data-testid="crm-view-tasks" className={`${dark.panel} p-3`}>
-      <h3 className="mb-2 px-1 text-sm font-bold text-white">Bid tasks by deadline</h3>
+      <h3 data-testid="crm-view-heading" className="mb-2 px-1 text-sm font-bold text-white">Tasks</h3>
       <ul className="flex flex-col gap-2">
         {tasks.map((o) => {
           const d = done[o.id];

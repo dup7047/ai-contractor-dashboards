@@ -17,7 +17,7 @@ export function ProgressList({ projectId }: { projectId: string }) {
   const items = select.effectiveProgress(state, projectId as ProjectId);
   const set = (key: string, v: number) => {
     const nextEdits = { ...edits, [key]: clamp(v) };
-    const progress = items.map((i) => ({ key: i.key, percent: i.key === key ? nextEdits[key] : i.percent }));
+    const progress = items.map((i) => ({ key: i.key, label: i.label, percent: i.key === key ? nextEdits[key] : i.percent }));
     dispatch({
       type: "PM_PATCH",
       projectId: projectId as ProjectId,

@@ -32,6 +32,8 @@ export interface ReportField {
 export interface SiteReport {
   fields: Record<string, ReportField>;
   additionalNotes: string[];
+  /** Trade lines taken from the active project's workspace sliders, in slider order. */
+  trades?: { key: string; label: string }[];
 }
 
 export interface BdState {
@@ -51,7 +53,7 @@ export interface DocsState {
   analyzed: boolean;
   activeClauseId: string | null;
   qa: { question: string; answer: QaAnswer }[];
-  notice: { status: "none" | "draft" | "approved" | "discarded" };
+  notice: { status: "none" | "draft" | "approved" | "discarded"; days?: number };
   /** Per-risk status in Doc & Risk. Missing ids are "open". Persist with the project; Reset restores {}. */
   riskStatus: Record<string, DocRiskStatus>;
 }

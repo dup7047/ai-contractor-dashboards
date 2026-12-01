@@ -93,6 +93,9 @@ export function OpportunitiesModule() {
     window.setTimeout(() => setToast((cur) => (cur === m ? null : cur)), 3200);
   };
 
+  const pipelineChrome = tab === "Pipeline" || tab === "Opportunities" || tab === "Insights";
+  const tabHeading = tab === "Pipeline" ? "Opportunity Pipeline" : tab;
+
   return (
     <div className="flex flex-col gap-4">
       <header>
@@ -114,10 +117,10 @@ export function OpportunitiesModule() {
           <div className="min-w-0 flex-1 space-y-4 p-4 sm:p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold tracking-tight text-white">Opportunity Pipeline</h2>
-                <p className="text-xs text-slate-400">Track deal progress, pipeline health, and bid deadlines.</p>
+                <h2 data-testid="crm-panel-title" className="text-lg font-bold tracking-tight text-white">{tabHeading}</h2>
+                {tab === "Pipeline" ? <p className="text-xs text-slate-400">Track deal progress, pipeline health, and bid deadlines.</p> : null}
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              {pipelineChrome ? <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 data-testid="primary-action"
@@ -133,9 +136,11 @@ export function OpportunitiesModule() {
               >
                 <IconPlus size={14} /> Add opportunity
               </button>
-              </div>
+              </div> : null}
             </div>
 
+            {pipelineChrome ? (
+              <>
             <FilterPanel filters={bd.filters} onChange={setFilters} onClear={() => patch({ query: "", filters: { ...EMPTY_FILTERS } })} />
 
             <KpiStrip
@@ -151,6 +156,8 @@ export function OpportunitiesModule() {
               Showing {results.length} of {scoped.length} opportunities linked to {project.id} {project.name}
               {inboundCount > 0 ? <span data-testid="bd-inbound-count"> · {inboundCount} inbound from EA for {state.activeProjectId}</span> : null}
             </p>
+              </>
+            ) : null}
 
             {results.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-white/20 bg-white/5 px-4 py-10 text-center">

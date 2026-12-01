@@ -85,7 +85,7 @@ export function DocumentsModule() {
     timers.current.forEach(clearTimeout);
     // Set the story flag immediately so a quick navigation still counts as a completed review.
     // The stage animation is cosmetic; results are already visible for the sample agreement.
-    if (docs.analyzed) {
+    if (analyzed) {
       const n = buildRiskRegister(findings).length;
       setReanalyzeMsg(`Re-analyzed · ${n} risks`);
       setReanalyzeFlash(true);
@@ -109,7 +109,7 @@ export function DocumentsModule() {
   // Edits are keyed to project + clause default + reset count, so a switch or Reset always falls back to the clause value.
   const noticeKey = `${state.activeProjectId}|${defaultNoticeDays}|${resetMessage ?? ""}`;
   const [noticeEdit, setNoticeEdit] = useState<{ key: string; days: number } | null>(null);
-  const noticeDays = noticeEdit && noticeEdit.key === noticeKey ? noticeEdit.days : defaultNoticeDays;
+  const noticeDays = noticeEdit && noticeEdit.key === noticeKey ? noticeEdit.days : (docs.notice.days ?? defaultNoticeDays);
   useEffect(() => { setNoticeEdit(null); }, [noticeKey]);
   const setNoticeDays = (n: number) => setNoticeEdit({ key: noticeKey, days: n });
   const jump = (id: string) => { setTab(id); jumpTo(id); };
@@ -256,7 +256,7 @@ export function DocumentsModule() {
           days={noticeDays}
           contractDays={defaultNoticeDays}
           onDays={setNoticeDays}
-          onDraft={() => patch({ notice: { status: "draft" } })}
+          onDraft={() => patch({ notice: { ...docs.notice, status: "draft", days: noticeDays } })}
           onApprove={() => patch({ notice: { status: "approved" } })}
           onDiscard={() => patch({ notice: { status: "discarded" } })}
         />

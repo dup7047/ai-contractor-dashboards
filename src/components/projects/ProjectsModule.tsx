@@ -7,10 +7,11 @@ import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { portfolioDeadlines } from "@/data/schedule";
 import { projectById, projects } from "@/data/projects";
+import { siteNoteSeeds, quietSiteNoteFrom } from "@/data/siteNotes";
 import { risksForProject } from "@/data/risks";
 import { addDays, DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { downloadText } from "@/lib/download";
-import { parseSiteNote, reportToText } from "@/lib/siteReport";
+import { buildDailyReport, reportToText } from "@/lib/siteReport";
 import { select } from "@/lib/demoStore";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { PmState } from "@/state/types";
@@ -69,7 +70,7 @@ export function ProjectsModule() {
 
   const generate = () => {
     generated.current = true;
-    patch({ report: parseSiteNote(pm.siteNote) });
+    patch({ report: buildDailyReport(pm.siteNote, select.effectiveProgress(state, id)) });
   };
 
   const label = `${project.id} · ${project.name}`;
@@ -129,7 +130,11 @@ export function ProjectsModule() {
 
       <Card title="Daily Site Reporting Assistant" id="daily-report" icon={<span className="grid h-8 w-8 place-items-center rounded-full bg-teal-50 text-teal-700"><MicIcon width={18} height={18} /></span>}>
         <div className="flex flex-col gap-4">
-          <SiteNoteForm value={pm.siteNote} onChange={(v) => patch({ siteNote: v, ...(pm.report ? { report: parseSiteNote(v) } : {}) })} />
+          <SiteNoteForm
+            value={pm.siteNote}
+            quietNote={quietSiteNoteFrom(siteNoteSeeds[id] ?? pm.siteNote)}
+            onChange={(v) => patch({ siteNote: v, ...(pm.report ? { report: buildDailyReport(v, select.effectiveProgress(state, id)) } : {}) })}
+          />
           <PrimaryAction onClick={generate} className="shadow-[0_6px_16px_-8px_rgba(15,118,110,.7)] transition hover:-translate-y-px">Generate daily report</PrimaryAction>
           <div ref={reportRef}>
             <DailyReport

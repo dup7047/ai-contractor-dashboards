@@ -3,8 +3,6 @@ import { test, expect } from "./helpers";
 
 const PM = "/ai-solutions/project-management";
 const REC = "Contact drywall supplier to confirm revised delivery date and evaluate schedule impact.";
-const FIELDS = ["workforce", "electrical", "plumbing", "materialDelivery", "scheduleRisk", "recommendedAction"] as const;
-
 test("PM: KPIs, progress, schedule, subcontractors, photos", async ({ page }) => {
   await page.goto(PM);
   await expect(page.getByTestId("kpi-active-jobs")).toContainText("8");
@@ -50,7 +48,7 @@ test("PM: default note produces the report, recommended action, download and pri
   await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-download")).toBeVisible();
   await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
-  await expect(page.getByTestId("report-field-electrical")).toContainText("Second floor complete");
+  await expect(page.getByTestId("report-field-electrical")).toContainText("50% complete");
   await expect(page.getByTestId("report-field-plumbing")).toContainText("80% complete");
   await expect(page.getByTestId("report-field-materialDelivery")).toContainText("Drywall delayed 3 days");
   await expect(page.getByTestId("report-field-scheduleRisk")).toContainText("Interior finishing");
@@ -84,9 +82,9 @@ test("PM: quiet note and custom note with missing fields show Unknown and keep i
   await page.getByTestId("site-note-sample-quiet").click();
   await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("9 workers");
-  await expect(page.getByTestId("report-field-plumbing")).toContainText("95% complete");
-  await expect(page.getByTestId("report-field-electrical")).toContainText("Unknown");
-  await expect(page.getByTestId("report-field-materialDelivery")).toContainText("Flooring delivered");
+  await expect(page.getByTestId("report-field-plumbing")).toContainText("80% complete");
+  await expect(page.getByTestId("report-field-electrical")).toContainText("50% complete");
+  await expect(page.getByTestId("report-field-materialDelivery")).toContainText("No deliveries");
   await expect(page.getByTestId("report-field-scheduleRisk")).toContainText("None identified in this note");
   await expect(page.getByTestId("report-field-recommendedAction")).toContainText("Unknown");
 
@@ -94,7 +92,9 @@ test("PM: quiet note and custom note with missing fields show Unknown and keep i
   await page.getByTestId("site-note-input").fill(note);
   await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("7 workers");
-  for (const k of ["electrical", "plumbing", "materialDelivery", "scheduleRisk", "recommendedAction"] as const) {
+  await expect(page.getByTestId("report-field-electrical")).toContainText("50% complete");
+  await expect(page.getByTestId("report-field-plumbing")).toContainText("80% complete");
+  for (const k of ["materialDelivery", "scheduleRisk", "recommendedAction"] as const) {
     await expect(page.getByTestId(`report-field-${k}`)).toContainText("Unknown");
   }
   const extra = page.getByTestId("report-additional-notes");
@@ -105,7 +105,12 @@ test("PM: quiet note and custom note with missing fields show Unknown and keep i
   // nothing recognizable: every field Unknown, whole text preserved
   await page.getByTestId("site-note-input").fill("Rain stopped work after lunch.");
   await page.getByTestId("primary-action").click();
-  for (const k of FIELDS) await expect(page.getByTestId(`report-field-${k}`)).toContainText("Unknown");
+  await expect(page.getByTestId("report-field-workforce")).toContainText("Unknown");
+  await expect(page.getByTestId("report-field-electrical")).toContainText("50% complete");
+  await expect(page.getByTestId("report-field-plumbing")).toContainText("80% complete");
+  for (const k of ["materialDelivery", "scheduleRisk", "recommendedAction"] as const) {
+    await expect(page.getByTestId(`report-field-${k}`)).toContainText("Unknown");
+  }
   await expect(page.getByTestId("report-additional-notes")).toContainText("Rain stopped work after lunch.");
 });
 

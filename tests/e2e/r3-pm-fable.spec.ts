@@ -11,7 +11,7 @@ test("PM daily report is hidden until Generate, updates on re-click, hidden afte
   await page.getByTestId("site-note-input").fill("We have 7 workers on site. Plumbing is 120 percent complete. Drywall delivery has been delayed by 3 weeks.");
   await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("7 workers");
-  await expect(page.getByTestId("report-field-plumbing")).toContainText("100% complete");
+  await expect(page.getByTestId("report-field-plumbing")).toContainText("80% complete");
   await expect(page.getByTestId("report-field-plumbing")).not.toContainText("120");
   await expect(page.getByTestId("report-field-materialDelivery")).toContainText("Drywall delayed 3 weeks");
   await page.getByTestId("reset-demo").click();
