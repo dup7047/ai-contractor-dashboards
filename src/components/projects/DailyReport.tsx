@@ -12,7 +12,7 @@ export function DailyReport({ report, projectLabel, onDownload }: { report: Site
       {!report ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center">
           <p className="font-semibold text-slate-900">No report yet</p>
-          <p className="mt-1 text-sm text-muted">Use “Generate construction report” to turn the site note into a structured report.</p>
+          <p className="mt-1 text-sm text-muted">Use “Generate daily report” to turn the site note into a structured report.</p>
         </div>
       ) : (
         <div className="pm-rise rounded-xl border border-[#e5e7eb] bg-white">
