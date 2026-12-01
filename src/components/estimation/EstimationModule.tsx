@@ -54,12 +54,14 @@ export function EstimationModule() {
       workspace={
         <div className="flex flex-col gap-4">
           <p className="text-xs text-muted">Project {project.id} · {project.name}</p>
+          <CostChart est={est} />
           <ScopeForm
             projectType={projectType}
             sqft={e.sqft}
             finish={e.finish}
             markupPct={e.markupPct}
             note={note}
+            est={est}
             onType={setProjectType}
             onSqft={(n) => scopeChange({ sqft: n })}
             onFinish={(f: Finish) => scopeChange({ finish: f })}
@@ -68,6 +70,8 @@ export function EstimationModule() {
           <CostTable
             est={est}
             finish={e.finish}
+            sqft={e.sqft}
+            markupPct={e.markupPct}
             overrides={e.overrides}
             onOverride={(l: CostLine, v) => patch({ overrides: { ...e.overrides, [l]: v } })}
             onReset={(l: CostLine) => {
@@ -87,9 +91,6 @@ export function EstimationModule() {
       primary={{ label: "Generate proposal", onClick: () => patch({ proposal: e.proposal === "approved" ? "approved" : "draft" }) }}
     >
       <MarginCallout markupPct={e.markupPct} margin={est.margin} />
-      <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
-        <CostChart est={est} />
-      </div>
       <QuoteComparison cmp={cmp} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
       {e.proposal !== "none" && (
         <ProposalPreview
