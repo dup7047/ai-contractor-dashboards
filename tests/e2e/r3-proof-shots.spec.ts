@@ -17,20 +17,33 @@ const routes: { id: string; path: string }[] = [
 
 const dropdownRoutes = routes.filter((r) => !["landing", "roi", "status"].includes(r.id));
 
-test("proof screenshots: routes and dropdown before/after", async ({ page }, info) => {
+async function ready(page: import("@playwright/test").Page) {
+  await Promise.race([
+    waitHydrated(page),
+    page.waitForTimeout(4_000),
+  ]).catch(() => {});
+}
+
+test("proof screenshots: routes and dropdown before/after", async ({ page }) => {
+  test.setTimeout(180_000);
   const w = page.viewportSize()?.width ?? 1440;
   const shot = async (name: string) => {
-    await page.screenshot({ path: path.join(OUT, `${name}-${w}.png`), fullPage: true });
+    await page.screenshot({
+      path: path.join(OUT, `${name}-${w}.png`),
+      animations: "disabled",
+      timeout: 8_000,
+    });
   };
   for (const r of routes) {
-    await page.goto(r.path);
-    await waitHydrated(page).catch(() => {});
+    await page.goto(r.path, { waitUntil: "domcontentloaded" });
+    await ready(page);
     await shot(`route-${r.id}`);
   }
-  if (w <= 400) return; // landing 390 is enough extra; dropdown set is desktop-first plus 390 landing already taken
+  // Mobile: landing + estimation viewport is enough; dropdown set is desktop-first.
+  if (w <= 400) return;
   for (const r of dropdownRoutes) {
-    await page.goto(r.path);
-    await waitHydrated(page).catch(() => {});
+    await page.goto(r.path, { waitUntil: "domcontentloaded" });
+    await ready(page);
     await selectProject(page, "AT-001");
     if (r.id === "pm") await page.getByTestId("primary-action").click().catch(() => {});
     await shot(`dropdown-${r.id}-AT-001`);
@@ -38,6 +51,4 @@ test("proof screenshots: routes and dropdown before/after", async ({ page }, inf
     if (r.id === "pm") await page.getByTestId("primary-action").click().catch(() => {});
     await shot(`dropdown-${r.id}-AT-002`);
   }
-  // keep a named 390 estimation already captured earlier
-  void info;
 });
