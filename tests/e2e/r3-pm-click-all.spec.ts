@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { test, expect } from "./helpers";
 import { waitHydrated } from "./selectProject";
 
@@ -13,6 +13,25 @@ const snapshot = (page: Page) =>
   });
 
 const SKIP = /Skip to main/;
+
+/** Skip the already-current control (sidebar link for this page, or an in-module tab/nav with aria-current). Generic: not module-specific. */
+const isCurrentPageLink = (el: Locator) =>
+  el.evaluate((e) => {
+    const cur = e.getAttribute("aria-current");
+    if (cur === "page" || cur === "true") return true;
+    if (e.tagName !== "A") return false;
+    const href = e.getAttribute("href");
+    if (!href || href.startsWith("#") || /^(mailto:|tel:)/.test(href)) return false;
+    try {
+      const url = new URL(href, location.href);
+      const here = location.pathname.replace(/\/$/, "") || "/";
+      const there = url.pathname.replace(/\/$/, "") || "/";
+      return url.origin === location.origin && here === there;
+    } catch {
+      return false;
+    }
+  });
+
 async function controlCount(page: Page) {
   await page.goto(PM);
   await waitHydrated(page);
@@ -37,6 +56,7 @@ test("PM click-all: every button, link, tab and nav item causes a visible change
     const tag = await el.evaluate((e) => e.tagName);
     const desc = await el.evaluate((e) => `${e.tagName.toLowerCase()}[${e.getAttribute("data-testid") ?? ""}] "${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)}"`);
     if (SKIP.test(desc)) continue; // sr-only until keyboard focus
+    if (await isCurrentPageLink(el)) continue;
     if (tag === "SELECT") {
       const before = await snapshot(page);
       const opts = await el.locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
