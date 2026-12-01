@@ -43,7 +43,9 @@ test.describe("R4 docs + estimation", () => {
     await expect(page.getByTestId("notice-days-input")).toHaveValue("6");
     await expect(page.getByTestId("notice-deadline")).not.toHaveText(due);
     await page.getByTestId("notice-draft-button").click();
-    await expect(page.getByTestId("notice-draft")).toContainText("within 6 business days");
+    await expect(page.getByTestId("notice-draft")).toContainText("within 5 business days");
+    await expect(page.getByTestId("notice-draft")).toContainText("contract says 5 · what-if 6");
+    await expect(page.getByTestId("notice-draft")).not.toContainText("within 6 business days");
     await selectProject(page, "AT-003");
     await expect(page.getByTestId("notice-days-input")).toHaveValue("3");
     await selectProject(page, "AT-001");

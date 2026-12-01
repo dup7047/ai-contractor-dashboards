@@ -2,14 +2,14 @@ import { asset } from "@/lib/asset";
 import { WebsiteShowcase } from "./WebsiteShowcase";
 import { AiApplications } from "./AiApplications";
 import { RoiBand } from "./RoiBand";
+import { LandingImg } from "./LandingImg";
 
 /** Full-bleed landing: photo hero, two columns, ROI card. Top bar comes from the standalone shell. */
 export function ShowcaseSection() {
   return (
     <div className="bg-[#f4f6f9] text-ink">
       <section aria-labelledby="showcase-title" className="relative isolate overflow-hidden bg-[#0f172a] px-4 pb-12 pt-12 text-center text-white sm:pb-14 sm:pt-14">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <LandingImg
           src={asset("/images/hero/construction-hero-1200.webp")}
           srcSet={`${asset("/images/hero/construction-hero-800.webp")} 800w, ${asset("/images/hero/construction-hero-1200.webp")} 1200w, ${asset("/images/hero/construction-hero.webp")} 2000w`}
           sizes="100vw"

@@ -7,6 +7,7 @@ import { MobileNav } from "./MobileNav";
 import { ShowcaseTopBar } from "./ShowcaseTopBar";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
+import { ResetToast } from "./ResetToast";
 
 const MODULE_ROUTES = [
   "/ai-solutions/business-development",
@@ -24,37 +25,40 @@ export function isModuleRoute(pathname: string | null | undefined): boolean {
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  if (!isModuleRoute(pathname)) {
-    const path = (pathname ?? "/").replace(/\/+$/, "") || "/";
-    const landing = path === "/";
-    return (
-      <div data-testid="app-shell" className="min-h-screen">
-        <ShowcaseTopBar back={!landing} landingLinks={landing} />
-        {path === "/ai-solutions" && (
-          <div className="mx-auto max-w-[1280px] px-4 pt-3 lg:px-8">
-            <TopBar />
-          </div>
-        )}
-        <div className={landing ? "px-4 lg:px-8" : "mx-auto max-w-[1280px] px-4 lg:px-8"}>
-          <DemoBanner />
-        </div>
-        <main id="main" tabIndex={-1} className={landing ? "outline-none" : "mx-auto max-w-[1280px] px-4 pb-10 pt-3 lg:px-8 outline-none"}>
-          {children}
-        </main>
-      </div>
-    );
-  }
+  const module = isModuleRoute(pathname);
+  const path = (pathname ?? "/").replace(/\/+$/, "") || "/";
+  const landing = path === "/";
   return (
-    <div data-testid="app-shell" className="min-h-screen lg:pl-56">
-      <MobileNav open={open} onToggle={() => setOpen((o) => !o)} onClose={() => setOpen(false)} />
-      <Sidebar open={open} onClose={() => setOpen(false)} />
-      <div className="mx-auto max-w-[1280px] px-4 pb-10 pt-4 lg:px-8 lg:pt-6">
-        <TopBar />
-        <DemoBanner />
-        <main id="main" tabIndex={-1} className="mt-4 outline-none">
-          {children}
-        </main>
-      </div>
-    </div>
+    <>
+      {module ? (
+        <div data-testid="app-shell" className="min-h-screen lg:pl-56">
+          <MobileNav open={open} onToggle={() => setOpen((o) => !o)} onClose={() => setOpen(false)} />
+          <Sidebar open={open} onClose={() => setOpen(false)} />
+          <div className="mx-auto max-w-[1280px] px-4 pb-10 pt-4 lg:px-8 lg:pt-6">
+            <TopBar />
+            <DemoBanner />
+            <main id="main" tabIndex={-1} className="mt-4 outline-none">
+              {children}
+            </main>
+          </div>
+        </div>
+      ) : (
+        <div data-testid="app-shell" className="min-h-screen">
+          <ShowcaseTopBar back={!landing} landingLinks={landing} />
+          {path === "/ai-solutions" && (
+            <div className="mx-auto max-w-[1280px] px-4 pt-3 lg:px-8">
+              <TopBar />
+            </div>
+          )}
+          <div className={landing ? "px-4 lg:px-8" : "mx-auto max-w-[1280px] px-4 lg:px-8"}>
+            <DemoBanner />
+          </div>
+          <main id="main" tabIndex={-1} className={landing ? "outline-none" : "mx-auto max-w-[1280px] px-4 pb-10 pt-3 lg:px-8 outline-none"}>
+            {children}
+          </main>
+        </div>
+      )}
+      <ResetToast />
+    </>
   );
 }

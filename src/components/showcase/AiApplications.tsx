@@ -6,6 +6,7 @@ import { opportunities } from "@/data/opportunities";
 import { projects } from "@/data/projects";
 import { risks } from "@/data/risks";
 import { asset } from "@/lib/asset";
+import { LandingImg } from "./LandingImg";
 import { formatCurrency } from "@/lib/format";
 import { useDemo } from "@/state/DemoStateProvider";
 import { estimateFor, newLeadCount, firmWideQualified } from "@/state/selectors";
@@ -35,8 +36,7 @@ export function AiApplications() {
       {modules.slice(0, 5).map((m, i) => (
         <li key={m.key}>
           <Link href={m.route} data-testid={`ai-solution-card-0${i + 1}`} className={SHOW_ROW}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/images/solutions/${ROWS[i].thumb}.webp`)} alt="" width={120} height={74} loading={i < 2 ? "eager" : "lazy"} decoding="async" data-testid={`solution-thumb-0${i + 1}`} className={`${THUMB} object-top`} />
+            <LandingImg src={asset(`/images/solutions/${ROWS[i].thumb}.webp`)} alt="" width={120} height={74} decoding="async" data-testid={`solution-thumb-0${i + 1}`} className={`${THUMB} object-top`} />
             <span className="min-w-0 flex-1">
               <span className={`${KICKER} whitespace-nowrap`}>AI SOLUTION 0{i + 1}</span>
               <span className="mt-0.5 block text-[15px] font-semibold text-ink">{m.name}</span>

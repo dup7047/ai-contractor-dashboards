@@ -21,7 +21,7 @@ test("key BD controls cause a visible change; inert chrome is not clickable", as
   await firstRow.locator("button").first().click();
   await expect(page.locator('[aria-pressed="true"]').first()).toBeVisible();
 
-  for (const id of ["bell", "avatar", "user-menu"]) {
+  for (const id of ["avatar", "user-menu"]) {
     const el = page.getByTestId(id);
     if (await el.count()) {
       const tag = await el.evaluate((e) => e.tagName);

@@ -90,7 +90,7 @@ test("R4 A/D/E/H/I: labeled counts, no 'deterministic', hub names, no tagline, P
   await page.goto(HUB);
   await waitHydrated(page);
   await expect(page.getByTestId("hero-command-center")).toContainText("Site risks on AT-001");
-  await expect(page.getByTestId("launch-metric-documents")).toContainText("3 portfolio risks · 1 on AT-001");
+  await expect(page.getByTestId("launch-metric-documents")).toContainText("3 open risks across 8 projects · 1 on AT-001");
   await expect(page.getByTestId("hero-command-center")).toContainText("Qualified on AT-001");
   await expect(page.locator("[data-testid^='launch-tagline-']")).toHaveCount(0);
   await expect(page.getByTestId("launch-tile-bd")).not.toContainText("Win more contracts");

@@ -234,6 +234,7 @@ export function DocumentsModule() {
           status={docs.notice.status}
           available={!!chg}
           days={noticeDays}
+          contractDays={defaultNoticeDays}
           onDays={setNoticeDays}
           onDraft={() => patch({ notice: { status: "draft" } })}
           onApprove={() => patch({ notice: { status: "approved" } })}

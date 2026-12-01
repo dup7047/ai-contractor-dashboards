@@ -98,7 +98,7 @@ export function launchMetrics(s: DemoState): Record<"bd" | "estimation" | "pm" |
     bd: bdHubKpi(s),
     estimation: `${formatCurrency(estimateFor(s, s.activeProjectId).bid)} draft bid`,
     pm: `${projects.length} in portfolio · ${p.id} ${overallProgress(s, p.id)}% complete`,
-    documents: `${risks.length} portfolio risks · ${own} on ${p.id}`,
+    documents: `${risks.length} open risks across ${projects.length} projects · ${own} on ${p.id}`,
     assistant: `${newLeadCount(s)} new customer leads`,
     roi: "View AI impact & ROI",
   };

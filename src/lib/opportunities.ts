@@ -127,6 +127,33 @@ export function filterOpportunities(list: Opportunity[], f: OppFilters): Opportu
 }
 
 /** Fit descending, then deadline ascending, then id. */
+
+/** How well an opportunity type matches the active project's kind (higher is closer). */
+export function typeAffinity(projectKind: string, oppType: string): number {
+  const kind = projectKind.toLowerCase();
+  const typ = oppType.toLowerCase();
+  if (kind.includes("showroom")) {
+    if (/retail|showroom|commercial/.test(typ)) return 3;
+    return 0;
+  }
+  if (kind.includes("residential")) {
+    if (/residential/.test(typ)) return 3;
+    return 0;
+  }
+  if (kind.includes("office") || kind.includes("commercial")) {
+    if (/commercial office/.test(typ) || typ === "commercial") return 3;
+    if (/office/.test(typ)) return 3;
+    if (/retail|hospitality/.test(typ)) return 1;
+    return 0;
+  }
+  return typ && kind.includes(typ) ? 3 : 0;
+}
+
+/** Rank BD insights by type fit with the active project, then by score. */
+export function rankInsights(list: Opportunity[], projectKind: string): Opportunity[] {
+  return [...list].sort((a, b) => typeAffinity(projectKind, b.type) - typeAffinity(projectKind, a.type) || b.fitScore - a.fitScore || a.deadline.localeCompare(b.deadline) || a.id.localeCompare(b.id));
+}
+
 export function rankOpportunities(list: Opportunity[]): Opportunity[] {
   return [...list].sort((a, b) => b.fitScore - a.fitScore || a.deadline.localeCompare(b.deadline) || a.id.localeCompare(b.id));
 }

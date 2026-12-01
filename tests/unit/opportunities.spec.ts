@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { opportunities } from "../../src/data/opportunities";
-import { draftOutreach, filterOpportunities, parseOpportunityQuery, rankOpportunities, recommendBid, stageCounts, summarizeOpportunities } from "../../src/lib/opportunities";
+import { draftOutreach, filterOpportunities, parseOpportunityQuery, rankInsights, rankOpportunities, recommendBid, stageCounts, summarizeOpportunities } from "../../src/lib/opportunities";
+import { projectTypeById } from "../../src/data/projects";
 import { formatCompactCurrency } from "../../src/lib/format";
 
 const SAMPLE = "Find commercial renovations in Manhattan, $250k–$5M";
@@ -46,4 +47,13 @@ test("outreach and stages", () => {
   const c = stageCounts(opportunities, { "OPP-002": "approved" });
   expect(c.approval).toBe(1);
   expect(Object.values(c).reduce((a, b) => a + b, 0)).toBe(28);
+});
+
+test("insights for a showroom project rank type fit above a higher-scoring hotel", () => {
+  const list = opportunities.filter((o) => o.linkedProjectId === "AT-003");
+  expect(rankOpportunities(list)[0].title).toBe("Queens hotel renovation");
+  const ranked = rankInsights(list, projectTypeById["AT-003"]);
+  expect(ranked[0].title).toBe("Long Island City coworking floor");
+  expect(ranked.map((o) => o.title)).not.toContainEqual(undefined);
+  expect(ranked[0].title).not.toBe("Queens hotel renovation");
 });

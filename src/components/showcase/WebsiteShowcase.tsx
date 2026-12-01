@@ -2,6 +2,7 @@ import { websites } from "@/data/websites";
 import { asset } from "@/lib/asset";
 import { KICKER, SHOW_ROW, THUMB } from "./rowStyle";
 import { ShowcaseCard } from "./ShowcaseCard";
+import { LandingImg } from "./LandingImg";
 
 const BLURBS = [
   "Independent contractor brand site",
@@ -17,8 +18,7 @@ export function WebsiteShowcase() {
       {websites.map((w, i) => (
         <li key={w.id}>
           <a href={w.href} target="_blank" rel="noopener noreferrer" data-testid={`website-card-${w.id}`} className={SHOW_ROW}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(w.thumb)} alt="" width={120} height={74} loading={i < 2 ? "eager" : "lazy"} decoding="async" data-testid={`website-thumb-${w.id}`} className={THUMB} />
+            <LandingImg src={asset(w.thumb)} alt="" width={120} height={74} decoding="async" data-testid={`website-thumb-${w.id}`} className={THUMB} />
             <span className="min-w-0 flex-1">
               <span className={KICKER}>{w.number}</span>
               <span className="mt-0.5 block text-[15px] font-semibold text-ink">

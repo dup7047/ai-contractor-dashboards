@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NextStepLink } from "@/components/ui/NextStepLink";
-import { projectById } from "@/data/projects";
+import { projectById, projectTypeById } from "@/data/projects";
 import { moduleByKey } from "@/data/modules";
 import { opportunities } from "@/data/opportunities";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
-import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankOpportunities, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
+import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankInsights, rankOpportunities, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
 import { select as demoSelect } from "@/lib/demoStore";
 import { inboundToOpportunity } from "@/lib/inboundOpportunity";
 import { useDemo } from "@/state/DemoStateProvider";
@@ -49,7 +49,7 @@ export function OpportunitiesModule() {
   const rejectedHigh = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] === "rejected").length;
   const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? results[0] ?? scoped[0] ?? opportunities[0];
   const rec = recommendBid(selected);
-  const top = results[0] ?? null;
+  const top = rankInsights(results, projectTypeById[state.activeProjectId] ?? project.name)[0] ?? null;
   const viewRows = results.length > 0 ? results : scoped;
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
@@ -64,6 +64,13 @@ export function OpportunitiesModule() {
   useEffect(() => {
     if (toast) toastRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
   }, [toast]);
+
+  const filterProjectRef = useRef(state.activeProjectId);
+  useEffect(() => {
+    if (filterProjectRef.current === state.activeProjectId) return;
+    filterProjectRef.current = state.activeProjectId;
+    dispatch({ type: "BD_PATCH", patch: { query: "", filters: { ...EMPTY_FILTERS } } });
+  }, [state.activeProjectId, dispatch]);
 
   const avgDays =
     results.length === 0
