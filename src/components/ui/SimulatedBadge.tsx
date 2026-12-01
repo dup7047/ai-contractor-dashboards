@@ -1,4 +1,4 @@
-export function SimulatedBadge({ label = "Simulated AI · deterministic demo output" }: { label?: string }) {
+export function SimulatedBadge({ label = "Simulated AI · demo output" }: { label?: string }) {
   return (
     <span
       data-testid="simulated-badge"

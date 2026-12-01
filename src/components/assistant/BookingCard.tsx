@@ -69,7 +69,7 @@ export function BookingCard({ projectId, slots, booked, status, onPick }: { proj
                       data-testid={`slot-${x.id}`}
                       disabled={x.busy || isBooked}
                       onClick={() => { setSel(d); onPick(x); }}
-                      className={`ea-slot relative flex w-full flex-col items-center rounded-lg border px-1 py-2 whitespace-nowrap text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-gradient-to-br from-violet-700 to-violet-600 text-white shadow-md" : x.busy ? "border-slate-200 bg-slate-100 text-slate-600" : "border-slate-200 bg-white text-slate-800"}`}
+                      className={`ea-slot relative flex w-full flex-col items-center rounded-lg border px-1 py-2 whitespace-nowrap text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-violet-700 text-white shadow-md" : x.busy ? "border-slate-300 bg-slate-200 text-slate-500" : "border-slate-200 bg-white text-slate-800"}`}
                     >
                       {isBooked && <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-white text-violet-700"><IconCheck size={10} /></span>}
                       {x.time}

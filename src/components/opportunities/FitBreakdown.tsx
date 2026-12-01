@@ -1,4 +1,5 @@
 import type { Opportunity } from "@/data/types";
+import { fitLabel } from "./crm";
 import "./opportunities.module.css";
 
 const ROWS: { key: keyof Opportunity["fitFactors"]; label: string; max: number }[] = [
@@ -12,7 +13,7 @@ export function FitBreakdown({ opp }: { opp: Opportunity }) {
   return (
     <div>
       <p className="text-sm text-slate-300">
-        Relevance score: <strong data-testid="opp-fit-score" className="text-xl tabular-nums text-teal-300">{opp.fitScore}%</strong>
+        Relevance score: <strong data-testid="opp-fit-score" className="text-xl tabular-nums text-teal-300">{fitLabel(opp.fitScore)}</strong>
       </p>
       <ul className="mt-2 space-y-1.5">
         {ROWS.map((r) => (

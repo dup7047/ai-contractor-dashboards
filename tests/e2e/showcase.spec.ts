@@ -113,7 +113,7 @@ test("showcase: every launch tile navigates to its module", async ({ page }) => 
     await page.getByTestId(`launch-tile-${key}`).getByRole("link", { name: /Launch application/ }).click();
     await expect(page.getByTestId("module-title")).toContainText(title);
     expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe((process.env.PW_BASE_PATH ?? "") + route);
-    await expect(page.getByTestId("simulated-badge").first()).toBeVisible();
+    await expect(page.getByTestId("demo-banner").first()).toBeVisible();
   }
 });
 

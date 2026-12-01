@@ -1,4 +1,3 @@
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import type { Briefing } from "@/lib/briefing";
 
 export function ExecBriefing({ briefing }: { briefing: Briefing }) {
@@ -6,7 +5,6 @@ export function ExecBriefing({ briefing }: { briefing: Briefing }) {
     <div data-testid="exec-briefing" aria-live="polite">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold text-ink">{briefing.date}</span>
-        <SimulatedBadge />
         <span className="text-xs text-muted">Simulated integration · drawn from all modules</span>
       </div>
       <ul className="list-disc space-y-1 pl-5 text-sm">

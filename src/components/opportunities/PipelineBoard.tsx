@@ -4,7 +4,7 @@ import { formatCompactCurrency, formatCurrency } from "@/lib/format";
 import { isInboundOpportunityId } from "@/lib/inboundOpportunity";
 import { effectiveStage } from "@/lib/opportunities";
 import { IconCalendar } from "./Icons";
-import { avatarBg, fitTone, initials, ownerOf, tier } from "./crm";
+import { fitLabel, valueLabel, avatarBg, fitTone, initials, ownerOf, tier } from "./crm";
 import "./opportunities.module.css";
 
 const STAGES: { key: OppStage; label: string }[] = [
@@ -58,7 +58,7 @@ export function PipelineBoard({
                 </h3>
                 <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-slate-200">{list.length}</span>
               </div>
-              <p className="text-xs font-medium tabular-nums text-slate-300">{formatCompactCurrency(total)} total</p>
+              <p className="text-xs font-medium tabular-nums text-slate-300">{total > 0 ? `${formatCompactCurrency(total)} total` : "—"}</p>
             </div>
             <ul className="mt-2 space-y-2" aria-label={`${s.label} opportunities`}>
               {(() => {
@@ -76,10 +76,10 @@ export function PipelineBoard({
                     </button>
                     {isInboundOpportunityId(o.id) && <p data-testid={`inbound-badge-${o.id}`} className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">Inbound</p>}
                     <p className="truncate text-[11px] text-slate-400">{o.type} · {o.neighborhood}</p>
-                    <p className="mt-1.5 text-lg font-bold tabular-nums text-white">{formatCurrency(o.value)}</p>
+                    <p className="mt-1.5 text-lg font-bold tabular-nums text-white">{valueLabel(o.value, formatCurrency)}</p>
                     <div className="mt-1 flex items-center justify-between text-[11px] text-slate-300">
                       <span>Fit</span>
-                      <span className="font-semibold tabular-nums text-white">{o.fitScore}%</span>
+                      <span className="font-semibold tabular-nums text-white">{fitLabel(o.fitScore)}</span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
                       <div className={`bd-grow h-full rounded-full ${fitTone(o.fitScore)}`} style={{ width: `${o.fitScore}%` }} />

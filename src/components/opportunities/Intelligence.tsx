@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import type { Opportunity } from "@/data/types";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
@@ -49,7 +48,6 @@ export function Intelligence({ opp, top, rec, pipeline, qualified, children }: {
           Opportunity Intelligence
         </h2>
       </div>
-      <div><SimulatedBadgeDark /></div>
       <div role="tablist" aria-label="Intelligence views" className="flex gap-1 rounded-full bg-white/5 p-1 text-xs font-semibold">
         {(["insights", "activity"] as const).map((k) => (
           <button
@@ -100,10 +98,3 @@ export function Intelligence({ opp, top, rec, pipeline, qualified, children }: {
   );
 }
 
-function SimulatedBadgeDark() {
-  return (
-    <span className="[&>span]:border-sky-400/40 [&>span]:bg-sky-500/15 [&>span]:text-sky-200">
-      <SimulatedBadge />
-    </span>
-  );
-}

@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import "./assistant.css";
-import { IconKeypad, IconMic, IconPause, IconPhoneOff, IconSparkle, IconUser } from "./icons";
+import type { CallRecord } from "@/data/types";
+import { IconKeypad, IconMic, IconPause, IconPhone, IconPhoneOff, IconSparkle, IconUser } from "./icons";
 
 const BARS = Array.from({ length: 44 }, (_, i) => {
   const env = Math.sin((i / 43) * Math.PI);
@@ -40,7 +41,7 @@ function Ctl({ label, onClick, pressed, danger, disabled, children }: { label: s
   );
 }
 
-export function CallCard({ active, done, leadId, lastText, onEnd, children }: { active: boolean; done: boolean; leadId?: string; lastText: string; onEnd: () => void; children?: ReactNode }) {
+export function CallCard({ active, done, leadId, lastText, onEnd, onStart, past, children }: { active: boolean; done: boolean; leadId?: string; lastText: string; onEnd: () => void; onStart?: () => void; past?: CallRecord; children?: ReactNode }) {
   const [muted, setMuted] = useState(false);
   const [hold, setHold] = useState(false);
   const [pad, setPad] = useState(false);
@@ -50,9 +51,9 @@ export function CallCard({ active, done, leadId, lastText, onEnd, children }: { 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold tracking-wide text-violet-800">
+            <span data-testid="call-pill" className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold tracking-wide text-violet-800">
               <span className={`h-1.5 w-1.5 rounded-full bg-violet-700 ${active ? "ea-pulse" : ""}`} aria-hidden="true" />
-              {active ? "LIVE CALL" : done ? "CALL ENDED" : "LIVE CALL · STANDBY"}
+              {active ? "LIVE CALL" : done ? "CALL ENDED" : "Ready"}
             </span>
             <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-600">Simulated</span>
           </div>
@@ -75,6 +76,22 @@ export function CallCard({ active, done, leadId, lastText, onEnd, children }: { 
         <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-800"><span className="text-violet-700"><IconSparkle size={14} /></span>Live Transcript</p>
         <div className="rounded-xl bg-violet-50 px-4 py-3 text-sm text-slate-800" data-testid="live-transcript">{lastText}</div>
       </div>
+
+      {!active && onStart && (
+        <button type="button" data-testid="call-start" onClick={onStart} className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 py-3.5 text-base font-bold text-white shadow-md hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700">
+          <IconPhone size={18} /> Start simulated call
+        </button>
+      )}
+      {!active && !done && past && (
+        <div data-testid="past-transcript" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-700">
+          <p className="mb-1.5 font-semibold text-slate-800">Past call · {past.id} · {past.caller} <span className="font-normal text-slate-500">({past.duration})</span></p>
+          <ul className="space-y-1">
+            {past.transcript.slice(0, 4).map((t, i) => (
+              <li key={i}><strong>{t.speaker}</strong> <span className="text-slate-500">{t.offset}</span>: {t.text}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex items-start justify-center gap-5 pt-1">
         <Ctl label="Mute" pressed={muted} onClick={() => setMuted(!muted)}><IconMic size={18} /></Ctl>

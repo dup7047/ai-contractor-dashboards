@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { Lead, FollowUp, ProjectId } from "@/data/types";
 import type { EaSettingKey } from "@/state/types";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 
 type Call = { id: string; caller: string; outcome: string; duration: string };
 
@@ -12,7 +11,6 @@ function Shell({ id, title, children }: { id: string; title: string; children: R
     <section data-testid={`ea-view-${id}`} aria-label={title} className="ea-card min-w-0 p-5 lg:col-span-2">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h2 className="text-base font-bold text-slate-900">{title}</h2>
-        <SimulatedBadge />
       </div>
       {children}
     </section>

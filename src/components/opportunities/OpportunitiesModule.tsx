@@ -22,7 +22,6 @@ import { OpportunityDetail } from "./OpportunityDetail";
 import { OpportunityTable } from "./OpportunityTable";
 import { OutreachDraft } from "./OutreachDraft";
 import { PipelineBoard } from "./PipelineBoard";
-import { Rail } from "./Rail";
 import { SearchBar } from "./SearchBar";
 import { TopBar, type CrmTab } from "./TopBar";
 import { ActivitiesView, CompaniesView, TasksView } from "./CrmViews";
@@ -103,7 +102,6 @@ export function OpportunitiesModule() {
           onTab={setTab}
         />
         <div className="flex min-w-0">
-          <Rail />
           <div className="min-w-0 flex-1 space-y-4 p-4 sm:p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -115,13 +113,13 @@ export function OpportunitiesModule() {
                 type="button"
                 data-testid="primary-action"
                 onClick={() => patch({ outreach: { oppId: selected.id, status: "draft" } })}
-                className="inline-flex items-center gap-1.5 rounded-full bg-teal-400 px-4 py-2 text-sm font-bold text-slate-950 shadow-[0_6px_16px_-6px_rgba(45,212,191,0.8)] hover:bg-teal-300"
+                className={`${dark.ghost} inline-flex items-center gap-1.5`}
               >
                 Draft outreach <span aria-hidden="true">›</span>
               </button>
               <button
                 type="button"
-                className={`${dark.solid} inline-flex items-center gap-1.5`}
+                className={`${dark.ghost} inline-flex items-center gap-1.5`}
                 onClick={() => stub("Adding an opportunity is simulated in this demo and is not saved.")}
               >
                 <IconPlus size={14} /> Add opportunity

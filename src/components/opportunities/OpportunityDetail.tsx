@@ -1,7 +1,7 @@
 "use client";
 
 import { Pill } from "./Pill";
-import { dark } from "./crm";
+import { dark, valueLabel } from "./crm";
 import "./opportunities.module.css";
 import type { Opportunity } from "@/data/types";
 import { DEMO_TODAY, daysBetween, formatDate } from "@/lib/demoDate";
@@ -29,7 +29,7 @@ export function OpportunityDetail({
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <div className="space-y-3 text-[13px]">
           <p>
-            Estimated value: <strong className="text-white tabular-nums">{formatCurrency(opp.value)}</strong>
+            Estimated value: <strong className="text-white tabular-nums">{valueLabel(opp.value, formatCurrency)}</strong>
           </p>
           <p data-testid="opp-deadline">
             Bid deadline: <strong className="text-white tabular-nums">{formatDate(opp.deadline, "long")}</strong> ({days} days remaining)

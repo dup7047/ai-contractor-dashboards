@@ -34,13 +34,10 @@ test("AT-001 under-construction note on Midtown deal", async ({ page }) => {
   await expect(page.getByTestId("opp-under-construction")).toContainText("under construction");
 });
 
-test("decorative rail, bell and avatar are not interactive", async ({ page }) => {
+test("decorative rail removed; bell and avatar are not interactive", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BD);
-  const rail = page.getByTestId("bd-rail");
-  await expect(rail).toHaveAttribute("aria-hidden", "true");
-  expect(await rail.locator("button, a, [role=button], [tabindex]").count()).toBe(0);
-  expect(await rail.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
+  await expect(page.getByTestId("bd-rail")).toHaveCount(0);
   const bell = page.locator('[aria-hidden="true"]:has-text("3")').filter({ has: page.locator("svg") }).first();
   expect(await bell.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
   await expect(page.getByRole("button", { name: /^(AC|notifications?|profile)$/i })).toHaveCount(0);

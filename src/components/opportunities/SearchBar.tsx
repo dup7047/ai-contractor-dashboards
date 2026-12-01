@@ -40,13 +40,13 @@ export function SearchBar({ projectId, query, onChange, onSearch }: { projectId:
           className={`${dark.input} min-h-10 w-full py-2 pl-8`}
         />
       </div>
-      <button type="submit" data-testid="bd-query-submit" className={`${dark.solid} min-h-10 flex-1 sm:flex-none`}>
+      <button type="submit" data-testid="bd-query-submit" className={`${dark.ghost} min-h-10 flex-1 sm:flex-none`}>
         Search
       </button>
       <button
         type="button"
         data-testid="bd-sample-query"
-        className={`${dark.ghost} inline-flex min-h-10 flex-[2] items-center justify-center gap-1.5 sm:flex-none`}
+        className={`rounded-full bg-teal-400 px-4 py-1.5 text-xs font-bold text-slate-950 shadow-[0_6px_16px_-6px_rgba(45,212,191,0.8)] hover:bg-teal-300 inline-flex min-h-10 flex-[2] items-center justify-center gap-1.5 sm:flex-none`}
         onClick={() => {
           onChange(SAMPLE_QUERIES[projectId] ?? SAMPLE_QUERY);
           onSearch(SAMPLE_QUERIES[projectId] ?? SAMPLE_QUERY);

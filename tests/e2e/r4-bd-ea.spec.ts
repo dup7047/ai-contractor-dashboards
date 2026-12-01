@@ -103,3 +103,24 @@ test("approve then reject shows Rejected, not Bid", async ({ page }) => {
   await expect(page.getByTestId("opp-recommendation")).toContainText("Rejected");
   await expect(page.getByTestId("opp-recommendation")).not.toContainText(/Bid\/no-bid recommendation:\s*Bid/);
 });
+
+test("EA opens ready, not dead: Ready pill, big start button, one past transcript", async ({ page }) => {
+  await page.goto(EA);
+  const card = page.getByTestId("call-card");
+  await expect(card.getByTestId("call-pill")).toHaveText(/Ready/);
+  await expect(card).not.toContainText(/STANDBY/i);
+  await expect(card.getByRole("button", { name: "Start simulated call" })).toBeVisible();
+  await expect(card.getByTestId("past-transcript")).toHaveCount(1);
+  await expect(page.getByTestId("live-transcript")).not.toContainText(/Past call/);
+});
+
+test("BD: no rail, no $0/0% placeholders, sample search is the one primary", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BD);
+  await expect(page.getByTestId("bd-rail")).toHaveCount(0);
+  await expect(page.getByTestId("bd-sample-query")).toHaveClass(/bg-teal-400/);
+  await expect(page.getByTestId("primary-action")).not.toHaveClass(/bg-teal-400/);
+  await expect(page.getByTestId("bd-query-submit")).not.toHaveClass(/bg-teal-400|bg-blue-600/);
+  await expect(page.getByText(/deterministic/i)).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText(/\$0 total|\$0\b.*\b0%/);
+});

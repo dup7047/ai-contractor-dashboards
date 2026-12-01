@@ -22,3 +22,7 @@ export const dark = {
   solid: "rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.8)] hover:bg-blue-500 disabled:opacity-50",
   muted: "text-slate-400",
 };
+
+/** Inbound/unscored rows carry $0 / 0%; show them as not yet valued or scored. */
+export const valueLabel = (v: number, fmt: (n: number) => string) => (v > 0 ? fmt(v) : "Value TBD");
+export const fitLabel = (f: number, suffix = "%") => (f > 0 ? `${f}${suffix}` : "Not scored");

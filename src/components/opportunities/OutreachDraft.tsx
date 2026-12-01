@@ -1,6 +1,5 @@
 "use client";
 
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { dark } from "./crm";
 import "./opportunities.module.css";
 import type { Opportunity } from "@/data/types";
@@ -23,7 +22,6 @@ export function OutreachDraft({
     <section aria-label="Outreach draft" className={`${dark.panel} bd-rise p-4 text-slate-200`}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-bold text-white">Outreach draft</h3>
-        <SimulatedBadge />
         <span className="rounded-full border border-amber-400/40 bg-amber-500/20 px-2 py-0.5 text-xs font-semibold text-amber-200">Draft only, not sent</span>
       </div>
       <div data-testid="outreach-draft" className="rounded-xl border border-white/10 bg-[#0c162b] p-3 text-[13px] text-slate-200">
