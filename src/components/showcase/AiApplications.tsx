@@ -1,15 +1,49 @@
+"use client";
+
 import Link from "next/link";
 import { modules } from "@/data/modules";
+import { opportunities } from "@/data/opportunities";
+import { projects } from "@/data/projects";
+import { risks } from "@/data/risks";
+import { asset } from "@/lib/asset";
+import { formatCurrency } from "@/lib/format";
+import { useDemo } from "@/state/DemoStateProvider";
+import { estimateFor, newLeadCount } from "@/state/selectors";
+import { KICKER, SHOW_ROW, THUMB } from "./rowStyle";
 import { ShowcaseCard } from "./ShowcaseCard";
 
+const ROWS = [
+  { thumb: "01-bd", kpi: "bd", color: "text-blue-700" },
+  { thumb: "02-estimation", kpi: "estimation", color: "text-green-700" },
+  { thumb: "03-pm", kpi: "pm", color: "text-amber-700" },
+  { thumb: "04-docs", kpi: "documents", color: "text-violet-700" },
+  { thumb: "05-assistant", kpi: "assistant", color: "text-teal-700" },
+];
+
 export function AiApplications() {
+  const { state } = useDemo();
+  const est = estimateFor(state, "AT-001");
+  const kpis = [
+    `${opportunities.length} opportunities found`,
+    `${formatCurrency(est.bid)} bid · ${state.projects["AT-001"].estimate.markupPct}% margin`,
+    `${projects.length} active projects`,
+    `${risks.length} risks identified`,
+    `${newLeadCount(state)} new customer leads`,
+  ];
   return (
-    <ShowcaseCard icon="brain" iconClass="text-emerald-500" title="AI Applications" subtitle="Business automation">
+    <ShowcaseCard icon="brain" iconClass="bg-emerald-50 text-emerald-700" title="AI Applications" subtitle="Business automation">
       {modules.slice(0, 5).map((m, i) => (
         <li key={m.key}>
-          <Link href={m.route} data-testid={`ai-solution-card-0${i + 1}`} className="block rounded-lg px-2 py-2 transition-colors hover:bg-slate-50">
-            <span className="block text-xs uppercase tracking-wide text-slate-600">AI SOLUTION 0{i + 1}</span>
-            <span className="text-sm font-medium text-ink">{m.name}</span>
+          <Link href={m.route} data-testid={`ai-solution-card-0${i + 1}`} className={SHOW_ROW}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(`/images/solutions/${ROWS[i].thumb}.webp`)} alt="" width={120} height={74} loading={i < 2 ? "eager" : "lazy"} decoding="async" data-testid={`solution-thumb-0${i + 1}`} className={`${THUMB} object-top`} />
+            <span className="min-w-0 flex-1">
+              <span className={`${KICKER} whitespace-nowrap`}>AI SOLUTION 0{i + 1}</span>
+              <span className="mt-0.5 block text-[15px] font-semibold text-ink">{m.name}</span>
+              <span data-testid={`solution-kpi-${ROWS[i].kpi}`} className={`mt-0.5 block text-[13px] font-semibold ${ROWS[i].color}`}>{kpis[i]}</span>
+              <span data-testid={`solution-outcome-0${i + 1}`} className="sr-only">{m.tagline}</span>
+            </span>
+            <span aria-hidden="true" className="text-lg text-slate-500 transition-transform group-hover:translate-x-1 group-hover:text-teal-700 motion-reduce:transition-none">→</span>
           </Link>
         </li>
       ))}

@@ -59,7 +59,7 @@ export const modules: ModuleMeta[] = [
     title: "Receptionist workspace",
     problem: "Capture every inquiry, book consultations and keep leaders briefed.",
     workflow: "Call → qualify → lead record → booking → follow-up → approval",
-    nextStep: { label: "Back to Overview", href: "/" },
+    nextStep: { label: "Back to AI Applications", href: "/ai-solutions" },
   },
   {
     key: "roi",
@@ -77,6 +77,7 @@ export const modules: ModuleMeta[] = [
 
 export const NAV_ITEMS: { key: string; label: string; href: string }[] = [
   { key: "overview", label: "Overview", href: "/" },
+  { key: "applications", label: "AI Applications", href: "/ai-solutions" },
   ...modules.slice(0, 5).map((m) => ({ key: m.navKey, label: m.navLabel, href: m.route })),
   { key: "roi", label: "ROI calculator", href: "/roi-calculator" },
   { key: "status", label: "Status", href: "/status" },

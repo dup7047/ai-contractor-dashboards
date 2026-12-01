@@ -7,6 +7,7 @@ export interface WebsiteConcept {
   concept: string;
   slug: string;
   href: string;
+  thumb: string;
 }
 
 const concepts: [string, string][] = [
@@ -23,4 +24,5 @@ export const websites: WebsiteConcept[] = concepts.map(([concept, slug], i) => (
   concept,
   slug,
   href: `${WEBSITES_BASE_URL}${slug}/`,
+  thumb: `/images/websites/website-0${i + 1}-${slug}.webp`,
 }));
