@@ -55,7 +55,7 @@ export function OpportunitiesModule() {
           ) : (
             <>
               <OpportunityTable rows={results} selectedId={selected.id} decisions={bd.decisions} activeProjectId={state.activeProjectId} onSelect={select} />
-              <OpportunityCards rows={results} selectedId={selected.id} onSelect={select} />
+              <OpportunityCards rows={results} selectedId={selected.id} decisions={bd.decisions} onSelect={select} />
             </>
           )}
         </div>

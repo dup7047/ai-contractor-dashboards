@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/demoDate";
 import { formatCurrency } from "@/lib/format";
 import { recommendBid } from "@/lib/opportunities";
 
-export function OpportunityCards({ rows, selectedId, onSelect }: { rows: Opportunity[]; selectedId: string; onSelect: (id: string) => void }) {
+export function OpportunityCards({ rows, selectedId, decisions, onSelect }: { rows: Opportunity[]; selectedId: string; decisions: Record<string, "approved" | "rejected">; onSelect: (id: string) => void }) {
   return (
     <ul className="space-y-2 md:hidden" aria-label="Ranked opportunities">
       {rows.map((o, i) => {
@@ -19,7 +19,10 @@ export function OpportunityCards({ rows, selectedId, onSelect }: { rows: Opportu
             <p className="mt-1 text-sm">
               {formatCurrency(o.value)} · <strong>{o.fitScore}% fit</strong> · due {formatDate(o.deadline)}
             </p>
-            <div className="mt-1"><StatusPill tone={rec.verdict === "Bid" ? "ok" : rec.verdict === "Review" ? "warn" : "neutral"}>{rec.verdict}</StatusPill></div>
+            <div className="mt-1 flex flex-wrap gap-2">
+              <StatusPill tone={rec.verdict === "Bid" ? "ok" : rec.verdict === "Review" ? "warn" : "neutral"}>{rec.verdict}</StatusPill>
+              {decisions[o.id] && <StatusPill tone={decisions[o.id] === "approved" ? "ok" : "danger"}>{decisions[o.id] === "approved" ? "Approved" : "Rejected"}</StatusPill>}
+            </div>
           </li>
         );
       })}

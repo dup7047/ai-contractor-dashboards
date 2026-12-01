@@ -1,5 +1,7 @@
 import { test, expect, ROUTES } from "./helpers";
 
+const NAV_LABELS = ["Overview", "Opportunities", "Estimation", "Projects", "Documents", "Assistant", "ROI calculator", "Status"];
+
 for (const r of ROUTES) {
   test(`route ${r.path}: title, banner, sidebar active`, async ({ page }, info) => {
     await page.goto(r.path);
@@ -75,4 +77,33 @@ test("unknown route shows not-found with link back", async ({ page }) => {
   await page.goto("/does-not-exist");
   await page.getByRole("link", { name: /overview/i }).first().click();
   await expect(page.getByTestId("hero-command-center")).toBeVisible();
+});
+
+test("navigation reaches every route from every other (drawer on mobile, sidebar on desktop)", async ({ page }, info) => {
+  const mobile = info.project.name === "mobile";
+  await page.goto("/");
+  const toggle = page.getByTestId("mobile-nav-toggle");
+  for (const r of [...ROUTES, ROUTES[0]]) {
+    if (mobile) {
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await toggle.click();
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+      await expect(page.getByTestId("mobile-nav-drawer")).toBeVisible();
+    }
+    await page.getByTestId(`nav-link-${r.nav}`).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(r.title);
+    await expect(page.getByTestId("app-shell")).toBeVisible();
+    if (mobile) {
+      // drawer closes after navigating, and the current page is marked when reopened
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await expect(page.getByTestId("mobile-nav-drawer")).toBeHidden();
+      await toggle.click();
+      await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
+      await expect(page.getByTestId("sidebar").locator("a")).toHaveCount(NAV_LABELS.length);
+      await page.keyboard.press("Escape");
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    } else {
+      await expect(page.getByTestId(`nav-link-${r.nav}`)).toHaveAttribute("aria-current", "page");
+    }
+  }
 });

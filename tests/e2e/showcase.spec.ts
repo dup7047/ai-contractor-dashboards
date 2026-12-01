@@ -1,13 +1,15 @@
 import { test, expect } from "./helpers";
 
-const TILES: [string, string, string, string][] = [
-  ["bd", "Win more contracts", "7 qualified opportunities", "/ai-solutions/business-development"],
-  ["estimation", "Protect profit margins", "$575,000 draft bid", "/ai-solutions/estimation"],
-  ["pm", "Deliver projects on time", "8 active projects", "/ai-solutions/project-management"],
-  ["documents", "Prevent costly mistakes", "3 risks identified", "/ai-solutions/document-intelligence"],
-  ["assistant", "Reduce administrative work", "4 new customer leads", "/ai-solutions/executive-assistant"],
-  ["roi", "Measure recovered time", "View AI impact & ROI", "/roi-calculator"],
+const TILES: [string, string, string, string, string][] = [
+  ["bd", "Win more contracts", "7 qualified opportunities", "/ai-solutions/business-development", "Opportunity pipeline"],
+  ["estimation", "Protect profit margins", "$575,000 draft bid", "/ai-solutions/estimation", "Estimate workspace"],
+  ["pm", "Deliver projects on time", "8 active projects", "/ai-solutions/project-management", "Project command center"],
+  ["documents", "Prevent costly mistakes", "3 risks identified", "/ai-solutions/document-intelligence", "Contract intelligence"],
+  ["assistant", "Reduce administrative work", "4 new customer leads", "/ai-solutions/executive-assistant", "Receptionist workspace"],
+  ["roi", "Measure recovered time", "View AI impact & ROI", "/roi-calculator", "Business ROI calculator"],
 ];
+
+const SITES = ["portfolio", "commercial", "luxury", "ai", "portal"];
 
 test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ page }) => {
   await page.goto("/");
@@ -24,10 +26,9 @@ test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ 
   for (const k of ["discover", "estimate", "contract", "track", "comms"]) {
     await expect(stepper.getByTestId(`story-step-${k}`)).toContainText("Not started");
   }
-  const sites = ["portfolio", "commercial", "luxury", "ai", "portal"];
   for (let i = 0; i < 5; i++) {
     const card = page.getByTestId(`website-card-0${i + 1}`);
-    await expect(card).toHaveAttribute("href", `https://dup7047.github.io/bmtech-contractor-demos/${sites[i]}/`);
+    await expect(card).toHaveAttribute("href", `https://dup7047.github.io/bmtech-contractor-demos/${SITES[i]}/`);
     await expect(card).toHaveAttribute("target", "_blank");
     await expect(card).toHaveAttribute("rel", /noopener/);
     await expect(card).toHaveAttribute("rel", /noreferrer/);
@@ -37,4 +38,71 @@ test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ 
   await expect(page.getByTestId("roi-cta")).toHaveAttribute("href", /roi-calculator/);
   await page.getByTestId("roi-cta").click();
   await expect(page.getByTestId("module-title")).toContainText("Business ROI calculator");
+});
+
+test("showcase: every launch tile navigates to its module", async ({ page }) => {
+  for (const [key, , , route, title] of TILES) {
+    await page.goto("/");
+    await page.getByTestId(`launch-tile-${key}`).getByRole("link", { name: /Launch application/ }).click();
+    await expect(page.getByTestId("module-title")).toContainText(title);
+    expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe((process.env.PW_BASE_PATH ?? "") + route);
+    await expect(page.getByTestId("simulated-badge").first()).toBeVisible();
+  }
+});
+
+test("showcase: website cards open exact external URLs without leaving the app", async ({ page, context }) => {
+  await page.goto("/");
+  const hrefs = await page.locator('[data-testid^="website-card-"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(hrefs).toEqual(SITES.map((s) => `https://dup7047.github.io/bmtech-contractor-demos/${s}/`));
+  expect(context.pages()).toHaveLength(1);
+  // each card names its site and is a distinct link
+  const names = await page.locator('[data-testid^="website-card-"]').evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()));
+  expect(new Set(names).size).toBe(5);
+});
+
+test("showcase: story stepper advances after actions in each module", async ({ page }) => {
+  const stepStatus = async (k: string) => page.getByTestId(`story-step-${k}`);
+  const back = async () => {
+    await page.goto("/");
+  };
+  await back();
+  await expect(page.getByTestId("story-panel")).toContainText("0/5");
+
+  await page.goto("/ai-solutions/business-development");
+  await page.getByTestId("opp-approve").click();
+  await back();
+  await expect(await stepStatus("discover")).toContainText("Done");
+  await expect(await stepStatus("estimate")).toContainText("Not started");
+  await expect(page.getByTestId("story-panel")).toContainText("1/5");
+  await expect(page.getByTestId("launch-metric-bd")).toContainText("7 qualified opportunities");
+
+  await page.goto("/ai-solutions/estimation");
+  await page.getByTestId("primary-action").click();
+  await back();
+  await expect(await stepStatus("estimate")).toContainText("Done");
+  await expect(page.getByTestId("story-panel")).toContainText("2/5");
+
+  await page.goto("/ai-solutions/document-intelligence");
+  await page.getByTestId("primary-action").click();
+  await expect(page.getByTestId("finding-F-LD")).toBeVisible();
+  await back();
+  await expect(await stepStatus("contract")).toContainText("Done");
+  await expect(page.getByTestId("story-panel")).toContainText("3/5");
+
+  await page.goto("/ai-solutions/project-management");
+  await page.getByTestId("primary-action").click();
+  await back();
+  await expect(await stepStatus("track")).toContainText("Done");
+  await expect(page.getByTestId("story-panel")).toContainText("4/5");
+  await expect(await stepStatus("comms")).toContainText("Not started");
+
+  await page.goto("/ai-solutions/executive-assistant");
+  await page.getByTestId("primary-action").click();
+  for (let i = 0; i < 7; i++) await page.getByTestId("call-option-1").click();
+  await back();
+  await expect(await stepStatus("comms")).toContainText("Done");
+  await expect(page.getByTestId("story-panel")).toContainText("5/5");
+  // persisted across reload
+  await page.reload();
+  await expect(page.getByTestId("story-panel")).toContainText("5/5");
 });

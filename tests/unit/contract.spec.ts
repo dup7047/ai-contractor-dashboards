@@ -63,3 +63,11 @@ test("agreement without clauses yields nothing", () => {
   expect(extractFindings(p.clauses)).toEqual([]);
   expect(answerQuestion("When must the work be completed?", p.clauses).text).toBe("Not found in the agreement.");
 });
+
+test("Q&A finds clauses by text, so it also works on differently numbered uploads", () => {
+  const p = parseAgreement("SECTION 1 — TIME\n1.1 Liquidated damages of $900 per day may apply for each calendar day of delay.\n1.2 Unrelated clause.");
+  const a = answerQuestion("What are the delay damages?", p.clauses);
+  expect(a.found).toBe(true);
+  expect(a.text).toContain("$900");
+  expect(a.citations.map((c) => c.clauseId)).toEqual(["1.1"]);
+});

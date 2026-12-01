@@ -14,19 +14,20 @@ export const QA_SUGGESTIONS = [
   "Who pays for parking?",
 ];
 
-const INTENTS: { key: string; re: RegExp; ids: string[] }[] = [
-  { key: "warranty", re: /warrant/i, ids: ["9.1"] },
-  { key: "insurance", re: /insur|certificate/i, ids: ["10.3", "10.1"] },
-  { key: "damages", re: /damage|penalt|liquidated|delay/i, ids: ["8.2"] },
-  { key: "change", re: /change|notice/i, ids: ["12.1", "12.2"] },
-  { key: "payment", re: /paid|pay\b|payment|invoice|retain/i, ids: ["5.1", "5.2", "5.3"] },
-  { key: "completion", re: /complet|finish|deadline|how long|substantial|due/i, ids: ["8.1", "3.1"] },
+/** `clauses` are text patterns (not fixed IDs) so answers also work on an uploaded agreement. */
+const INTENTS: { key: string; re: RegExp; clauses: RegExp[] }[] = [
+  { key: "warranty", re: /warrant/i, clauses: [/warrant/i] },
+  { key: "insurance", re: /insur|certificate/i, clauses: [/certificates of insurance[^.]*expire/i, /insurance of at least/i] },
+  { key: "damages", re: /damage|penalt|liquidated|delay/i, clauses: [/liquidated damages/i] },
+  { key: "change", re: /change|notice/i, clauses: [/written notice of any claimed change/i, /Change Order/i] },
+  { key: "payment", re: /paid|pay\b|payment|invoice|retain/i, clauses: [/monthly applications for payment/i, /pay each approved application/i, /retainage/i] },
+  { key: "completion", re: /complet|finish|deadline|how long|substantial|due/i, clauses: [/Substantial Completion of the Work within/i, /Commencement Date is/i] },
 ];
 
 export function answerQuestion(question: string, clauses: Clause[]): QaAnswer {
   const intent = INTENTS.find((i) => i.re.test(question));
   if (!intent) return { found: false, text: NOT_FOUND, citations: [] };
-  const hits = intent.ids.map((id) => clauses.find((c) => c.id === id)).filter((c): c is Clause => !!c);
+  const hits = intent.clauses.map((re) => clauses.find((c) => re.test(c.text))).filter((c): c is Clause => !!c);
   if (hits.length === 0) return { found: false, text: NOT_FOUND, citations: [] };
   const citations = hits.map((c) => ({ clauseId: c.id, quote: c.text }));
   const refs = hits.map((c) => `§${c.id}`).join(", ");
