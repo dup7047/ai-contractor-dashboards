@@ -1,0 +1,15 @@
+.pm-focus:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; border-radius: 6px; }
+nav .pm-focus:focus-visible, .pm-dark .pm-focus:focus-visible { outline-color: #fcd34d; }
+@keyframes pm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pm-pop { from { opacity: 0; transform: translateY(3px) scale(.98); } to { opacity: 1; transform: none; } }
+.pm-rise { animation: pm-rise .45s cubic-bezier(.2,.7,.2,1) both; }
+.pm-tip { animation: pm-pop .14s ease-out both; }
+.pm-card { transition: box-shadow .2s ease, transform .2s ease; }
+.pm-card:hover { box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 14px 32px -14px rgba(15,23,42,.22); }
+.pm-th { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #475569; }
+.pm-table tbody tr { transition: background-color .15s; }
+.pm-table tbody tr:hover { background: #f8fafc; }
+@media (prefers-reduced-motion: reduce) {
+  .pm-rise, .pm-tip { animation: none; }
+  .pm-card, .pm-table tbody tr { transition: none; }
+}

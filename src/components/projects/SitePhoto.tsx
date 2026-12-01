@@ -5,7 +5,7 @@ const BG: Record<Photo["scene"], string> = { demolition: "#cbd5e1", electrical: 
 export function SitePhoto({ photo }: { photo: Photo }) {
   const s = photo.scene;
   return (
-    <svg viewBox="0 0 240 150" role="img" aria-label={`Illustration: ${photo.caption}`} className="h-auto w-full rounded-lg border border-border">
+    <svg viewBox="0 0 240 150" role="img" aria-label={`Illustration: ${photo.caption}`} className="h-auto w-full rounded-xl border border-[#e5e7eb] shadow-sm">
       <rect width="240" height="150" fill={BG[s]} />
       <rect y="112" width="240" height="38" fill="#94a3b8" />
       {s === "demolition" && (

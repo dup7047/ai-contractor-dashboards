@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ModuleTemplate } from "@/components/module/ModuleTemplate";
-import { Panel } from "@/components/ui/Panel";
+import { moduleByKey } from "@/data/modules";
+import { NextStepLink } from "@/components/ui/NextStepLink";
+import { PrimaryAction } from "@/components/ui/PrimaryAction";
+import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { portfolioDeadlines } from "@/data/schedule";
 import { projectById, projects } from "@/data/projects";
 import { risks } from "@/data/risks";
@@ -11,8 +13,11 @@ import { downloadText } from "@/lib/download";
 import { parseSiteNote, reportToText } from "@/lib/siteReport";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { PmState } from "@/state/types";
+import "./pm.css";
+import { Card } from "./Card";
+import { MicIcon } from "./icons";
+import { ScheduleApp } from "./ScheduleApp";
 import { DailyReport } from "./DailyReport";
-import { Gantt } from "./Gantt";
 import { PhotoGrid } from "./PhotoGrid";
 import { PortfolioTable } from "./PortfolioTable";
 import { ProgressList } from "./ProgressList";
@@ -57,39 +62,45 @@ export function ProjectsModule() {
     patch({ tasks: [...pm.tasks, { id: `T-${n}`, title, assignee, due: addDays(DEMO_TODAY, 2), status: "draft" }] });
   };
 
+  const meta = moduleByKey("pm");
+  const kpis = [
+    { key: "active-jobs", value: projects.length, label: "active jobs", sub: "across the portfolio" },
+    { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review` },
+    { key: "deadlines", value: deadlines, label: "deadlines", sub: "within 14 days" },
+  ];
   return (
-    <ModuleTemplate
-      moduleKey="pm"
-      kpis={[
-        { key: "active-jobs", value: projects.length, label: "active jobs" },
-        { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review` },
-        { key: "deadlines", value: deadlines, label: "deadlines", sub: "within 14 days" },
-      ]}
-      workspaceTitle="Workspace"
-      workspace={<ProgressList projectId={id} />}
-      findings={
-        <div className="space-y-2 text-sm">
-          <p>Confirm revised drywall delivery; review finishing dependency.</p>
-          {pm.report && pm.report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {pm.report.fields.recommendedAction.value}</p>}
-        </div>
-      }
-      primary={{ label: "Generate daily report", onClick: generate }}
-    >
-      <Panel title="Portfolio" headingLevel="h2">
-        <PortfolioTable activeId={id} />
-      </Panel>
-      <Panel title={`Schedule · ${label}`}>
-        <Gantt projectId={id} />
-      </Panel>
-      <Panel title="Subcontractor assignments">
-        <SubcontractorTable />
-      </Panel>
-      <Panel title="Site photos">
-        <PhotoGrid />
-      </Panel>
-      <Panel title="Daily Site Reporting Assistant">
+    <div className="flex flex-col gap-5">
+      <header className="pm-rise">
+        <h1 data-testid="module-title" className="text-[26px] font-bold tracking-tight text-slate-900">{meta.title}</h1>
+        <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
+      </header>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {kpis.map((k, i) => (
+          <div key={k.key} data-testid={`kpi-${k.key}`} style={{ animationDelay: `${i * 60}ms` }} className="pm-card pm-rise rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,.04),0_6px_20px_-12px_rgba(15,23,42,.14)]">
+            <div className="text-[28px] font-bold leading-none tabular-nums text-teal-700">{k.value}</div>
+            <div className="mt-1.5 text-sm font-medium text-slate-800">{k.label}</div>
+            <div className="text-xs text-muted">{k.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      <ScheduleApp />
+
+      <div className="grid gap-5 lg:grid-cols-3">
+        <Card title="Workspace" testId="panel-workspace" className="lg:col-span-2"><ProgressList projectId={id} /></Card>
+        <Card title="AI findings" testId="panel-findings" live>
+          <div className="mb-2"><SimulatedBadge /></div>
+          <div className="space-y-2 text-sm text-slate-800">
+            <p>Confirm revised drywall delivery; review finishing dependency.</p>
+            {pm.report && pm.report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {pm.report.fields.recommendedAction.value}</p>}
+          </div>
+        </Card>
+      </div>
+
+      <Card title="Daily Site Reporting Assistant" id="daily-report" icon={<span className="grid h-8 w-8 place-items-center rounded-full bg-teal-50 text-teal-700"><MicIcon width={18} height={18} /></span>}>
         <div className="flex flex-col gap-4">
           <SiteNoteForm value={pm.siteNote} onChange={(v) => patch({ siteNote: v })} />
+          <PrimaryAction onClick={generate} className="shadow-[0_6px_16px_-8px_rgba(15,118,110,.7)] transition hover:-translate-y-px">Generate construction report</PrimaryAction>
           <div ref={reportRef}>
             <DailyReport
               report={pm.report}
@@ -98,8 +109,12 @@ export function ProjectsModule() {
             />
           </div>
         </div>
-      </Panel>
-      <Panel title="AI alerts and risks">
+      </Card>
+
+      <Card title="Portfolio"><PortfolioTable activeId={id} /></Card>
+      <Card title="Subcontractor assignments"><SubcontractorTable /></Card>
+      <Card title="Site photos" id="site-photos"><PhotoGrid /></Card>
+      <Card title="AI alerts and risks" id="alerts">
         <div className="grid gap-3 lg:grid-cols-2">
           <RiskList
             risks={risks}
@@ -110,15 +125,20 @@ export function ProjectsModule() {
           />
           <RiskDetail risk={risks.find((r) => r.id === pm.inspectedRiskId) ?? null} />
         </div>
-      </Panel>
-      <Panel title="Task queue">
+      </Card>
+      <Card title="Task queue" id="task-queue">
         <TaskQueue
           tasks={pm.tasks}
           dueDate={addDays(DEMO_TODAY, 2)}
           onAssign={assign}
           onApprove={(tid) => patch({ tasks: pm.tasks.map((t) => (t.id === tid ? { ...t, status: "assigned" } : t)) })}
         />
-      </Panel>
-    </ModuleTemplate>
+      </Card>
+
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-5 py-3 shadow-sm">
+        <p data-testid="agent-workflow" className="text-sm text-muted"><span className="font-semibold text-slate-900">Agent workflow:</span> {meta.workflow}</p>
+        <NextStepLink href={meta.nextStep.href} label={meta.nextStep.label} />
+      </footer>
+    </div>
   );
 }
