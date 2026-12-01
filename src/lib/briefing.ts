@@ -7,7 +7,8 @@ import { extractFindings, parseAgreement } from "@/lib/contract";
 import { formatCurrency } from "@/lib/format";
 import { estimateFor, followUpsAwaiting, qualifiedCount } from "@/state/selectors";
 import type { DemoState, ProjectId } from "@/state/types";
-import { slots } from "@/data/slots";
+import { slotsByProject } from "@/data/slots";
+import { projectById } from "@/data/projects";
 
 export interface BriefingBullet {
   id: string;
@@ -44,10 +45,16 @@ export function buildBriefing(state: DemoState): Briefing {
   const comp = sampleFindings.find((f) => f.id === "F-COMPLETION");
   const chg = sampleFindings.find((f) => f.id === "F-CHANGE");
   const lead = open.find((r) => r.projectId === pid && RISK_PHRASE[r.id]);
-  const sim = state.global.assistant.leads.filter((l) => l.source === "simulated-call").length;
-  const booked = state.global.assistant.bookings.map((id) => slots.find((s) => s.id === id)?.label).filter(Boolean);
+  const ea = state.projects[pid].assistant;
+  const sim = ea.leads.filter((l) => l.source === "simulated-call").length;
+  const booked = ea.bookings.map((id) => slotsByProject[pid].find((s) => s.id === id)?.label).filter(Boolean);
+  const topLead = ea.leads[0];
 
   const bullets: BriefingBullet[] = [
+    {
+      id: "project",
+      text: `${pid} · ${projectById(pid).name}: ${ea.calls.length} calls logged, ${ea.leads.length} leads${topLead ? `, first lead ${topLead.caller}` : ""}.`,
+    },
     {
       id: "opps",
       text: top
@@ -66,7 +73,7 @@ export function buildBriefing(state: DemoState): Briefing {
     },
     {
       id: "leads",
-      text: `${state.global.assistant.leads.length} leads on file (${sim} from simulated calls); ${booked.length} consultation${booked.length === 1 ? "" : "s"} booked (mock)${booked.length ? `: ${booked.join(", ")}` : ""}.`,
+      text: `${ea.leads.length} leads on file (${sim} from simulated calls); ${booked.length} consultation${booked.length === 1 ? "" : "s"} booked (mock)${booked.length ? `: ${booked.join(", ")}` : ""}.`,
     },
     { id: "followups", text: `${followUpsAwaiting(state)} follow-up draft${followUpsAwaiting(state) === 1 ? "" : "s"} awaiting approval.` },
   ];

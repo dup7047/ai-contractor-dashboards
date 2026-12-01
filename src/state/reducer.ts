@@ -1,5 +1,5 @@
 import { seedState } from "./seeds";
-import type { DemoState, DocsState, EstimateState, GlobalState, PmState, ProjectId } from "./types";
+import type { AssistantState, DemoState, DocsState, EstimateState, GlobalState, PmState, ProjectId } from "./types";
 
 export type Action =
   | { type: "RESET" }
@@ -8,7 +8,7 @@ export type Action =
   | { type: "BD_PATCH"; patch: Partial<GlobalState["bd"]> }
   | { type: "BD_DECIDE"; oppId: string; decision: "approved" | "rejected" }
   | { type: "DOCS_PATCH"; patch: Partial<DocsState> }
-  | { type: "ASSISTANT_PATCH"; patch: Partial<GlobalState["assistant"]> }
+  | { type: "ASSISTANT_PATCH"; patch: Partial<AssistantState> }
   | { type: "EST_PATCH"; projectId: ProjectId; patch: Partial<EstimateState> }
   | { type: "PM_PATCH"; projectId: ProjectId; patch: Partial<PmState> };
 
@@ -37,8 +37,13 @@ export function reducer(state: DemoState, action: Action): DemoState {
         projects: { ...state.projects, [state.activeProjectId]: { ...p, docs: { ...p.docs, ...action.patch } } },
       };
     }
-    case "ASSISTANT_PATCH":
-      return { ...state, global: { ...state.global, assistant: { ...state.global.assistant, ...action.patch } } };
+    case "ASSISTANT_PATCH": {
+      const p = state.projects[state.activeProjectId];
+      return {
+        ...state,
+        projects: { ...state.projects, [state.activeProjectId]: { ...p, assistant: { ...p.assistant, ...action.patch } } },
+      };
+    }
     case "EST_PATCH": {
       const p = state.projects[action.projectId];
       return {

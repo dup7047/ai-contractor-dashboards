@@ -19,7 +19,7 @@ export function storyFlags(s: DemoState): StoryFlags {
     estimated: s.projects["AT-001"].estimate.proposal !== "none",
     contractReviewed: s.projects["AT-001"].docs.analyzed,
     tracked: s.projects["AT-001"].pm.report !== null,
-    commsHandled: s.global.assistant.leads.some((l) => l.source === "simulated-call"),
+    commsHandled: s.projects["AT-001"].assistant.leads.some((l) => l.source === "simulated-call"),
   };
 }
 
@@ -46,11 +46,11 @@ export function activeProjectLabel(s: DemoState): string {
 }
 
 export function followUpsAwaiting(s: DemoState): number {
-  return s.global.assistant.followUps.filter((f) => f.status === "draft").length;
+  return activeProject(s).assistant.followUps.filter((f) => f.status === "draft").length;
 }
 
 export function newLeadCount(s: DemoState): number {
-  return s.global.assistant.leads.length;
+  return activeProject(s).assistant.leads.length;
 }
 
 /** Live metric text for each launch tile. */

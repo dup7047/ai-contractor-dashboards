@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { Field, inputClass } from "@/components/ui/Field";
 
+import type { Slot } from "@/data/types";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { stepOptions, STEPS } from "@/lib/receptionist";
 import type { CallSession } from "@/state/types";
 import { QuickReplies } from "./QuickReplies";
 import { Transcript } from "./Transcript";
 
-export function CallPanel({ session, booked, onSend }: { session: CallSession; booked: string[]; onSend: (text: string) => void }) {
+export function CallPanel({ session, booked, slots, onSend }: { session: CallSession; booked: string[]; slots: Slot[]; onSend: (text: string) => void }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState(false);
   const idx = STEPS.indexOf(session.step as (typeof STEPS)[number]);
@@ -29,9 +30,9 @@ export function CallPanel({ session, booked, onSend }: { session: CallSession; b
       <Transcript turns={session.turns} />
       {!session.done && (
         <>
-          <QuickReplies options={stepOptions(session, booked)} onPick={send} />
+          <QuickReplies options={stepOptions(session, booked, slots)} onPick={send} />
           <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (text.trim()) send(text); else setHint(true); }}>
-            <Field id="call-input" label="Or type the caller's reply" className="min-w-[200px] flex-1">
+            <Field id="call-input" label={session.step === "slots" ? "Or type a time (e.g. Thursday 10am)" : "Or type the caller's reply"} className="min-w-[200px] flex-1">
               <input id="call-input" data-testid="call-input" className={inputClass} value={text} onChange={(e) => setText(e.target.value)} />
             </Field>
             <button type="submit" data-testid="call-send" className="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700">Send</button>

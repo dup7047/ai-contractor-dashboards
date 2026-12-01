@@ -24,6 +24,9 @@ test("unparseable free text becomes Unknown and the dialog continues", () => {
   for (const a of ["zzz", "hmm", "no idea", "whenever", "Not sure yet", "nothing"]) s = step(s, a);
   expect(s.step).toBe("slots");
   s = step(s, "whatever");
+  expect(s.done).toBe(false); // not a time: the caller is asked to pick one
+  expect(s.turns.at(-1)!.text).toContain("couldn't tell which time");
+  s = step(s, "skip");
   expect(s.done).toBe(true);
   const lead = sessionToLead(s, "L-105");
   for (const k of ["caller", "scope", "location", "timeline", "budget", "contact"] as const) expect(lead[k]).toBe("Unknown");
@@ -44,6 +47,6 @@ test("briefing reflects state", () => {
   expect(b.date).toBe("Tue, Dec 1, 2026");
   expect(b.bullets.find((x) => x.id === "risks")!.text).toContain("drywall");
   expect(b.bullets.find((x) => x.id === "contract")!.text).toContain("July 3, 2027");
-  st.global.assistant.followUps[0].status = "approved";
+  st.projects["AT-001"].assistant.followUps[0].status = "approved";
   expect(buildBriefing(st).bullets.find((x) => x.id === "followups")!.text).toContain("2 follow-up");
 });
