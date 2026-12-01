@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AGREEMENT_TITLE, agreementText } from "@/data/agreement";
 import { DownloadIcon, FileIcon, UploadIcon, XIcon } from "./icons";
 
+const txtName = (n: string) => (/\.txt$/i.test(n) ? n : `${n.replace(/\.pdf$/i, "")}.txt`);
 const kb = (n: number) => `${(n / 1024).toFixed(2)} KB`;
 const bytes = (s: string) => new TextEncoder().encode(s).length;
 
@@ -11,12 +11,12 @@ function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = /\.txt$/i.test(name) ? name : `${name.replace(/\.pdf$/i, "")}.txt`;
+  a.download = txtName(name);
   a.click();
   URL.revokeObjectURL(url);
 }
 
-export function SourcePicker({ source, uploadName, uploadText, onSample, onUpload }: { source: "sample" | "upload"; uploadName?: string; uploadText?: string; onSample: () => void; onUpload: (name: string, text: string) => void }) {
+export function SourcePicker({ source, sampleName, sampleText, uploadName, uploadText, onSample, onUpload }: { source: "sample" | "upload"; sampleName: string; sampleText: string; uploadName?: string; uploadText?: string; onSample: () => void; onUpload: (name: string, text: string) => void }) {
   const [status, setStatus] = useState("");
   const [over, setOver] = useState(false);
   const handle = (file: File | undefined) => {
@@ -38,7 +38,7 @@ export function SourcePicker({ source, uploadName, uploadText, onSample, onUploa
     r.readAsText(file);
   };
   const files = [
-    { key: "sample", name: AGREEMENT_TITLE, text: agreementText, active: source === "sample" },
+    { key: "sample", name: sampleName, text: sampleText, active: source === "sample" },
     ...(uploadName && uploadText != null ? [{ key: "upload", name: uploadName, text: uploadText, active: source === "upload" }] : []),
   ];
   const total = files.reduce((a, f) => a + bytes(f.text), 0);
@@ -68,12 +68,12 @@ export function SourcePicker({ source, uploadName, uploadText, onSample, onUploa
           <li key={f.key} className={`flex items-center gap-2 rounded-xl border bg-white p-2 shadow-sm transition-shadow hover:shadow-md ${f.active ? "border-teal-700 ring-1 ring-teal-700/30" : "border-[#e5e7eb]"}`}>
             {f.key === "sample" ? (
               <button type="button" data-testid="doc-open-sample" aria-pressed={f.active} onClick={onSample} className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left">
-                <FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600">Sample (fictional) · <span className="tabular-nums">{kb(bytes(f.text))}</span></span></span>
+                <FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600">Sample (fictional, text copy) · <span className="tabular-nums">{kb(bytes(f.text))}</span></span></span>
               </button>
             ) : (
               <span className="flex min-w-0 flex-1 items-center gap-2"><FileIcon /><span className="min-w-0"><span className="block truncate text-xs font-semibold text-ink">{f.name}</span><span className="block text-xs text-slate-600 tabular-nums">{kb(bytes(f.text))}</span></span></span>
             )}
-            <button type="button" className={iconBtn} aria-label={`Download ${f.name}`} onClick={() => download(f.name, f.text)}><DownloadIcon /></button>
+            <button type="button" className={iconBtn} aria-label={`Download ${txtName(f.name)}`} title={`Download as ${txtName(f.name)}`} onClick={() => download(f.name, f.text)}><DownloadIcon /></button>
             {f.key === "upload" && <button type="button" className={iconBtn} aria-label={`Remove ${f.name}`} onClick={onSample}><XIcon /></button>}
           </li>
         ))}

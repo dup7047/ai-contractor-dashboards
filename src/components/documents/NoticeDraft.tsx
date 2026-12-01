@@ -3,7 +3,8 @@ import { SecondaryButton } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { addBusinessDays, DEMO_TODAY, formatDate } from "@/lib/demoDate";
 
-export function NoticeDraft({ status, available, onDraft, onApprove, onDiscard }: { status: "none" | "draft" | "approved" | "discarded"; available: boolean; onDraft: () => void; onApprove: () => void; onDiscard: () => void }) {
+export function NoticeDraft({ status, available, days, onDraft, onApprove, onDiscard }: { status: "none" | "draft" | "approved" | "discarded"; available: boolean; days?: string; onDraft: () => void; onApprove: () => void; onDiscard: () => void }) {
+  const n = parseInt(days ?? "", 10) || 5;
   const text =
     status === "approved" ? "Approved (demo, not sent)" : status === "discarded" ? "Discarded (demo, not sent)" : "Draft reminder, awaiting approval (demo, not sent)";
   return (
@@ -18,7 +19,7 @@ export function NoticeDraft({ status, available, onDraft, onApprove, onDiscard }
           <div data-testid="notice-draft" className="rounded-lg border border-border bg-surface p-3 text-sm">
             <p className="font-semibold">Reminder: change-order notice window</p>
             <p className="mt-1">
-              Under §12.1, written notice of any claimed change in the Work must be provided within five (5) business days after the Contractor becomes aware of the change. Example: a change identified on {formatDate(DEMO_TODAY)} requires written notice by {formatDate(addBusinessDays(DEMO_TODAY, 5))}. Per §12.2, no change proceeds without a signed Change Order.
+              Under §12.1, written notice of any claimed change in the Work must be provided within {n} business days after the Contractor becomes aware of the change. Example: a change identified on {formatDate(DEMO_TODAY)} requires written notice by {formatDate(addBusinessDays(DEMO_TODAY, n))}. Per §12.2, no change proceeds without a signed Change Order.
             </p>
           </div>
           <ApprovalBar idPrefix="notice" status={text} approveLabel="Approve reminder (demo, not sent)" onApprove={onApprove} onDiscard={onDiscard} decided={status !== "draft"} />
