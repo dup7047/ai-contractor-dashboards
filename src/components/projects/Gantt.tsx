@@ -39,11 +39,11 @@ function months(WEEKS: number) {
   return out;
 }
 
-export function Gantt({ projectId, selectedId, onSelect }: { projectId: ProjectId; selectedId: string; onSelect: (id: string) => void }) {
+export function Gantt({ projectId, selectedId, onSelect, tasks: tasksProp }: { projectId: ProjectId; selectedId: string; onSelect: (id: string) => void; tasks?: GanttTask[] }) {
   const [list, setList] = useState(false);
   const [closed, setClosed] = useState<string[]>([]);
   const [tip, setTip] = useState<string | null>(null);
-  const tasks = ganttTasks[projectId];
+  const tasks = tasksProp ?? ganttTasks[projectId];
   const lastEnd = tasks.reduce((m, t) => { const e = effectiveDates(t).end; return e > m ? e : m; }, RANGE_START);
   const WEEKS = Math.max(BASE_WEEKS, Math.ceil((daysBetween(RANGE_START, lastEnd) + 1) / 7));
   const pos = (iso: string) => (daysBetween(RANGE_START, iso) / (WEEKS * 7)) * 100;

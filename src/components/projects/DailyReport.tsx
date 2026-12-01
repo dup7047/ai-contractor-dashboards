@@ -8,7 +8,7 @@ const btn = "pm-focus rounded-lg border border-[#e5e7eb] bg-white px-3 py-2 text
 
 export function DailyReport({ report, projectLabel, onDownload }: { report: SiteReport | null; projectLabel: string; onDownload: () => void }) {
   return (
-    <div data-testid="report-output" aria-live="polite" className="print-area">
+    <div data-testid="report-output" aria-live="polite" className="print-area pm-print">
       {!report ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center">
           <p className="font-semibold text-slate-900">No report yet</p>
@@ -43,16 +43,24 @@ export function DailyReport({ report, projectLabel, onDownload }: { report: Site
               })}
             </tbody>
           </table>
-          <div data-testid="report-field-recommendedAction" className="m-4 rounded-xl border border-teal-700/40 bg-teal-50 p-4 shadow-[inset_4px_0_0_#0f766e]">
-            <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-teal-800"><SparklesIcon width={14} height={14} />{REPORT_FIELD_LABELS.recommendedAction}</h4>
-            <p className="mt-1.5 text-[15px] font-semibold leading-snug text-slate-900">
-              {report.fields.recommendedAction.value === "Unknown" ? (
-                <span className="inline-block rounded-full border border-slate-400 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">Unknown</span>
-              ) : (
-                report.fields.recommendedAction.value
-              )}
-            </p>
-          </div>
+          {(() => {
+            const none = report.fields.recommendedAction.value === "Unknown";
+            return (
+              <div data-testid="report-field-recommendedAction" data-state={none ? "none" : "recommended"} className={`m-4 rounded-xl border p-4 ${none ? "border-slate-300 bg-slate-50" : "border-teal-700/40 bg-teal-50 shadow-[inset_4px_0_0_#0f766e]"}`}>
+                <h4 className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide ${none ? "text-slate-600" : "text-teal-800"}`}>{!none && <SparklesIcon width={14} height={14} />}{REPORT_FIELD_LABELS.recommendedAction}</h4>
+                <p className="mt-1.5 text-[15px] font-semibold leading-snug text-slate-900">
+                  {none ? (
+                    <>
+                      <span className="inline-block rounded-full border border-slate-400 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">Unknown</span>
+                      <span className="ml-2 text-sm font-normal text-slate-600">No action recommended</span>
+                    </>
+                  ) : (
+                    report.fields.recommendedAction.value
+                  )}
+                </p>
+              </div>
+            );
+          })()}
           <div data-testid="report-additional-notes" className="px-4 pb-3 text-sm">
             <h4 className="pm-th mb-1">Additional notes</h4>
             {report.additionalNotes.length === 0 ? (

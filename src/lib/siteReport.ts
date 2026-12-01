@@ -45,7 +45,7 @@ function trade(sentence: string, word: string): string | null {
   const pct = sentence.match(new RegExp(`(${NUMBER_TOKEN})\\s*(?:percent|%)`, "i"));
   if (pct) {
     const n = parseNumberWord(pct[1]);
-    if (n !== null) return `${n}% complete`;
+    if (n !== null) return `${Math.max(0, Math.min(100, n))}% complete`;
   }
   return null;
 }
@@ -75,13 +75,13 @@ export function parseSiteNote(text: string): SiteReport {
     const pl = trade(s, "plumbing");
     if (pl) used = set("plumbing", pl, s) || used;
 
-    const delay = s.match(new RegExp(`\\b(\\w+)\\s+delivery\\b[^.]*?\\bdelayed\\b[^.]*?\\bby\\s+(${NUMBER_TOKEN})\\s+days?`, "i"));
+    const delay = s.match(new RegExp(`\\b(\\w+)\\s+delivery\\b[^.]*?\\bdelayed\\b[^.]*?\\bby\\s+(${NUMBER_TOKEN})\\s+(days?|weeks?)`, "i"));
     const ok = s.match(/\b(\w+)\s+delivery\b[^.]*?\b(arrived|delivered|on time|received)\b/i);
     if (delay) {
       const n = parseNumberWord(delay[2]);
       if (n !== null && !fields.materialDelivery) {
         const mat = delay[1].toLowerCase();
-        used = set("materialDelivery", `${cap(mat)} delayed ${n} days`, s) || used;
+        used = set("materialDelivery", `${cap(mat)} delayed ${n} ${/week/i.test(delay[3]) ? (n === 1 ? "week" : "weeks") : n === 1 ? "day" : "days"}`, s) || used;
         delayedMaterial = mat;
       }
     } else if (ok && !fields.materialDelivery) {

@@ -13,3 +13,15 @@ nav .pm-focus:focus-visible, .pm-dark .pm-focus:focus-visible { outline-color: #
   .pm-rise, .pm-tip { animation: none; }
   .pm-card, .pm-table tbody tr { transition: none; }
 }
+
+/* pm-print: compact daily-report printing. Removing (display:none) every element that is neither an ancestor
+   nor a descendant of the report stops hidden chrome from reserving blank pages. Screen layout is untouched. */
+@media print {
+  @page { margin: 14mm; }
+  html:has(.pm-print), body:has(.pm-print) { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+  body:has(.pm-print) *:not(:has(.pm-print)):not(.pm-print):not(.pm-print *) { display: none !important; }
+  body:has(.pm-print) *:has(.pm-print) { position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; transform: none !important; animation: none !important; display: block !important; }
+  .pm-print { position: static !important; width: 100% !important; break-inside: auto; font-size: 12px; }
+  .pm-print table, .pm-print tr, .pm-print [data-testid="report-field-recommendedAction"] { break-inside: avoid; }
+  .pm-print * { animation: none !important; box-shadow: none !important; }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { projects } from "@/data/projects";
 import { ganttTasks } from "@/data/schedule";
 import { formatDate } from "@/lib/demoDate";
@@ -10,12 +10,12 @@ import type { ProjectId } from "@/state/types";
 import { Gantt, effectiveDates, groupOf } from "./Gantt";
 import { BarChartIcon, CalendarIcon, CameraIcon, ExternalIcon, FileTextIcon, SettingsIcon } from "./icons";
 
-const NAV: { label: string; href: string; Icon: typeof CameraIcon }[] = [
-  { label: "Site cameras", href: "#site-photos", Icon: CameraIcon },
-  { label: "Schedule", href: "#schedule", Icon: CalendarIcon },
-  { label: "Daily report", href: "#daily-report", Icon: FileTextIcon },
-  { label: "Reports", href: "#alerts", Icon: BarChartIcon },
-  { label: "Settings", href: "#task-queue", Icon: SettingsIcon },
+const NAV: { id: string; label: string; href: string; Icon: typeof CameraIcon }[] = [
+  { id: "site-cameras", label: "Site photos", href: "#site-photos", Icon: CameraIcon },
+  { id: "schedule", label: "Schedule", href: "#schedule", Icon: CalendarIcon },
+  { id: "daily-report", label: "Daily report", href: "#daily-report", Icon: FileTextIcon },
+  { id: "reports", label: "AI alerts", href: "#alerts", Icon: BarChartIcon },
+  { id: "settings", label: "Task queue", href: "#task-queue", Icon: SettingsIcon },
 ];
 
 const TABS = [
@@ -26,10 +26,35 @@ const TABS = [
 export function ScheduleApp() {
   const { state, dispatch } = useDemo();
   const pid = state.activeProjectId;
-  const tasks = ganttTasks[pid];
+  const pm = state.projects[pid].pm;
+  const delayEdits = pm.delayEdits;
+  const tasks = useMemo(
+    () => ganttTasks[pid].map((t) => {
+      const d = delayEdits?.[t.id];
+      return d === undefined ? t : { ...t, delayedDays: d || undefined };
+    }),
+    [pid, delayEdits],
+  );
+  const setDelay = (id: string, v: number) =>
+    dispatch({ type: "PM_PATCH", projectId: pid, patch: { delayEdits: { ...delayEdits, [id]: Math.max(0, Math.min(60, Math.round(v) || 0)) } } });
   const [sel, setSel] = useState("drywall");
   const [tab, setTab] = useState("am");
-  const [navKey, setNavKey] = useState("Schedule");
+  const [navKey, setNavKey] = useState("schedule");
+  useEffect(() => {
+    const sync = () => { const n = NAV.find((x) => x.href === window.location.hash); if (n) setNavKey(n.id); };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const go = (e: React.MouseEvent, label: string, href: string) => {
+    e.preventDefault();
+    setNavKey(label);
+    const el = document.getElementById(href.slice(1));
+    if (window.location.hash !== href) history.pushState(null, "", href);
+    el?.scrollIntoView({ block: "start" });
+    el?.querySelector<HTMLElement>("h2")?.setAttribute("tabindex", "-1");
+    el?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+  };
   const task = tasks.find((t) => t.id === sel) ?? tasks[0];
   const { start, end } = effectiveDates(task);
   const proj = projects.find((p) => p.id === pid);
@@ -50,17 +75,18 @@ export function ScheduleApp() {
               className="pm-focus w-full rounded-lg border border-white/15 bg-[#3a3f48] px-2 py-1.5 text-xs font-medium text-white"
             >
               {projects.filter((p) => p.selectable).map((p) => (
-                <option key={p.id} value={p.id}>{p.id} · {p.name}</option>
+                <option key={p.id} value={p.id}>{p.id}</option>
               ))}
             </select>
+            <p data-testid="pm-project-name" className="mt-1.5 break-words text-xs font-medium leading-snug text-slate-100">{proj?.name}</p>
           </div>
           <ul className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
-            {NAV.map(({ label, href, Icon }) => { const active = navKey === label; return (
-              <li key={label} className="shrink-0">
+            {NAV.map(({ id, label, href, Icon }) => { const active = navKey === id; return (
+              <li key={id} className="shrink-0">
                 <a
                   href={href}
-                  data-testid={`pm-nav-${label.toLowerCase().replace(/\s+/g, "-")}`}
-                  onClick={() => setNavKey(label)}
+                  data-testid={`pm-nav-${id}`}
+                  onClick={(e) => go(e, id, href)}
                   aria-current={active ? "page" : undefined}
                   className={`pm-focus flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition ${active ? "bg-[#14181f] text-amber-300" : "text-slate-200 hover:bg-white/10"}`}
                 >
@@ -78,7 +104,7 @@ export function ScheduleApp() {
             <h2 id="schedule-h" className="text-lg font-bold tracking-tight text-slate-900">Schedule</h2>
             <p className="text-xs text-muted">{pid} · {proj?.name}</p>
           </div>
-          <Gantt projectId={pid} selectedId={task.id} onSelect={setSel} />
+          <Gantt projectId={pid} tasks={tasks} selectedId={task.id} onSelect={setSel} />
         </div>
 
         {/* detail panel */}
@@ -88,7 +114,16 @@ export function ScheduleApp() {
             <h3 className="text-base font-bold leading-snug text-slate-900">{task.name}</h3>
             <span className="shrink-0 rounded bg-teal-100 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-teal-900">{formatDate(end, "monthDay")}</span>
           </div>
-          <p className="mt-0.5 text-xs tabular-nums text-muted">{formatDate(start)} – {formatDate(end)}{task.delayedDays ? ` · delayed ${task.delayedDays} days` : ""}</p>
+          <p data-testid="pm-task-dates" className="mt-0.5 text-xs tabular-nums text-muted">{formatDate(start)} – {formatDate(end)}{task.delayedDays ? ` · delayed ${task.delayedDays} days` : ""}</p>
+
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[#e5e7eb] bg-slate-50 px-2.5 py-2">
+            <label htmlFor="pm-delay-input" className="text-xs font-semibold text-slate-900">Delay (days)</label>
+            <span className="inline-flex items-center gap-1">
+              <button type="button" data-testid="pm-delay-dec" aria-label="Decrease delay" onClick={() => setDelay(task.id, (task.delayedDays ?? 0) - 1)} className="pm-focus h-7 w-7 rounded-md border border-[#cbd5e1] bg-white text-sm font-bold text-slate-800">−</button>
+              <input id="pm-delay-input" data-testid="pm-delay-input" type="number" min={0} max={60} value={task.delayedDays ?? 0} onChange={(e) => setDelay(task.id, Number(e.target.value))} className="pm-focus h-7 w-14 rounded-md border border-[#cbd5e1] bg-white text-center text-xs tabular-nums text-slate-900" />
+              <button type="button" data-testid="pm-delay-inc" aria-label="Increase delay" onClick={() => setDelay(task.id, (task.delayedDays ?? 0) + 1)} className="pm-focus h-7 w-7 rounded-md border border-[#cbd5e1] bg-white text-sm font-bold text-slate-800">+</button>
+            </span>
+          </div>
 
           <div role="tablist" aria-label="Working period" className="mt-3 grid grid-cols-2 border-b border-[#e5e7eb] text-xs">
             {TABS.map((t) => (

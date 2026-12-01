@@ -35,6 +35,7 @@ test("Estimation: AT-001 -> AT-002 -> AT-003 changes KPIs, quotes and findings",
 
 test("Project management: report, tasks, subs, risks and schedule follow the project", async ({ page }) => {
   await page.goto(PM);
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
   await expect(page.getByTestId("progress-demolition")).toBeVisible();
   await expect(page.getByTestId("risk-item-R-1")).toBeVisible();
@@ -42,6 +43,7 @@ test("Project management: report, tasks, subs, risks and schedule follow the pro
   await page.screenshot({ path: "/tmp/drop-pm-AT-001.png" });
 
   await selectProject(page, "AT-002");
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("14 workers");
   await expect(page.getByTestId("task-T-1")).toContainText("Book Brooklyn framing inspection for Dec 7");
   await expect(page.getByTestId("subcontractor-table")).toContainText("Redhook Framing Crew");
@@ -52,6 +54,7 @@ test("Project management: report, tasks, subs, risks and schedule follow the pro
   await page.screenshot({ path: "/tmp/drop-pm-AT-002.png" });
 
   await selectProject(page, "AT-003");
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("8 workers");
   await expect(page.getByTestId("task-T-1")).toContainText("Confirm flooring crew access for Dec 9");
   await expect(page.getByTestId("subcontractor-table")).toContainText("Queensboro Flooring");
