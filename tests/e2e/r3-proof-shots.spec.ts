@@ -2,7 +2,7 @@ import { test } from "./helpers";
 import { selectProject, waitHydrated } from "./selectProject";
 import path from "node:path";
 
-const OUT = "/workspace/ai-dashboards-notes/proof-round3";
+const OUT = process.env.PROOF_OUT ?? path.resolve("..", "ai-dashboards-notes", "proof-round3");
 const routes: { id: string; path: string }[] = [
   { id: "landing", path: "/" },
   { id: "hub", path: "/ai-solutions" },
