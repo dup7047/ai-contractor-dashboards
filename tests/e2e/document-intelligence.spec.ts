@@ -141,7 +141,7 @@ test("Docs: draft change-notice reminder, approve and discard (never sent)", asy
   await page.getByTestId("notice-draft-button").click();
   const d = page.getByTestId("notice-draft");
   await expect(d).toContainText("§12.1");
-  await expect(d).toContainText("five (5) business days");
+  await expect(d).toContainText("5 business days");
   await expect(d).toContainText("Dec 8, 2026");
   await expect(page.getByTestId("notice-status")).toContainText("awaiting approval (demo, not sent)");
   await page.getByTestId("notice-approve").click();
