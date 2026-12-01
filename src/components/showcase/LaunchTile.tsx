@@ -1,13 +1,32 @@
 import Link from "next/link";
+import { Icon, type IconName } from "./icons";
 
-export function LaunchTile({ id, name, tagline, metric, href }: { id: string; name: string; tagline: string; metric: string; href: string }) {
+export interface TileStyle {
+  icon: IconName;
+  iconClass: string;
+  metricClass: string;
+  subtitle: string;
+}
+
+export function LaunchTile({ id, name, metric, href, style }: { id: string; name: string; metric: string; href: string; style: TileStyle }) {
   return (
-    <div data-testid={`launch-tile-${id}`} className="flex flex-col rounded-xl bg-navy-700 p-4">
-      <h2 className="font-bold">{name}</h2>
-      <p className="text-sm text-slate-200">{tagline}</p>
-      <p data-testid={`launch-metric-${id}`} className="mt-2 text-lg font-semibold text-teal-200">{metric}</p>
-      <Link href={href} className="mt-auto pt-3 text-sm font-semibold underline">
-        Launch application<span className="sr-only"> {name}</span> →
+    <div
+      data-testid={`launch-tile-${id}`}
+      className="card-lift enter flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card"
+    >
+      <span className={style.iconClass}>
+        <Icon name={style.icon} />
+      </span>
+      <h2 className="mt-3 text-lg font-medium text-slate-500">{name}</h2>
+      <p className="mt-1 text-sm text-slate-700">{style.subtitle}</p>
+      <p data-testid={`launch-metric-${id}`} className={`mt-3 text-base font-medium tabular-nums ${style.metricClass}`}>
+        {metric}
+      </p>
+      <Link
+        href={href}
+        className="mt-4 w-fit rounded text-sm text-[#6b7280] underline-offset-4 hover:text-teal-800 hover:underline"
+      >
+        Launch application<span className="sr-only"> {name}</span>
       </Link>
     </div>
   );

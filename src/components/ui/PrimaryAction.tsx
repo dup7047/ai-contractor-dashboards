@@ -6,10 +6,10 @@ export function PrimaryAction({ children, className = "", ...rest }: ButtonHTMLA
       type="button"
       data-testid="primary-action"
       {...rest}
-      className={`flex w-full items-center justify-between rounded-xl bg-teal-700 px-5 py-4 text-left text-base font-semibold text-white hover:bg-teal-800 disabled:opacity-60 ${className}`}
+      className={`flex w-full items-center justify-start gap-3 rounded-xl bg-teal-700 px-5 py-4 text-left text-base font-semibold text-white shadow-card transition-colors hover:bg-teal-800 disabled:opacity-60 ${className}`}
     >
       <span>{children}</span>
-      <span aria-hidden="true">›</span>
+      <span aria-hidden="true">&gt;</span>
     </button>
   );
 }

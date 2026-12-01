@@ -1,12 +1,12 @@
 import { test, expect } from "./helpers";
 
 const TILES: [string, string, string, string, string][] = [
-  ["bd", "Win more contracts", "7 qualified opportunities", "/ai-solutions/business-development", "Opportunity pipeline"],
+  ["bd", "Find new construction contracts", "7 qualified opportunities", "/ai-solutions/business-development", "Opportunity pipeline"],
   ["estimation", "Protect profit margins", "$575,000 draft bid", "/ai-solutions/estimation", "Estimate workspace"],
-  ["pm", "Deliver projects on time", "8 active projects", "/ai-solutions/project-management", "Project command center"],
-  ["documents", "Prevent costly mistakes", "3 risks identified", "/ai-solutions/document-intelligence", "Contract intelligence"],
-  ["assistant", "Reduce administrative work", "4 new customer leads", "/ai-solutions/executive-assistant", "Receptionist workspace"],
-  ["roi", "Measure recovered time", "View AI impact & ROI", "/roi-calculator", "Business ROI calculator"],
+  ["pm", "Monitor construction activities", "8 active projects", "/ai-solutions/project-management", "Project command center"],
+  ["documents", "Protect your business", "3 risks identified", "/ai-solutions/document-intelligence", "Contract intelligence"],
+  ["assistant", "Automate communications", "4 new customer leads", "/ai-solutions/executive-assistant", "Receptionist workspace"],
+  ["roi", "Measure your business performance", "View AI impact & ROI", "/roi-calculator", "Business ROI calculator"],
 ];
 
 const SITES = ["portfolio", "commercial", "luxury", "ai", "portal"];

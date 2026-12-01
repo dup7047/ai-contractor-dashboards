@@ -5,16 +5,16 @@ import { StatusPill } from "@/components/ui/StatusPill";
 export function StatusMatrix() {
   return (
     <>
-      <ul className="rounded-xl border border-border bg-card p-4 text-sm">
+      <ul className="rounded-2xl border border-border bg-card p-4 text-sm shadow-card">
         <li><strong>Live</strong>: works fully in the browser.</li>
         <li><strong>Simulated</strong>: deterministic rules or a script stand in for AI or an integration.</li>
         <li><strong>Future</strong>: not built in this demo.</li>
       </ul>
       <ScrollRegion label="Feature status matrix">
-        <table data-testid="status-table" className="w-full min-w-[640px] border-collapse rounded-xl border border-border bg-card text-sm">
+        <table data-testid="status-table" className="w-full min-w-[640px] border-collapse rounded-2xl border border-border bg-card text-sm shadow-card">
           <caption className="sr-only">Feature status matrix</caption>
           <thead>
-            <tr className="bg-surface text-left">
+            <tr className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-600">
               <th scope="col" className="px-3 py-2">Feature</th>
               <th scope="col" className="px-3 py-2">Module</th>
               <th scope="col" className="px-3 py-2">Status</th>

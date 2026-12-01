@@ -9,7 +9,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { DemoStateProvider } from "@/state/DemoStateProvider";
 
 export const metadata: Metadata = {
-  title: { default: "Construction AI Command Center", template: "%s · Construction AI" },
+  title: { default: "BMTech Client Showcase", template: "%s · Construction AI" },
   description: "Fictional demo: five AI application modules and an ROI calculator for Atlas Construction. Simulated AI, sample data only.",
 };
 

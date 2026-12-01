@@ -21,8 +21,8 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
               data-testid={`nav-link-${item.key}`}
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}
-              className={`block rounded-lg px-3 py-2 text-sm font-medium text-white ${
-                active ? "bg-navy-700" : "hover:bg-navy-700/60"
+              className={`block rounded-xl px-3 py-2 text-sm font-medium text-white transition-colors ${
+                active ? "bg-[#2f4d73] shadow-sm" : "text-slate-200 hover:bg-white/10"
               }`}
             >
               {item.label}

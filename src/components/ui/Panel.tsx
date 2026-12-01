@@ -8,6 +8,7 @@ export function Panel({
   headingLevel: H = "h2",
   className = "",
   actions,
+  titleClassName = "text-teal-700",
 }: {
   title: string;
   testId?: string;
@@ -16,15 +17,16 @@ export function Panel({
   headingLevel?: "h2" | "h3";
   className?: string;
   actions?: ReactNode;
+  titleClassName?: string;
 }) {
   return (
     <section
       data-testid={testId}
       aria-live={live ? "polite" : undefined}
-      className={`min-w-0 rounded-xl border border-border bg-card p-4 shadow-sm ${className}`}
+      className={`min-w-0 rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5 ${className}`}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
-        <H className="text-sm font-bold text-teal-700">{title}</H>
+        <H className={`text-sm font-bold ${titleClassName}`}>{title}</H>
         {actions}
       </div>
       {children}

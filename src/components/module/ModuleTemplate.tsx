@@ -43,13 +43,13 @@ export function ModuleTemplate({
           ATLAS CONSTRUCTION / SAMPLE DATA
         </p>
       </header>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3 max-sm:gap-2">
         {kpis.map((k) => (
           <KpiCard key={k.key} testId={`kpi-${k.key}`} value={k.value} label={k.label} sub={k.sub} tone={k.tone} />
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Panel title={workspaceTitle} testId="panel-workspace" className="lg:col-span-2">
+        <Panel title={workspaceTitle} testId="panel-workspace" titleClassName="text-navy-900" className="lg:col-span-2">
           {workspace}
         </Panel>
         <Panel title="AI findings" testId="panel-findings" live>
@@ -65,7 +65,7 @@ export function ModuleTemplate({
         </PrimaryAction>
       )}
       {children}
-      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-card">
         <p data-testid="agent-workflow" className="text-sm text-muted">
           <span className="font-semibold text-ink">Agent workflow:</span> {meta.workflow}
         </p>

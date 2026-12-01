@@ -18,3 +18,5 @@
 - Complete the final audit rows marked "pending final audit" in `docs/REQUIREMENTS.md`. Several lack an e2e assertion for on-screen labels (simulated-integration labels, rates note, fictional-opportunity label, per-output badge); adding them would close those rows.
 - Review contact sheets against the design mockups (A7) and rehearse the walkthrough.
 - Future features (see `/status`): live LLM inference, real opportunity feeds, email/calendar/telephony integrations, microphone transcription, PDF upload parsing, autonomous agents, production authentication.
+
+- The exact title "BMTech Client Showcase" is owner-approved for the showcase section and page title; the hygiene test allows only that string.
