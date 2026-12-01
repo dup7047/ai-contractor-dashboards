@@ -22,7 +22,7 @@ export function CommandCenterHero() {
     { label: "Active projects", value: metrics.pm.split(" ")[0] },
     { label: "Active project bid", value: metrics.estimation.split(" ")[0] },
     { label: "Qualified opportunities", value: metrics.bd.split(" ")[0] },
-    { label: "Risks identified", value: metrics.documents.split(" ")[0] },
+    { label: `Risks on ${state.activeProjectId}`, value: metrics.documents.split(" · ")[1].split(" ")[0] },
   ];
   return (
     <section className="pt-2 sm:pt-6" data-testid="hero-command-center" aria-labelledby="hero-title">

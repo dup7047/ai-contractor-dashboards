@@ -16,7 +16,7 @@ export const featureStatus: FeatureRow[] = [
   { key: "quotes", feature: "Supplier quote comparison", module: "Estimation", status: "Simulated", how: "Simulated integration with sample quotes." },
   { key: "proposal", feature: "Proposal draft + .txt download", module: "Estimation", status: "Simulated", how: "Template-based draft; the .txt download is a live browser feature." },
   { key: "scope", feature: "Scope-of-work extraction", module: "Estimation", status: "Simulated", how: "Rules-based extraction from a sample document." },
-  { key: "pm-data", feature: "Portfolio KPIs, schedule, subcontractors, photos", module: "Project Management", status: "Simulated", how: "Sample data; photos are illustrations." },
+  { key: "pm-data", feature: "Portfolio KPIs, schedule, subcontractors, photos", module: "Project Management", status: "Simulated", how: "Sample data; site photos are stock/illustrative images, not real project sites." },
   { key: "site-report", feature: "Site note → daily report", module: "Project Management", status: "Simulated", how: "Rules-based note parser; unknown fields stay Unknown." },
   { key: "print", feature: "Report print / save as PDF", module: "Project Management", status: "Live", how: "Uses the browser print dialog." },
   { key: "contract", feature: "Contract clause extraction, citations, risk register, obligations", module: "Document & Risk", status: "Simulated", how: "Rules-based analysis of a fictional sample agreement." },

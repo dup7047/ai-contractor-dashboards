@@ -32,7 +32,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <ul className="flex flex-col gap-1">
       {NAV_ITEMS.map((item) => {
-        const href = item.key === "overview" ? "/ai-solutions" : item.href;
+        const href = item.href;
         const active = pathname === href;
         return (
           <li key={item.key}>

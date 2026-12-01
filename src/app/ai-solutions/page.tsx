@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { CommandCenterHero } from "@/components/showcase/CommandCenterHero";
 import { StoryStepper } from "@/components/showcase/StoryStepper";
+
+export const metadata: Metadata = { title: "AI Command Center" };
 
 export default function Page() {
   return (

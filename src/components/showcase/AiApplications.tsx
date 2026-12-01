@@ -25,7 +25,7 @@ export function AiApplications() {
   const est = estimateFor(state, "AT-001");
   const kpis = [
     `${opportunities.length} opportunities found · ${qualifiedCount(state)} qualified`,
-    `${formatCurrency(est.bid)} bid · ${state.projects["AT-001"].estimate.markupPct}% margin`,
+    `${formatCurrency(est.bid)} bid · ${state.projects["AT-001"].estimate.markupPct}% markup`,
     `${projects.length} active projects`,
     `${risks.length} risks identified`,
     `${newLeadCount(state)} new customer leads`,

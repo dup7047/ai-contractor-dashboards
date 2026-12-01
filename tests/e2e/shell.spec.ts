@@ -21,9 +21,10 @@ for (const r of ROUTES) {
     if (!module) {
       await expect(page.getByTestId("showcase-top-bar")).toBeVisible();
       await expect(page.getByTestId("sidebar")).toHaveCount(0);
-      await expect(page.getByTestId("project-selector")).toHaveCount(0);
-      await expect(page.getByTestId("reset-demo")).toHaveCount(0);
-      await expect(page.getByText(/Project AT-00\d/)).toHaveCount(0);
+      const hub = r.path === "/ai-solutions"; // the hub carries the Active project selector and Reset
+      await expect(page.getByTestId("project-selector")).toHaveCount(hub ? 1 : 0);
+      await expect(page.getByTestId("reset-demo")).toHaveCount(hub ? 1 : 0);
+      if (!hub) await expect(page.getByText(/Project AT-00\d/)).toHaveCount(0);
       await expect(page.getByTestId("back-to-showcase")).toHaveCount(r.path === "/" ? 0 : 1);
       return;
     }
@@ -127,11 +128,11 @@ test("module sidebar reaches every module (drawer on mobile)", async ({ page }, 
   }
 });
 
-test("sidebar Overview opens the hub, which has no sidebar", async ({ page }, info) => {
+test("sidebar Overview opens the landing showcase (AI Applications opens the hub), which has no sidebar", async ({ page }, info) => {
   await page.goto("/ai-solutions/estimation");
   if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
   const overview = page.getByTestId("nav-link-overview");
-  await expect(overview).toHaveAttribute("href", /\/ai-solutions\/?$/);
+  await expect(overview).toHaveAttribute("href", /\/$/);
   test.skip(!(await hubUp(page)), "hub page not present in this branch yet");
   await page.goto("/ai-solutions/estimation");
   if (info.project.name === "mobile") await page.getByTestId("mobile-nav-toggle").click();
