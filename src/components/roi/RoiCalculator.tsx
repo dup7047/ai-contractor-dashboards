@@ -96,6 +96,7 @@ export function RoiCalculator() {
         { key: "value", value: formatCurrency(r.annualValue), label: "annual productivity value" },
         { key: "net", value: formatCurrency(r.annualNet), label: r.negative ? "annual net · Net negative" : "annual net productivity value", tone: r.negative ? "red" : "teal" },
       ]}
+      primaryFirst
       workspace={workspace}
       findings={findings}
       primary={{ label: "Calculate ROI", onClick: () => { setCalculated(true); setTimeout(() => resultsRef.current?.focus(), 0); } }}

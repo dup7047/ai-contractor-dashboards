@@ -23,6 +23,7 @@ export function ModuleTemplate({
   primary,
   children,
   workspaceTitle = "Workspace",
+  primaryFirst = false,
 }: {
   moduleKey: ModuleMeta["key"];
   kpis: KpiSpec[];
@@ -31,6 +32,7 @@ export function ModuleTemplate({
   primary?: { label: string; onClick?: () => void; disabled?: boolean };
   children?: ReactNode;
   workspaceTitle?: string;
+  primaryFirst?: boolean;
 }) {
   const meta = moduleByKey(moduleKey);
   return (
@@ -43,6 +45,11 @@ export function ModuleTemplate({
           ATLAS CONSTRUCTION / SAMPLE DATA
         </p>
       </header>
+      {primary && primaryFirst && (
+        <PrimaryAction onClick={primary.onClick} disabled={primary.disabled}>
+          {primary.label}
+        </PrimaryAction>
+      )}
       <div className="grid gap-3 sm:grid-cols-3 max-sm:gap-2">
         {kpis.map((k) => (
           <KpiCard key={k.key} testId={`kpi-${k.key}`} value={k.value} label={k.label} sub={k.sub} tone={k.tone} />
@@ -59,7 +66,7 @@ export function ModuleTemplate({
           {findings}
         </Panel>
       </div>
-      {primary && (
+      {primary && !primaryFirst && (
         <PrimaryAction onClick={primary.onClick} disabled={primary.disabled}>
           {primary.label}
         </PrimaryAction>

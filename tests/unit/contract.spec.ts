@@ -102,3 +102,18 @@ test("typed Q&A answers sum, termination, scope, parties, commencement, disputes
     expect(a.text).toContain(text);
   }
 });
+
+import { agreementsByProject } from "../../src/data/agreement";
+import { riskScore } from "../../src/components/documents/insights";
+
+test("risk score derives from contract terms and differs per project", () => {
+  const sc = (["AT-001", "AT-002", "AT-003"] as const).map((id) => {
+    const p = parseAgreement(agreementsByProject[id].text);
+    return riskScore(extractFindings(p.clauses), findMissingFacts(p)).score;
+  });
+  expect(new Set(sc).size).toBe(3);
+  const p = parseAgreement(agreementsByProject["AT-001"].text);
+  const f = extractFindings(p.clauses);
+  expect(riskScore(f, [])).toEqual(riskScore(f, []));
+  expect(riskScore(f, ["x"]).score).toBeGreaterThan(riskScore(f, []).score);
+});

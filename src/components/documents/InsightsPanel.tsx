@@ -8,7 +8,7 @@ const card = "rounded-xl border border-[#e5e7eb] bg-white p-3 shadow-[0_1px_2px_
 const eyebrow = "text-[10px] font-bold uppercase tracking-wider text-slate-600";
 
 export function InsightsPanel({ findings, counts, facts, onSource }: { findings: Finding[]; counts: { high: number; med: number; low: number }; facts: string[]; onSource: (id: string) => void }) {
-  const { score, label, favor } = riskScore(findings);
+  const { score, label, favor } = riskScore(findings, facts);
   const total = counts.high + counts.med + counts.low || 1;
   const R = 34, C = 2 * Math.PI * R;
   const color = label === "High" ? "#b91c1c" : label === "Medium" ? "#b45309" : "#0f766e";

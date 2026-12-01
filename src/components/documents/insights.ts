@@ -1,4 +1,4 @@
-import type { Clause, Finding, Severity } from "@/lib/contract";
+import { parseLongDate, type Clause, type Finding, type Severity } from "@/lib/contract";
 
 export type Tint = "high" | "med" | "low";
 export interface ClauseMark { tint: Tint; tag: string }
@@ -36,9 +36,31 @@ export function countTints(marks: Map<string, ClauseMark>, clauses: Clause[]) {
   return c;
 }
 
-export function riskScore(findings: Finding[]) {
+const num = (v: string | undefined) => Number((v ?? "").replace(/[^\d.]/g, "")) || 0;
+const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
+
+/** Pure: score derived from the contract's own terms (LD, completion, retainage, notice, payment, insurance expiry, missing facts). */
+export function riskScore(findings: Finding[], facts: string[] = [], today = "2026-12-01") {
+  const val = (id: string) => findings.find((f) => f.id === id)?.value;
+  const ld = num(val("F-LD")?.split("/")[0]);
+  const days = num(val("F-COMPLETION")?.split(" ")[0]);
+  const notice = num(val("F-CHANGE")?.split(" ")[0]);
+  const ret = num(val("F-RETAINAGE"));
+  const net = num(val("F-PAYMENT")?.split("net ")[1]);
+  const insTitle = findings.find((f) => f.id === "F-INSURANCE")?.quote ?? "";
+  const exp = insTitle.match(/expire on ([A-Za-z]+ \d{1,2}, \d{4})/i)?.[1];
+  const expIso = exp ? parseLongDate(exp) : null;
+  const insDays = expIso ? Math.round((Date.parse(expIso) - Date.parse(today)) / 86400000) : null;
+  let score = 15;
+  score += clamp(ld / 100, 0, 30); // liquidated damages per day
+  if (days) score += clamp((240 - days) / 6, 0, 25); // tighter schedule = more risk
+  if (notice) score += clamp((10 - notice) * 2, 0, 16); // shorter notice window
+  score += clamp(ret, 0, 12); // retainage withheld
+  if (net) score += clamp(net / 6, 0, 10); // slower payment
+  if (insDays !== null) score += clamp((200 - insDays) / 10, 0, 10); // insurance expiring soon
+  score += 2 * facts.length;
+  score = Math.min(98, Math.round(score));
   const n = (s: Severity) => findings.filter((f) => f.severity === s).length;
-  const score = Math.min(98, (findings.length ? 22 : 0) + 24 * n("high") + 6 * n("deadline") + 2 * n("medium") + n("info"));
   const label = score >= 60 ? "High" : score >= 35 ? "Medium" : "Low";
   const favor = Math.max(-100, -(15 * n("high") + 5 * n("deadline")));
   return { score, label, favor };

@@ -9,6 +9,7 @@ import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { CalcIcon, ChartIcon, ListIcon } from "./icons";
 import "./estimation.css";
 import { sampleScopes } from "@/data/sampleScope";
+import { FINISH_LABELS } from "@/data/rates";
 import { projectById, projectTypeById } from "@/data/projects";
 import { quotesByProject, quotePackageByProject } from "@/data/quotes";
 import type { CostLine, Finish } from "@/data/types";
@@ -176,7 +177,7 @@ export function EstimationModule() {
          patch({ overrides: next });
        }}
      />
-      <QuoteComparison cmp={cmp} packageName={quotePackageByProject[id]} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
+      <QuoteComparison cmp={cmp} packageName={quotePackageByProject[id].replace(/\((premium|standard|luxury), /i, `(${FINISH_LABELS[e.finish].toLowerCase()}, `)} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
       <ScopeExtractor
         key={id}
         sample={sampleScopes[id]}

@@ -43,9 +43,9 @@ export function ProjectSelector() {
           <span className="ps-label max-sm:hidden">Active project</span>
           <Select.Value>
             <span className="flex min-w-0 items-center gap-2 overflow-hidden">
-              <span data-testid="active-project-label" className="ps-name truncate">
-                {active.name}
-                <span className="ps-id max-sm:sr-only"> · {active.id}</span>
+              <span data-testid="active-project-label" className="ps-label-row">
+                <span className="ps-name">{active.name}</span>
+                <span className="ps-id">{active.id}</span>
               </span>
               <span aria-hidden="true" className={dotClass(active.risk)} />
             </span>

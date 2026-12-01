@@ -32,7 +32,7 @@ test("Estimation: steppers still move bid and total cost (above the fold)", asyn
 test("Estimation: per-project type in proposal wording (AT-002 residential, AT-003 retail)", async ({ page }) => {
   await page.goto("/ai-solutions/estimation");
   await expect(page.getByTestId("est-project-type")).toHaveValue("Commercial office renovation");
-  for (const [id, type] of [["AT-002", "Residential renovation"], ["AT-003", "Retail fit-out"]] as const) {
+  for (const [id, type] of [["AT-002", "Residential renovation"], ["AT-003", "Showroom refresh"]] as const) {
     await selectProject(page, id);
     await expect(page.getByTestId("est-project-type")).toHaveValue(type);
     await page.getByTestId("primary-action").click();

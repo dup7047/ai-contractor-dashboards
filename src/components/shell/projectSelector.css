@@ -48,3 +48,8 @@
 .ps-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ps-icon { display: flex; flex: 0 0 1rem; width: 1rem; margin-left: auto; }
 .ps-label { white-space: nowrap; }
+
+.ps-label-row { display: flex; min-width: 0; flex: 1 1 auto; align-items: baseline; gap: 0.375rem; overflow: hidden; }
+.ps-label-row .ps-name { flex: 0 1 auto; }
+.ps-label-row .ps-id { flex: 0 0 auto; white-space: nowrap; font-size: 0.75rem; }
+.ps-label-row .ps-id::before { content: "· "; }
