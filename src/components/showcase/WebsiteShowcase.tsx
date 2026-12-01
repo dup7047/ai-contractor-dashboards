@@ -24,7 +24,7 @@ export function WebsiteShowcase() {
               loading={i < 2 ? "eager" : "lazy"}
               decoding="async"
               data-testid={`website-thumb-${w.id}`}
-              className="h-[50px] w-20 shrink-0 sm:h-[60px] sm:w-24 rounded-lg border border-border object-cover shadow-sm"
+              className="h-[50px] w-20 shrink-0 sm:h-[66px] sm:w-[106px] rounded-lg border border-border object-cover shadow-sm"
             />
             <span className="min-w-0 flex-1">
               <span className="block text-xs uppercase tracking-wide text-slate-600">{w.number}</span>

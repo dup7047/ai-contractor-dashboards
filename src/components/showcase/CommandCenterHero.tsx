@@ -24,19 +24,19 @@ export function CommandCenterHero() {
     { label: "Risks identified", value: metrics.documents.split(" ")[0] },
   ];
   return (
-    <section data-testid="hero-command-center" aria-labelledby="hero-title">
+    <section className="pt-2 sm:pt-6" data-testid="hero-command-center" aria-labelledby="hero-title">
       <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-slate-600">ATLAS CONSTRUCTION / DEMO MODE</p>
-      <h1 id="hero-title" data-testid="module-title" className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-4xl">Construction AI Command Center</h1>
-      <p className="mt-2 max-w-2xl text-base text-slate-600">Five AI applications and one ROI view, working together on fictional Atlas Construction data.</p>
-      <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <h1 id="hero-title" data-testid="module-title" className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-5xl">Construction AI Command Center</h1>
+      <p className="mt-3 max-w-2xl text-base sm:text-lg text-slate-600">Five AI applications and one ROI view, working together on fictional Atlas Construction data.</p>
+      <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {kpis.map((k) => (
-          <div key={k.label} className="rounded-xl border border-border bg-card px-4 py-3 shadow-card">
+          <div key={k.label} className="rounded-xl border border-border bg-card px-5 py-4 shadow-card">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{k.label}</dt>
-            <dd className="mt-1 text-xl font-bold tabular-nums text-teal-700">{k.value}</dd>
+            <dd className="mt-1 text-2xl font-bold tabular-nums text-teal-700">{k.value}</dd>
           </div>
         ))}
       </dl>
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
+      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {modules.map((m) => (
           <LaunchTile key={m.key} id={m.key} name={m.key === "roi" ? "Business Analytics" : m.name} tagline={m.tagline} metric={metrics[m.key]} href={m.route} style={STYLES[m.key]} />
         ))}

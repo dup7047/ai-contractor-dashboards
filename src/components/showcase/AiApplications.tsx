@@ -28,7 +28,7 @@ export function AiApplications() {
               loading={i < 2 ? "eager" : "lazy"}
               decoding="async"
               data-testid={`solution-thumb-0${i + 1}`}
-              className="h-[50px] w-20 shrink-0 sm:h-[60px] sm:w-24 rounded-lg border border-border object-cover object-top shadow-sm"
+              className="h-[50px] w-20 shrink-0 sm:h-[66px] sm:w-[106px] rounded-lg border border-border object-cover object-top shadow-sm"
             />
             <span className="min-w-0 flex-1">
               <span className="block text-xs uppercase tracking-wide text-slate-600 whitespace-nowrap">AI SOLUTION 0{i + 1}</span>
