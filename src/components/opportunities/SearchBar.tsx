@@ -1,44 +1,50 @@
 "use client";
 
-import { SecondaryButton, SolidButton } from "@/components/ui/PrimaryAction";
-import { inputClass } from "@/components/ui/Field";
+import { IconSearch, IconSpark } from "./Icons";
+import { dark } from "./crm";
 
 export const SAMPLE_QUERY = "Find commercial renovations in Manhattan, $250k–$5M";
 
 export function SearchBar({ query, onChange, onSearch }: { query: string; onChange: (q: string) => void; onSearch: (q: string) => void }) {
   return (
     <form
-      className="flex flex-col gap-2"
+      className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
+      role="search"
       onSubmit={(e) => {
         e.preventDefault();
         onSearch(query);
       }}
     >
-      <label htmlFor="bd-query" className="text-xs font-semibold text-ink">
+      <label htmlFor="bd-query" className="sr-only">
         Describe the opportunities you want
       </label>
-      <div className="flex flex-wrap gap-2">
+      <div className="relative min-w-[12rem] flex-1">
+        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+          <IconSearch size={14} />
+        </span>
         <input
           id="bd-query"
           data-testid="bd-query-input"
           value={query}
           onChange={(e) => onChange(e.target.value)}
           placeholder="e.g. hotel renovations in Queens under $2M"
-          className={`${inputClass} min-w-0 flex-1`}
+          className={`${dark.input} w-full py-2 pl-8`}
         />
-        <SolidButton type="submit" data-testid="bd-query-submit">
-          Search
-        </SolidButton>
-        <SecondaryButton
-          data-testid="bd-sample-query"
-          onClick={() => {
-            onChange(SAMPLE_QUERY);
-            onSearch(SAMPLE_QUERY);
-          }}
-        >
-          Try sample search
-        </SecondaryButton>
       </div>
+      <button type="submit" data-testid="bd-query-submit" className={dark.solid}>
+        Search
+      </button>
+      <button
+        type="button"
+        data-testid="bd-sample-query"
+        className={`${dark.ghost} inline-flex items-center gap-1.5`}
+        onClick={() => {
+          onChange(SAMPLE_QUERY);
+          onSearch(SAMPLE_QUERY);
+        }}
+      >
+        <IconSpark size={13} /> Try sample search
+      </button>
     </form>
   );
 }
