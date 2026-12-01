@@ -25,7 +25,7 @@ export function TopBar({ search, onStub }: { search: ReactNode; onStub: (m: stri
           </button>
         ))}
       </nav>
-      <div className="ml-auto flex min-w-0 flex-1 items-center gap-3 lg:max-w-xl">
+      <div className="ml-auto flex w-full min-w-0 basis-full items-center gap-3 lg:max-w-xl lg:basis-auto lg:flex-1">
         {search}
         <span className="relative hidden text-slate-300 sm:block" aria-hidden="true">
           <IconBell size={17} />

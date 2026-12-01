@@ -55,7 +55,7 @@ export function FilterPanel({ filters, onChange, onClear }: { filters: OppFilter
         <label htmlFor="bd-max" className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Max value ($)</label>
         <input id="bd-max" type="number" min={0} step={50000} data-testid="bd-filter-max" className={`${dark.input} w-28 tabular-nums`} value={filters.max ?? ""} onChange={(e) => onChange({ max: num(e.target.value) })} />
       </div>
-      <button type="button" data-testid="bd-filter-clear" onClick={onClear} className={dark.ghost}>
+      <button type="button" data-testid="bd-filter-clear" onClick={onClear} className={`${dark.ghost} min-h-10`}>
         Clear filters
       </button>
       {filters.keywords.length > 0 && <p className="w-full text-xs text-slate-400">Keywords: {filters.keywords.join(", ")}</p>}
