@@ -44,7 +44,7 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
         {days.map((d) => (
           <section key={d} aria-label={dayLabel(d)} className={`rounded-xl p-2 transition-colors ${sel === d ? "bg-violet-50 ring-1 ring-violet-200" : ""}`}>
             <h3 className="mb-1.5 text-[11px] font-bold text-slate-700">{dayLabel(d)}</h3>
-            <ul className="grid grid-cols-3 gap-2">
+            <ul className="grid grid-cols-3 gap-2 max-[380px]:gap-1">
               {slots.filter((x) => x.date === d).map((x) => {
                 const isBooked = booked.includes(x.id);
                 return (
@@ -54,7 +54,7 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
                       data-testid={`slot-${x.id}`}
                       disabled={x.busy || isBooked}
                       onClick={() => { setSel(d); onPick(x); }}
-                      className={`ea-slot relative flex w-full flex-col items-center rounded-lg border px-1 py-2 text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-gradient-to-br from-violet-700 to-violet-600 text-white shadow-md" : x.busy ? "border-slate-200 bg-slate-100 text-slate-600" : "border-slate-200 bg-white text-slate-800"}`}
+                      className={`ea-slot relative flex w-full flex-col items-center rounded-lg border px-1 py-2 whitespace-nowrap text-xs font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700 ${isBooked ? "border-violet-700 bg-gradient-to-br from-violet-700 to-violet-600 text-white shadow-md" : x.busy ? "border-slate-200 bg-slate-100 text-slate-600" : "border-slate-200 bg-white text-slate-800"}`}
                     >
                       {isBooked && <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-white text-violet-700"><IconCheck size={10} /></span>}
                       {x.time}
