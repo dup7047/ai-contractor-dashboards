@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { projects } from "@/data/projects";
 import { ganttTasks } from "@/data/schedule";
 import { formatDate } from "@/lib/demoDate";
@@ -30,6 +30,21 @@ export function ScheduleApp() {
   const [sel, setSel] = useState("drywall");
   const [tab, setTab] = useState("am");
   const [navKey, setNavKey] = useState("Schedule");
+  useEffect(() => {
+    const sync = () => { const n = NAV.find((x) => x.href === window.location.hash); if (n) setNavKey(n.label); };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const go = (e: React.MouseEvent, label: string, href: string) => {
+    e.preventDefault();
+    setNavKey(label);
+    const el = document.getElementById(href.slice(1));
+    if (window.location.hash !== href) history.pushState(null, "", href);
+    el?.scrollIntoView({ block: "start" });
+    el?.querySelector<HTMLElement>("h2")?.setAttribute("tabindex", "-1");
+    el?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+  };
   const task = tasks.find((t) => t.id === sel) ?? tasks[0];
   const { start, end } = effectiveDates(task);
   const proj = projects.find((p) => p.id === pid);
@@ -60,7 +75,7 @@ export function ScheduleApp() {
                 <a
                   href={href}
                   data-testid={`pm-nav-${label.toLowerCase().replace(/\s+/g, "-")}`}
-                  onClick={() => setNavKey(label)}
+                  onClick={(e) => go(e, label, href)}
                   aria-current={active ? "page" : undefined}
                   className={`pm-focus flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition ${active ? "bg-[#14181f] text-amber-300" : "text-slate-200 hover:bg-white/10"}`}
                 >
