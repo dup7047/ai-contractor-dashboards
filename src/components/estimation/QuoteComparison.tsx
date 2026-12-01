@@ -8,7 +8,7 @@ import type { QuoteComparison as Cmp } from "@/lib/quotes";
 
 export function QuoteComparison({ cmp, selectedId, onSelect }: { cmp: Cmp; selectedId: string | null; onSelect: (id: string) => void }) {
   return (
-    <section aria-label="Supplier quote comparison" className="rounded-xl border border-border bg-card p-4 shadow-sm">
+    <section aria-label="Supplier quote comparison" className="rounded-2xl border border-[#e5e7eb] bg-card p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_4px_14px_rgba(16,24,40,0.06)]">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <h2 className="text-sm font-bold text-teal-700">{QUOTE_PACKAGE}</h2>
         <StatusPill tone="info">Simulated integration · sample quotes</StatusPill>
