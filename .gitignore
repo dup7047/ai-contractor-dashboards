@@ -26,3 +26,4 @@ next-env.d.ts
 /run-tasks.sh
 /run2.sh
 /runw.sh
+/ci-out/
