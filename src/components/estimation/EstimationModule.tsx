@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ModuleTemplate } from "@/components/module/ModuleTemplate";
+import { moduleByKey } from "@/data/modules";
+import { NextStepLink } from "@/components/ui/NextStepLink";
+import { Panel } from "@/components/ui/Panel";
+import { PrimaryAction } from "@/components/ui/PrimaryAction";
+import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
+import { CalcIcon, ChartIcon, ListIcon } from "./icons";
+import "./estimation.css";
 import { PROJECT_TYPES } from "@/data/rates";
 import { projectById } from "@/data/projects";
 import { quotes } from "@/data/quotes";
@@ -43,15 +49,37 @@ export function EstimationModule() {
 
   const proposal = buildProposal({ project, projectType, sqft: e.sqft, finish: e.finish, markupPct: e.markupPct }, est, chosen);
 
+  const meta = moduleByKey("estimation");
+  const kpis = [
+    { key: "cost", value: formatCurrency(est.cost), label: "Total cost", icon: <CalcIcon />, tint: "bg-blue-100 text-blue-800" },
+    { key: "markup", value: `${e.markupPct}%`, label: "Markup", icon: <ListIcon />, tint: "bg-amber-100 text-amber-800" },
+    { key: "bid", value: formatCurrency(est.bid), label: "Bid price", icon: <ChartIcon />, tint: "bg-teal-100 text-teal-800" },
+  ];
+  const mismatched = cmp.ranked.filter((q) => q.scopeMismatch);
+  const risks = [
+    ...mismatched.map((q) => ({ t: `Supplier ${q.id} excludes ${q.missing.map((m) => m.item.toLowerCase()).join(", ")}`, d: `Adds ${formatCurrency(q.adjustment)}; normalized ${formatCurrency(q.normalized)}.`, tone: "bg-amber-50 border-amber-300" })),
+    { t: `Labor is ${formatCurrency(est.lines.labor)}`, d: `${((est.lines.labor / (est.cost || 1)) * 100).toFixed(0)}% of cost; the largest swing line.`, tone: "bg-slate-50 border-slate-200" },
+  ];
+
   return (
-    <ModuleTemplate
-      moduleKey="estimation"
-      kpis={[
-        { key: "cost", value: formatCurrency(est.cost), label: "cost" },
-        { key: "markup", value: `${e.markupPct}%`, label: "markup" },
-        { key: "bid", value: formatCurrency(est.bid), label: "bid" },
-      ]}
-      workspace={
+    <div className="flex flex-col gap-4">
+      <header>
+        <h1 data-testid="module-title" className="text-2xl font-bold text-ink">{meta.title}</h1>
+        <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
+      </header>
+      <div className="grid grid-cols-3 gap-3 max-sm:gap-2">
+        {kpis.map((k) => (
+          <div key={k.key} data-testid={`kpi-${k.key}`} className="est-card flex items-center gap-3 p-4 max-sm:flex-col max-sm:items-start max-sm:gap-2 max-sm:p-3">
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${k.tint}`}>{k.icon}</span>
+            <div className="min-w-0">
+              <div className="text-xs font-medium text-muted">{k.label}</div>
+              <div className="text-xl font-bold tabular-nums text-ink max-sm:text-base">{k.value}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Panel title="Workspace" testId="panel-workspace" titleClassName="text-navy-900" className="lg:col-span-2">
         <div className="flex flex-col gap-4">
           <p className="text-xs text-muted">Project {project.id} · {project.name}</p>
           <CostChart est={est} />
@@ -81,15 +109,35 @@ export function EstimationModule() {
             }}
           />
         </div>
-      }
-      findings={
-        <div className="space-y-2 text-sm">
-          <p>{cmp.recommendation}</p>
-          <p>Margin on bid: {(est.margin * 100).toFixed(1)}% at {e.markupPct}% markup.</p>
-        </div>
-      }
-      primary={{ label: "Generate proposal", onClick: () => patch({ proposal: e.proposal === "approved" ? "approved" : "draft" }) }}
-    >
+        </Panel>
+        <Panel title="AI findings" testId="panel-findings" live>
+          <div className="mb-3"><SimulatedBadge /></div>
+          <div className="space-y-3 text-sm">
+            <section aria-label="Line-item risks" className="space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-slate-600">Line-item risks</h3>
+              {risks.map((r) => (
+                <div key={r.t} className={`rounded-xl border p-3 ${r.tone}`}>
+                  <p className="font-semibold text-ink">{r.t}</p>
+                  <p className="text-slate-700">{r.d}</p>
+                </div>
+              ))}
+            </section>
+            <section aria-label="Margin" className="rounded-xl border border-teal-700 bg-teal-50 p-3">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-teal-900">Margin</h3>
+              <p className="mt-1 font-semibold text-ink">Margin on bid: {(est.margin * 100).toFixed(1)}% at {e.markupPct}% markup.</p>
+              <p className="text-slate-700">Profit {formatCurrency(est.profit)} on a {formatCurrency(est.bid)} bid.</p>
+            </section>
+            <section aria-label="Recommendations" className="rounded-xl border border-slate-200 bg-white p-3">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-slate-600">Recommendations</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-4 text-slate-800">
+                <li>{cmp.recommendation}</li>
+                <li>Review the proposal draft before approval (demo, not sent).</li>
+              </ul>
+            </section>
+          </div>
+        </Panel>
+      </div>
+      <PrimaryAction onClick={() => patch({ proposal: e.proposal === "approved" ? "approved" : "draft" })}>Generate proposal</PrimaryAction>
       <MarginCallout markupPct={e.markupPct} margin={est.margin} />
       <QuoteComparison cmp={cmp} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
       {e.proposal !== "none" && (
@@ -110,6 +158,10 @@ export function EstimationModule() {
           scopeChange(p);
         }}
       />
-    </ModuleTemplate>
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-card">
+        <p data-testid="agent-workflow" className="text-sm text-muted"><span className="font-semibold text-ink">Agent workflow:</span> {meta.workflow}</p>
+        <NextStepLink href={meta.nextStep.href} label={meta.nextStep.label} />
+      </footer>
+    </div>
   );
 }
