@@ -71,8 +71,12 @@ test("ROI rejects negative staff and headings are tightened", async ({ page }) =
   const staff = page.getByTestId("roi-staff");
   await staff.fill("-5");
   await expect(staff).toHaveValue("0");
-  await expect(page.getByTestId("roi-hours-year")).toHaveText("0");
   await expect(page.getByTestId("roi-staff-hint")).toContainText("0 or more");
+  await page.getByTestId("primary-action").click();
+  await expect(page.getByTestId("roi-hours-year")).toHaveText("0");
+  await expect(page.getByTestId("roi-annual-value")).toHaveText("$0");
+  await expect(page.getByTestId("roi-annual-net")).toContainText("-$18,000");
+  await expect(page.getByTestId("roi-annual-net")).toContainText("Net negative");
   await staff.fill("");
   await staff.press("-");
   // The "-" keystroke is blocked with a visible hint rather than silently turning -5 into 5 unnoticed.
