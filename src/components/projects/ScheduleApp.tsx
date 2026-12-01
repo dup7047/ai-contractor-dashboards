@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { projects } from "@/data/projects";
-import { ganttTasks } from "@/data/schedule";
+import { effectiveGanttTasks } from "@/data/schedule";
 import { formatDate } from "@/lib/demoDate";
 import { useDemo } from "@/state/DemoStateProvider";
 import { SiteCamera } from "@/components/media/SiteCamera";
@@ -28,13 +28,8 @@ export function ScheduleApp() {
   const pid = state.activeProjectId;
   const pm = state.projects[pid].pm;
   const delayEdits = pm.delayEdits;
-  const tasks = useMemo(
-    () => ganttTasks[pid].map((t) => {
-      const d = delayEdits?.[t.id];
-      return d === undefined ? t : { ...t, delayedDays: d || undefined };
-    }),
-    [pid, delayEdits],
-  );
+  const progressEdits = pm.progressEdits;
+  const tasks = useMemo(() => effectiveGanttTasks(pid, progressEdits, delayEdits), [pid, progressEdits, delayEdits]);
   const setDelay = (id: string, v: number) =>
     dispatch({ type: "PM_PATCH", projectId: pid, patch: { delayEdits: { ...delayEdits, [id]: Math.max(0, Math.min(60, Math.round(v) || 0)) } } });
   const [sel, setSel] = useState("drywall");

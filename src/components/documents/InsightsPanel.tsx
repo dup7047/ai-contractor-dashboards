@@ -32,7 +32,7 @@ export function InsightsPanel({ findings, counts, facts, onSource }: { findings:
           </div>
         </div>
         <div className="mt-3 border-t border-[#e5e7eb] pt-3">
-          <p className={`${eyebrow} flex justify-between`}><span>Clause distribution</span><span className="tabular-nums">{counts.high + counts.med + counts.low} flagged</span></p>
+          <p className={`${eyebrow} flex justify-between`}><span>Clause distribution</span><span className="tabular-nums">{counts.high + counts.med + counts.low} contract findings flagged</span></p>
           <div className="mt-1.5 flex h-2 overflow-hidden rounded-full bg-slate-200" role="img" aria-label={`${counts.high} high, ${counts.med} medium, ${counts.low} low`}>
             <span className="bg-red-600" style={{ width: `${(counts.high / total) * 100}%` }} />
             <span className="bg-amber-500" style={{ width: `${(counts.med / total) * 100}%` }} />

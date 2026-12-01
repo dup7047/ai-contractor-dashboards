@@ -1,6 +1,7 @@
 "use client";
 
 import { modules } from "@/data/modules";
+import { select } from "@/lib/demoStore";
 import { useDemo } from "@/state/DemoStateProvider";
 import { activeProjectLabel, launchMetrics } from "@/state/selectors";
 import { LaunchTile, type TileStyle } from "./LaunchTile";
@@ -19,10 +20,10 @@ export function CommandCenterHero() {
   const metrics = launchMetrics(state);
   const kpis = [
     { label: "AI applications", value: "5" },
-    { label: "Active projects", value: metrics.pm.split(" ")[0] },
+    { label: "Projects in portfolio", value: metrics.pm.split(" ")[0] },
     { label: "Active project bid", value: metrics.estimation.split(" ")[0] },
-    { label: "Qualified opportunities", value: metrics.bd.split(" ")[0] },
-    { label: `Risks on ${state.activeProjectId}`, value: metrics.documents.split(" · ")[1].split(" ")[0] },
+    { label: `Qualified on ${state.activeProjectId}`, value: String(select.projectQualified(state)) },
+    { label: `Site risks on ${state.activeProjectId}`, value: metrics.documents.split(" · ")[1].split(" ")[0] },
   ];
   return (
     <section className="pt-2 sm:pt-6" data-testid="hero-command-center" aria-labelledby="hero-title">
@@ -40,7 +41,7 @@ export function CommandCenterHero() {
       </dl>
       <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {modules.map((m) => (
-          <LaunchTile key={m.key} id={m.key} name={m.key === "roi" ? "Business Analytics" : m.name} tagline={m.tagline} metric={metrics[m.key]} href={m.route} style={STYLES[m.key]} />
+          <LaunchTile key={m.key} id={m.key} name={m.name} metric={metrics[m.key]} href={m.route} style={STYLES[m.key]} />
         ))}
       </div>
     </section>

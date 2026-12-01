@@ -1,6 +1,7 @@
 import { opportunities } from "@/data/opportunities";
 import { risks, risksForProject } from "@/data/risks";
 import { projects } from "@/data/projects";
+import { effectiveProgressItems, hasTaskProgress, overallFromItems, derivedPhase } from "@/data/schedule";
 import { computeEstimate } from "@/lib/estimator";
 import { formatCurrency } from "@/lib/format";
 import type { DemoState, ProjectId } from "./types";
@@ -27,8 +28,31 @@ export function storyProgress(s: DemoState): number {
   return Object.values(storyFlags(s)).filter(Boolean).length;
 }
 
-export function qualifiedCount(s: DemoState): number {
+/** Firm-wide catalog qualified count (landing page only). */
+export function firmWideQualified(s: DemoState): number {
   return opportunities.filter((o) => o.fitScore >= 85 && s.global.bd.decisions[o.id] !== "rejected").length;
+}
+export const qualifiedCount = firmWideQualified;
+
+/** Project-scoped qualified count; matches the BD module KPI (linked opportunities plus inbound EA leads). */
+export function projectQualified(s: DemoState, id: ProjectId = s.activeProjectId): number {
+  // Inbound EA leads carry fitScore 0 on BD, so they never count as qualified.
+  return opportunities.filter((o) => o.linkedProjectId === id && o.fitScore >= 85 && s.global.bd.decisions[o.id] !== "rejected").length;
+}
+
+export function effectiveProgress(s: DemoState, id: ProjectId = s.activeProjectId) {
+  return effectiveProgressItems(id, s.projects[id].pm.progressEdits);
+}
+
+/** Overall % for a project: task progress for featured projects, catalog value otherwise. */
+export function overallProgress(s: DemoState, id: ProjectId | string = s.activeProjectId): number {
+  const p = projects.find((x) => x.id === id) ?? projects[0];
+  return hasTaskProgress(p.id) ? overallFromItems(effectiveProgress(s, p.id)) : p.percentComplete;
+}
+
+export function projectPhase(s: DemoState, id: ProjectId | string = s.activeProjectId): string {
+  const p = projects.find((x) => x.id === id) ?? projects[0];
+  return hasTaskProgress(p.id) ? derivedPhase(p.id, p.phase, s.projects[p.id].pm.progressEdits) : p.phase;
 }
 
 export const activeProject = (s: DemoState) => s.projects[s.activeProjectId];
@@ -61,7 +85,7 @@ export function inboundLeadCount(s: DemoState): number {
 /** Hub BD KPI: qualified pipeline plus inbound EA leads. */
 export function bdHubKpi(s: DemoState): string {
   const inbound = inboundLeadCount(s);
-  const qualified = qualifiedCount(s);
+  const qualified = projectQualified(s);
   if (inbound > 0) return `${qualified} qualified · ${inbound} inbound`;
   return `${qualified} qualified opportunities`;
 }
@@ -73,8 +97,8 @@ export function launchMetrics(s: DemoState): Record<"bd" | "estimation" | "pm" |
   return {
     bd: bdHubKpi(s),
     estimation: `${formatCurrency(estimateFor(s, s.activeProjectId).bid)} draft bid`,
-    pm: `${projects.length} active projects · ${p.id} ${p.percentComplete}% complete`,
-    documents: `${risks.length} risks identified · ${own} on ${p.id}`,
+    pm: `${projects.length} in portfolio · ${p.id} ${overallProgress(s, p.id)}% complete`,
+    documents: `${risks.length} portfolio risks · ${own} on ${p.id}`,
     assistant: `${newLeadCount(s)} new customer leads`,
     roi: "View AI impact & ROI",
   };

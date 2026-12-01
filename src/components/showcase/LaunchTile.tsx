@@ -9,7 +9,7 @@ export interface TileStyle {
   subtitle: string;
 }
 
-export function LaunchTile({ id, name, tagline, metric, href, style }: { id: string; name: string; tagline: string; metric: string; href: string; style: TileStyle }) {
+export function LaunchTile({ id, name, metric, href, style }: { id: string; name: string; metric: string; href: string; style: TileStyle }) {
   return (
     <div
       data-testid={`launch-tile-${id}`}
@@ -19,9 +19,8 @@ export function LaunchTile({ id, name, tagline, metric, href, style }: { id: str
         <Icon name={style.icon} size={32} />
       </span>
       <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-500">{name}</h2>
-      <p className="mt-0.5 text-xs text-ink">{style.subtitle}</p>
-      <p data-testid={`launch-tagline-${id}`} className={`mt-1 text-xs font-semibold ${style.metricClass}`}>{tagline}</p>
-      <p data-testid={`launch-metric-${id}`} className={`mt-2 text-base font-semibold tabular-nums ${style.metricClass}`}>
+      <p className="mt-0.5 text-xs text-slate-500">{style.subtitle}</p>
+      <p data-testid={`launch-metric-${id}`} className={`mt-3 text-base font-semibold tabular-nums ${style.metricClass}`}>
         {metric}
       </p>
       <Link

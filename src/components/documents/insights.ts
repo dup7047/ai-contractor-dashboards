@@ -14,7 +14,7 @@ const TAG: Record<string, string> = {
   "F-INSURANCE": "Insurance",
 };
 
-/** Map clause id -> tint + category tag, derived from the deterministic findings. */
+/** Map clause id -> tint + category tag, derived from the findings. */
 export function clauseMarks(findings: Finding[]): Map<string, ClauseMark> {
   const m = new Map<string, ClauseMark>();
   for (const f of findings) {

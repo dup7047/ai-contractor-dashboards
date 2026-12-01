@@ -10,5 +10,5 @@ test("status matrix rows, statuses, legend", async ({ page }) => {
   await expect(page.getByTestId("status-row-receptionist")).toContainText("Simulated");
   await expect(page.getByTestId("status-row-pdf-upload")).toContainText("Future");
   await expect(page.getByTestId("status-row-rfi")).toContainText("Simulated");
-  await expect(page.getByText(/deterministic rules or a script/i)).toBeVisible();
+  await expect(page.getByText(/rules or a script stand in/i)).toBeVisible();
 });
