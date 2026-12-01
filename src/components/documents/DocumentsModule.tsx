@@ -21,7 +21,7 @@ import { MissingFacts } from "./MissingFacts";
 import { LegalDisclaimer } from "./LegalDisclaimer";
 import { NoticeDraft } from "./NoticeDraft";
 import { ObligationCalendar } from "./ObligationCalendar";
-import { RfiDraft, type RfiStatus } from "./RfiDraft";
+import { RfiDraft } from "./RfiDraft";
 import { RiskRegister } from "./RiskRegister";
 import { SourcePicker } from "./SourcePicker";
 
@@ -64,8 +64,6 @@ export function DocumentsModule() {
     return pick.length ? pick : parsed.sections.slice(0, 2);
   }, [parsed]);
   const analyzed = docs.analyzed || docs.source === "sample";
-  const [rfi, setRfi] = useState<RfiStatus>("none");
-  useEffect(() => setRfi("none"), [text]);
   const rfiExhibit = facts.map((f) => /^(Exhibit [A-Z])\b/.exec(f)?.[1]).find(Boolean) ?? null;
   const [stage, setStage] = useState<number | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -79,19 +77,19 @@ export function DocumentsModule() {
 
   const analyze = () => {
     timers.current.forEach(clearTimeout);
+    // Set the story flag immediately so a quick navigation still counts as a completed review.
+    // The stage animation is cosmetic; results are already visible for the sample agreement.
+    patch({ analyzed: true });
     const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      patch({ analyzed: true });
+      setStage(null);
       return;
     }
     setStage(0);
     timers.current = [
       setTimeout(() => setStage(1), 170),
       setTimeout(() => setStage(2), 340),
-      setTimeout(() => {
-        setStage(null);
-        patch({ analyzed: true });
-      }, 500),
+      setTimeout(() => setStage(null), 500),
     ];
   };
 
@@ -229,7 +227,7 @@ export function DocumentsModule() {
         />
       </Card>
       <Card title="Draft RFI">
-        <RfiDraft status={rfi} exhibit={rfiExhibit} onDraft={() => setRfi("draft")} onApprove={() => setRfi("approved")} onDiscard={() => setRfi("discarded")} />
+        <RfiDraft key={text} exhibit={rfiExhibit} />
       </Card>
       <LegalDisclaimer />
       <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-card">

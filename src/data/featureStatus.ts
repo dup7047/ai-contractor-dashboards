@@ -21,6 +21,7 @@ export const featureStatus: FeatureRow[] = [
   { key: "print", feature: "Report print / save as PDF", module: "Project Management", status: "Live", how: "Uses the browser print dialog." },
   { key: "contract", feature: "Contract clause extraction, citations, risk register, obligations", module: "Document & Risk", status: "Simulated", how: "Rules-based analysis of a fictional sample agreement." },
   { key: "qa", feature: "Contract Q&A", module: "Document & Risk", status: "Simulated", how: "Clause keyword matching with citations." },
+  { key: "rfi", feature: "Draft RFIs", module: "Document & Risk", status: "Simulated", how: "Template draft for missing Exhibit C; approve or discard, never sent." },
   { key: "txt-upload", feature: ".txt agreement upload (local only)", module: "Document & Risk", status: "Live", how: "Read in the browser; never uploaded; same rules run on it." },
   { key: "pdf-upload", feature: "PDF upload parsing", module: "Document & Risk", status: "Future", how: "Not built in this demo." },
   { key: "receptionist", feature: "Receptionist conversation + lead creation", module: "Executive Assistant", status: "Simulated", how: "Scripted state machine, text only." },

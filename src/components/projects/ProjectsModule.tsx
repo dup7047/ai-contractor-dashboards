@@ -50,10 +50,6 @@ export function ProjectsModule() {
     }
   }, [pm.report]);
 
-  useEffect(() => {
-    if (!pm.report) patch({ report: parseSiteNote(pm.siteNote) });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, pm.report]);
   const report = pm.report ?? parseSiteNote(pm.siteNote);
 
   const generate = () => {

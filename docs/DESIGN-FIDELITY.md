@@ -55,3 +55,21 @@ Visual baselines in `tests/visual/routes.spec.ts-snapshots/` were updated for es
 ### Open design-fidelity items (not fixed in this pass)
 - **FAIL:** DF2 Business Development vs RES p2 (dark CRM vs module template).
 - **PARTIAL:** A1 taglines; A6/A7/B1 driven largely by BD (and PM KPI stacks / Assistant purple); DF1 Command Center typography; DF3 Estimation workspace summary rows; DF4 PM KPI style, button label, and section order; DF6 Assistant palette and findings placement; E11 optional Draft RFIs.
+
+## Fidelity pass (2026-11-30, post gap-fix)
+
+Owner decisions that change how DF items are judged:
+- **DF2** is judged against **PITCH p2** (dark navy Atlas CRM), not RES p2. Required: pipeline KPI strip with “7 qualified / 28 discovered / $12.4M pipeline”, stage columns with deal cards, Deal Intelligence, 87/100-style fit gauge, revenue forecast, fictional brand.
+- **DF6** keeps the **p9 purple** palette on purpose. Findings sit beside the workspace; “Start simulated call” sits under both.
+- **DF8 (first-load panels):** no panel may open empty or say “run X first”. Sample analysis, daily report, proposal preview, and a past-call transcript are visible on load; primary actions re-run.
+
+Updates in this pass:
+| ID | Change | After screenshots |
+|---|---|---|
+| DF1 / A1 | Command Center tiles: medium gray titles, smaller dark subtitles, AA-safe light “Launch application”, bare line icons, tighter padding. Outcome taglines from `modules.ts` render on each tile (`launch-tagline-*`) alongside the PITCH p1 subtitles. | `screenshots/overview/home-desktop.png`, `home-mobile.png`; `screenshots/compare/command-center.png` |
+| DF2 / B1 | Dark CRM KPI strip uses the exact phrases “7 qualified”, “28 discovered”, “$12.4M pipeline”; teal “Draft outreach” in the CRM header; wrapping mobile tabs. | `screenshots/business-development/ai-solutions-business-development-desktop.png`, `…-mobile.png`; `screenshots/compare/business-development.png` |
+| DF3 | Workspace opens with Materials / Labor / Subcontractors / Other summary rows; “Generate proposal” sits under Workspace + findings; proposal preview is visible on load. | `screenshots/estimation/1440.png`, `390.png`; `screenshots/compare/estimation.png` |
+| DF4 | One-line teal KPIs (“8 active jobs”, “3 risks”, “12 deadlines”); button “Generate daily report”; Workspace + findings + report under the KPIs, schedule after; report pre-populated on load. | `screenshots/project-management/ai-solutions-project-management-desktop.png`, `…-mobile.png`; `screenshots/compare/project-management.png` |
+| DF6 | AI findings column beside the purple workspace. | `screenshots/executive-assistant/1440.png`, `390.png`; `screenshots/compare/executive-assistant.png` |
+| E11 | Simulated Draft RFI (missing Exhibit C), draft → approve / discard, never sent. Listed as Simulated on /status. | Docs screenshots |
+| DF8 | Docs AI Analysis, risk register, and obligation calendar filled on first load; Estimation proposal and PM daily report filled; Assistant sample transcript + findings filled. e2e: `tests/e2e/empty-states.spec.ts`. | Same module screenshots |

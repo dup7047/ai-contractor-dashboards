@@ -10,6 +10,10 @@
 - **Approvals** change UI state only and always say "not sent".
 - **Local fonts** (`@fontsource/inter`), no network fonts or hotlinked images.
 
+- **Business Development follows PITCH p2 (dark navy CRM), not the older RES p2 white ModuleTemplate.** Owner decision (2026-11-30): the design source of truth for DF2 is the dark navy CRM in Website_Pitch_Ideas p2 — pipeline KPI strip, stage columns with deal cards, Deal Intelligence, fit gauge, and revenue forecast — under the fictional Atlas Construction / Atlas CRM brand. Do not copy vendor product names. The earlier RES p2 white workspace is superseded for this module.
+- **Executive Assistant keeps the PITCH p9 purple palette.** Owner decision (2026-11-30): the purple workspace chrome matches p9 and must not be recolored to the navy/teal system. AI findings sit beside the workspace, with the primary action under both columns.
+- **First-load panels are pre-populated.** No module may open a panel empty or with “run X first” copy. Analyze / Generate / Start call remain re-runs. Seeded sample analysis, daily report, proposal preview, and a sample past-call transcript are visible on first load. Story-stepper flags still change only after the user takes the corresponding action (so Reset returns 0/5).
+
 ## Blockers
 - No live inference: the environment forbids network calls and secrets, so live AI is Future.
 - Deployment is performed by the Pages workflow from the GitHub repository; it was not verified from the build environment, so H1 is "pending final audit".
