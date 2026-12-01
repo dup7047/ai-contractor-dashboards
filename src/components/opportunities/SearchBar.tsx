@@ -3,9 +3,18 @@
 import { IconSearch, IconSpark } from "./Icons";
 import { dark } from "./crm";
 
+import type { ProjectId } from "@/data/types";
+
 export const SAMPLE_QUERY = "Find commercial renovations in Manhattan, $250k–$5M";
 
-export function SearchBar({ query, onChange, onSearch }: { query: string; onChange: (q: string) => void; onSearch: (q: string) => void }) {
+/** Per-project sample searches; each returns at least one scoped opportunity. */
+export const SAMPLE_QUERIES: Record<ProjectId, string> = {
+  "AT-001": SAMPLE_QUERY,
+  "AT-002": "Find residential renovations in Brooklyn",
+  "AT-003": "Find commercial renovations in Queens",
+};
+
+export function SearchBar({ projectId, query, onChange, onSearch }: { projectId: ProjectId; query: string; onChange: (q: string) => void; onSearch: (q: string) => void }) {
   return (
     <form
       className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
@@ -31,16 +40,16 @@ export function SearchBar({ query, onChange, onSearch }: { query: string; onChan
           className={`${dark.input} min-h-10 w-full py-2 pl-8`}
         />
       </div>
-      <button type="submit" data-testid="bd-query-submit" className={`${dark.solid} min-h-10 flex-1 sm:flex-none`}>
+      <button type="submit" data-testid="bd-query-submit" className={`${dark.ghost} min-h-10 flex-1 sm:flex-none`}>
         Search
       </button>
       <button
         type="button"
         data-testid="bd-sample-query"
-        className={`${dark.ghost} inline-flex min-h-10 flex-[2] items-center justify-center gap-1.5 sm:flex-none`}
+        className={`rounded-full bg-teal-400 px-4 py-1.5 text-xs font-bold text-slate-950 shadow-[0_6px_16px_-6px_rgba(45,212,191,0.8)] hover:bg-teal-300 inline-flex min-h-10 flex-[2] items-center justify-center gap-1.5 sm:flex-none`}
         onClick={() => {
-          onChange(SAMPLE_QUERY);
-          onSearch(SAMPLE_QUERY);
+          onChange(SAMPLE_QUERIES[projectId] ?? SAMPLE_QUERY);
+          onSearch(SAMPLE_QUERIES[projectId] ?? SAMPLE_QUERY);
         }}
       >
         <IconSpark size={13} /> Try sample search

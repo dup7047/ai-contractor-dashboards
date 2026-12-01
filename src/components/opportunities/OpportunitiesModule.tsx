@@ -22,7 +22,6 @@ import { OpportunityDetail } from "./OpportunityDetail";
 import { OpportunityTable } from "./OpportunityTable";
 import { OutreachDraft } from "./OutreachDraft";
 import { PipelineBoard } from "./PipelineBoard";
-import { Rail } from "./Rail";
 import { SearchBar } from "./SearchBar";
 import { TopBar, type CrmTab } from "./TopBar";
 import { ActivitiesView, CompaniesView, TasksView } from "./CrmViews";
@@ -50,6 +49,8 @@ export function OpportunitiesModule() {
   const rejectedHigh = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] === "rejected").length;
   const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? results[0] ?? scoped[0] ?? opportunities[0];
   const rec = recommendBid(selected);
+  const top = results[0] ?? null;
+  const viewRows = results.length > 0 ? results : scoped;
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
   const outreach = bd.outreach && bd.outreach.oppId === selected.id ? bd.outreach : null;
@@ -96,12 +97,11 @@ export function OpportunitiesModule() {
 
       <div className={`bd-surface overflow-hidden rounded-2xl border border-[#1b2c4d] text-slate-200 shadow-[0_24px_60px_-24px_rgba(8,15,35,0.85),0_2px_0_rgba(255,255,255,0.04)_inset]`}>
         <TopBar
-          search={<SearchBar query={bd.query} onChange={(q) => patch({ query: q })} onSearch={runSearch} />}
+          search={<SearchBar projectId={state.activeProjectId} query={bd.query} onChange={(q) => patch({ query: q })} onSearch={runSearch} />}
           tab={tab}
           onTab={setTab}
         />
         <div className="flex min-w-0">
-          <Rail />
           <div className="min-w-0 flex-1 space-y-4 p-4 sm:p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -113,13 +113,13 @@ export function OpportunitiesModule() {
                 type="button"
                 data-testid="primary-action"
                 onClick={() => patch({ outreach: { oppId: selected.id, status: "draft" } })}
-                className="inline-flex items-center gap-1.5 rounded-full bg-teal-400 px-4 py-2 text-sm font-bold text-slate-950 shadow-[0_6px_16px_-6px_rgba(45,212,191,0.8)] hover:bg-teal-300"
+                className={`${dark.ghost} inline-flex items-center gap-1.5`}
               >
                 Draft outreach <span aria-hidden="true">›</span>
               </button>
               <button
                 type="button"
-                className={`${dark.solid} inline-flex items-center gap-1.5`}
+                className={`${dark.ghost} inline-flex items-center gap-1.5`}
                 onClick={() => stub("Adding an opportunity is simulated in this demo and is not saved.")}
               >
                 <IconPlus size={14} /> Add opportunity
@@ -149,6 +149,12 @@ export function OpportunitiesModule() {
                 <p className="mt-1 text-sm text-slate-400">Try Clear filters or the sample search.</p>
               </div>
             ) : null}
+            {results.length === 0 && (tab === "Pipeline" || tab === "Insights") && (
+              <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
+                <Forecast rows={viewRows} />
+                <Intelligence opp={selected} top={null} rec={rec} pipeline={0} qualified={0} />
+              </div>
+            )}
             {results.length > 0 && tab === "Pipeline" && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <div role="region" aria-label="Opportunity pipeline board, scrollable" tabIndex={0} className="bd-scroll min-w-0 overflow-x-auto [background:linear-gradient(to_right,transparent_calc(100%-1.25rem),rgba(8,15,30,.55))] bg-right bg-no-repeat">
@@ -163,19 +169,19 @@ export function OpportunitiesModule() {
                     />
                   </div>
                 </div>
-                <Intelligence opp={selected} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
+                <Intelligence opp={selected} top={top} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
               </div>
             )}
             {results.length > 0 && tab === "Insights" && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <Forecast rows={results} />
-                <Intelligence opp={selected} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
+                <Intelligence opp={selected} top={top} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
               </div>
             )}
             {results.length > 0 && tab === "Pipeline" && <Forecast rows={results} />}
-            {results.length > 0 && tab === "Companies" && <CompaniesView rows={results} onSelect={(id) => { select(id); setTab("Opportunities"); }} />}
-            {results.length > 0 && tab === "Activities" && <ActivitiesView rows={results} decisions={bd.decisions} />}
-            {results.length > 0 && tab === "Tasks" && <TasksView rows={results} decisions={bd.decisions} />}
+            {tab === "Companies" && <CompaniesView rows={viewRows} onSelect={(id) => { select(id); setTab("Opportunities"); }} />}
+            {tab === "Activities" && <ActivitiesView rows={viewRows} decisions={bd.decisions} />}
+            {tab === "Tasks" && <TasksView rows={viewRows} decisions={bd.decisions} />}
             {results.length > 0 && (tab === "Pipeline" || tab === "Opportunities") && (
               <>
                 <OpportunityTable rows={results} selectedId={selected.id} decisions={bd.decisions} activeProjectId={state.activeProjectId} onSelect={select} />

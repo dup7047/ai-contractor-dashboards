@@ -4,7 +4,6 @@ import { useState } from "react";
 import { moduleByKey } from "@/data/modules";
 import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { Panel } from "@/components/ui/Panel";
 import { slotById, slotsByProject } from "@/data/slots";
 import { callBase } from "@/data/calls";
@@ -156,7 +155,7 @@ export function AssistantModule() {
           {view === "calendar" && <div className="min-w-0 lg:col-span-2"><BookingCard key={pid} projectId={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} /></div>}
           {view === "calls" && (
             <>
-              <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
+              <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end} onStart={start} past={[...a.calls].reverse().find((c) => c.outcome.startsWith("Lead")) ?? a.calls[a.calls.length - 1]}>
                 {call && <CallPanel session={call} booked={a.bookings} slots={slots} onSend={advance} />}
               </CallCard>
               <BookingCard key={pid} projectId={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
@@ -168,8 +167,7 @@ export function AssistantModule() {
         </div>
       </section>
         <Panel title="AI findings" testId="panel-findings" live>
-          <div className="mb-2"><SimulatedBadge /></div>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
+                    <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
             <li>Capture contact details and project timing on every call.</li>
             <li>Confirm a mock site-consultation appointment before ending.</li>
             <li>{a.leads.length} lead{a.leads.length === 1 ? "" : "s"} captured; {followUpsAwaiting(state)} follow-up{followUpsAwaiting(state) === 1 ? "" : "s"} awaiting approval.</li>

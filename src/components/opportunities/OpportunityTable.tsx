@@ -4,7 +4,7 @@ import { formatCurrency } from "@/lib/format";
 import { effectiveStage, recommendBid, type BidVerdict } from "@/lib/opportunities";
 import { isInboundOpportunityId } from "@/lib/inboundOpportunity";
 import { Pill } from "./Pill";
-import { dark } from "./crm";
+import { dark, fitLabel, valueLabel } from "./crm";
 import "./opportunities.module.css";
 
 const TONE: Record<BidVerdict, "ok" | "warn" | "neutral"> = { Bid: "ok", Review: "warn", "No-bid": "neutral" };
@@ -51,11 +51,11 @@ export function OpportunityTable({ rows, selectedId, decisions, activeProjectId,
                   </th>
                   <td className="px-3 py-2">{o.type}</td>
                   <td className="px-3 py-2">{o.neighborhood}, {o.region}</td>
-                  <td className="px-3 py-2 tabular-nums">{formatCurrency(o.value)}</td>
-                  <td className="px-3 py-2 font-semibold tabular-nums text-white">{o.fitScore}%</td>
+                  <td className="px-3 py-2 tabular-nums">{valueLabel(o.value, formatCurrency)}</td>
+                  <td className="px-3 py-2 font-semibold tabular-nums text-white">{fitLabel(o.fitScore)}</td>
                   <td className="whitespace-nowrap px-3 py-2">{formatDate(o.deadline)}</td>
                   <td className="px-3 py-2">{cap(effectiveStage(o, decisions))}</td>
-                  <td className="px-3 py-2"><Pill tone={TONE[rec.verdict]}>{rec.verdict}</Pill></td>
+                  <td className="px-3 py-2">{decisions[o.id] === "rejected" ? <Pill tone="danger">Rejected</Pill> : <Pill tone={TONE[rec.verdict]}>{rec.verdict}</Pill>}</td>
                 </tr>
               );
             })}
