@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { StatusTable } from "@/components/module/StatusTable";
+import { StatusMatrix } from "@/components/status/StatusMatrix";
 
 export const metadata: Metadata = { title: "Status" };
 
@@ -10,7 +10,7 @@ export default function Page() {
         <h1 data-testid="module-title" className="text-2xl font-bold">Feature status</h1>
         <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
       </header>
-      <StatusTable />
+      <StatusMatrix />
     </div>
   );
 }

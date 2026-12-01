@@ -2,7 +2,7 @@ import { featureStatus } from "@/data/featureStatus";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 import { StatusPill } from "@/components/ui/StatusPill";
 
-export function StatusTable() {
+export function StatusMatrix() {
   return (
     <>
       <ul className="rounded-xl border border-border bg-card p-4 text-sm">
