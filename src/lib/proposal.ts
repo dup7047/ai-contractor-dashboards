@@ -11,6 +11,8 @@ export interface ProposalInput {
   sqft: number;
   finish: Finish;
   markupPct: number;
+  /** e.g. "Drywall package"; defaults to the AT-001 package. */
+  packageLabel?: string;
 }
 
 export interface Proposal {
@@ -39,7 +41,7 @@ export function buildProposal(input: ProposalInput, estimate: Estimate, quote: C
     "Work outside the scope summarized above; changes require a written Change Order.",
     `Assumes ${input.markupPct}% markup on cost; ${RATES_NOTE.toLowerCase()}.`,
   ];
-  const supplier = quote ? `Drywall package supplier: ${quote.supplier} (${formatCurrency(quote.price)}, ${quote.leadDays} days). Simulated integration; verify equivalent scope.` : null;
+  const supplier = quote ? `${input.packageLabel ?? "Drywall package"} supplier: ${quote.supplier} (${formatCurrency(quote.price)}, ${quote.leadDays} days). Simulated integration; verify equivalent scope.` : null;
   const status = "DRAFT: requires approval";
   const text = [
     title.toUpperCase(),

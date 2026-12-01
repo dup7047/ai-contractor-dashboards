@@ -1,4 +1,5 @@
 import { test, expect, ROUTES } from "./helpers";
+import { selectProject } from "./selectProject";
 
 const NAV_LABELS = ["Overview", "Opportunities", "Estimation", "Projects", "Documents", "Assistant", "ROI calculator", "Status"];
 
@@ -47,15 +48,16 @@ test("mobile drawer opens, closes on Esc, backdrop and navigation", async ({ pag
 
 test("project selector persists across routes and reload", async ({ page }) => {
   await page.goto("/ai-solutions/estimation");
-  await page.getByTestId("project-selector").selectOption("AT-003");
+  await selectProject(page, "AT-003");
   await expect(page.getByTestId("active-project-label")).toContainText("AT-003");
   await expect(page.getByTestId("est-sqft")).toHaveValue("3000");
   await page.goto("/ai-solutions/project-management");
   await expect(page.getByTestId("active-project-label")).toContainText("AT-003");
   await page.reload();
-  await expect(page.getByTestId("project-selector")).toHaveValue("AT-003");
+  await expect(page.getByTestId("active-project-label")).toContainText("AT-003");
   await page.goto("/ai-solutions/document-intelligence");
-  await expect(page.getByText("Only sample agreement on file is for AT-001.")).toBeVisible();
+  await expect(page.getByTestId("docs-project-note")).toHaveText("Agreement on file for AT-003");
+  await expect(page.getByText("Only sample agreement on file is for AT-001.")).toHaveCount(0);
 });
 
 test("all internal links resolve", async ({ page, request, baseURL }) => {
@@ -76,7 +78,8 @@ test("all internal links resolve", async ({ page, request, baseURL }) => {
 test("unknown route shows not-found with link back", async ({ page }) => {
   await page.goto("/does-not-exist");
   await page.getByRole("link", { name: /overview/i }).first().click();
-  await expect(page.getByTestId("hero-command-center")).toBeVisible();
+  // Worker L moves the Command Center hub off "/" (landing becomes the p10 page); assert only what exists on both.
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 test("navigation reaches every route from every other (drawer on mobile, sidebar on desktop)", async ({ page }, info) => {

@@ -84,7 +84,7 @@ export interface Risk {
   id: string;
   projectId: string;
   title: string;
-  severity: "high" | "medium";
+  severity: "high" | "medium" | "low";
   evidence: string[];
   affectedTasks: string[];
   suggestedAction: string;

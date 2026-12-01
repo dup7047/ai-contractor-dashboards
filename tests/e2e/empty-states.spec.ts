@@ -22,6 +22,7 @@ test("no empty states on first load of any route", async ({ page }) => {
   await expect(page.getByTestId("analysis-progress")).toContainText("Analysis complete");
   await expect(page.getByTestId("finding-F-LD")).toBeVisible();
   await expect(page.getByTestId("risk-register")).toBeVisible();
+  await expect(page.getByTestId("docs-project-note")).toHaveText("Agreement on file for AT-001");
   await expect(page.getByTestId("obligation-calendar")).toBeVisible();
   await page.goto("/ai-solutions/estimation");
   await expect(page.getByTestId("proposal-preview")).toBeVisible();

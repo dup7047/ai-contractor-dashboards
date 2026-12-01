@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { SecondaryButton, SolidButton } from "@/components/ui/PrimaryAction";
-import { sampleScope } from "@/data/sampleScope";
 import { FINISH_LABELS } from "@/data/rates";
 import { extractScope, type ExtractedScope } from "@/lib/scopeExtract";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 
-export function ScopeExtractor({ onApply }: { onApply: (s: ExtractedScope) => void }) {
+export function ScopeExtractor({ onApply, sample }: { onApply: (s: ExtractedScope) => void; sample: string }) {
   const [text, setText] = useState("");
   const [out, setOut] = useState<ExtractedScope | null>(null);
   const [applied, setApplied] = useState(false);
@@ -18,7 +17,7 @@ export function ScopeExtractor({ onApply }: { onApply: (s: ExtractedScope) => vo
         <label htmlFor="scope-text" className="text-xs font-semibold text-ink">Scope of work text</label>
         <textarea id="scope-text" rows={6} value={text} onChange={(e) => { setText(e.target.value); setOut(null); setApplied(false); }} className="rounded-lg border border-slate-400 bg-card p-2 text-sm" />
         <div className="flex flex-wrap gap-2">
-          <SecondaryButton data-testid="scope-sample-load" onClick={() => { setText(sampleScope); setOut(null); setApplied(false); }}>
+          <SecondaryButton data-testid="scope-sample-load" onClick={() => { setText(sample); setOut(null); setApplied(false); }}>
             Load sample scope of work
           </SecondaryButton>
           <SolidButton data-testid="scope-extract" disabled={!text.trim()} onClick={() => setOut(extractScope(text))}>

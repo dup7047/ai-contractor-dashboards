@@ -1,7 +1,8 @@
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
-import { subcontractors } from "@/data/subcontractors";
+import { subcontractorsByProject } from "@/data/subcontractors";
 
-export function SubcontractorTable() {
+export function SubcontractorTable({ projectId }: { projectId: "AT-001" | "AT-002" | "AT-003" }) {
+  const subcontractors = subcontractorsByProject[projectId];
   return (
     <ScrollRegion label="Subcontractor assignments (scrollable)">
       <table data-testid="subcontractor-table" className="pm-table w-full min-w-[620px] text-left text-sm">

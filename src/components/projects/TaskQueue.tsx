@@ -4,13 +4,14 @@ import { useState } from "react";
 import { SolidButton, SecondaryButton } from "@/components/ui/PrimaryAction";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { inputClass } from "@/components/ui/Field";
-import { subcontractors } from "@/data/subcontractors";
+import { subcontractorsByProject } from "@/data/subcontractors";
 import type { Task } from "@/data/types";
 import { formatDate } from "@/lib/demoDate";
 
 const LABEL = { open: "Open", draft: "Draft, awaiting approval", assigned: "Assigned (demo)" } as const;
 
-export function TaskQueue({ tasks, dueDate, onAssign, onApprove }: { tasks: Task[]; dueDate: string; onAssign: (assignee: string) => void; onApprove: (id: string) => void }) {
+export function TaskQueue({ projectId, tasks, dueDate, onAssign, onApprove }: { projectId: "AT-001" | "AT-002" | "AT-003"; tasks: Task[]; dueDate: string; onAssign: (assignee: string) => void; onApprove: (id: string) => void }) {
+  const subcontractors = subcontractorsByProject[projectId];
   const [assignee, setAssignee] = useState("Project manager");
   return (
     <div data-testid="task-queue" className="flex flex-col gap-3">

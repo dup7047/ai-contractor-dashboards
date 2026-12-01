@@ -1,7 +1,9 @@
-export const AGREEMENT_TITLE = "Construction_Agreement.pdf";
+import type { ProjectId } from "./types";
+
+const AT1_TITLE = "Construction_Agreement.pdf";
 
 /** Fictional sample agreement: `SECTION n — TITLE` headings and numbered clauses `n.m`. */
-export const agreementText = `SECTION 1 — PARTIES
+const at1Text = `SECTION 1 — PARTIES
 1.1 This Agreement is made between Atlas Construction LLC (fictional), the "Contractor", and Harborview Office Partners (fictional), the "Owner".
 SECTION 2 — SCOPE OF WORK
 2.1 The Work consists of the interior renovation of approximately 5,000 square feet of office space on floors 2–3 of the Premises in Midtown Manhattan.
@@ -37,3 +39,46 @@ SECTION 13 — DISPUTE RESOLUTION
 13.1 The parties shall first attempt to resolve any dispute through good-faith negotiation between senior representatives.
 SECTION 14 — NOTICES
 14.1 Notices under this Agreement shall be in writing and delivered to the addresses stated in this Agreement.`;
+
+
+type Swap = [string, string][];
+const derive = (swaps: Swap) => swaps.reduce((t, [a, b]) => {
+  if (!t.includes(a)) throw new Error(`agreement template missing: ${a}`);
+  return t.replace(a, b);
+}, at1Text);
+
+const at2Text = derive([
+  ["Harborview Office Partners (fictional)", "Larkspur Family Trust (fictional)"],
+  ["interior renovation of approximately 5,000 square feet of office space on floors 2–3 of the Premises in Midtown Manhattan", "renovation of an approximately 4,200 square foot four-story brownstone (the Premises) in Park Slope, Brooklyn"],
+  ["January 4, 2027", "January 11, 2027"],
+  ["$575,000", "$624,456"],
+  ["(10%)", "(5%)"],
+  ["ten percent", "five percent"],
+  ["one hundred eighty (180)", "one hundred fifty (150)"],
+  ["$2,500 per day", "$1,500 per day"],
+  ["five (5) business days", "seven (7) business days"],
+  ["Warranty terms are set out in Exhibit C.", "Warranty terms are set out in Exhibit B."],
+  ["March 31, 2027", "April 30, 2027"],
+]);
+
+const at3Text = derive([
+  ["Harborview Office Partners (fictional)", "Skyline Motors (fictional)"],
+  ["interior renovation of approximately 5,000 square feet of office space on floors 2–3 of the Premises in Midtown Manhattan", "refresh of an approximately 3,000 square foot showroom (the Premises) in Long Island City, Queens"],
+  ["January 4, 2027", "December 14, 2026"],
+  ["$575,000", "$345,000"],
+  ["thirty (30) days", "forty-five (45) days"],
+  ["one hundred eighty (180)", "ninety (90)"],
+  ["$2,500 per day", "$1,000 per day"],
+  ["five (5) business days", "three (3) business days"],
+  ["Warranty terms are set out in Exhibit C.", "The Contractor warrants the Work against defects for one (1) year after Substantial Completion."],
+  ["March 31, 2027", "February 28, 2027"],
+]);
+
+export const agreementsByProject: Record<ProjectId, { title: string; text: string }> = {
+  "AT-001": { title: AT1_TITLE, text: at1Text },
+  "AT-002": { title: "Brownstone_Renovation_Agreement.pdf", text: at2Text },
+  "AT-003": { title: "Showroom_Refresh_Agreement.pdf", text: at3Text },
+};
+
+export const AGREEMENT_TITLE = AT1_TITLE;
+export const agreementText = at1Text;

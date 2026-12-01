@@ -6,11 +6,12 @@ import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { agreementText, AGREEMENT_TITLE } from "@/data/agreement";
+import { agreementsByProject } from "@/data/agreement";
 import { buildRiskRegister, extractFindings, findMissingFacts, parseAgreement, recommendedActions, clauseDomId } from "@/lib/contract";
 import { answerQuestion } from "@/lib/contractQa";
 import { buildObligations } from "@/lib/obligations";
 import { useDemo } from "@/state/DemoStateProvider";
+import { activeDocs } from "@/state/selectors";
 import { AnalysisPanel } from "./AnalysisPanel";
 import { ContractQa } from "./ContractQa";
 import { DocumentViewer } from "./DocumentViewer";
@@ -49,10 +50,11 @@ function Card({ title, id, className = "", actions, children }: { title: string;
 
 export function DocumentsModule() {
   const { state, dispatch } = useDemo();
-  const docs = state.global.docs;
+  const docs = activeDocs(state);
+  const agreement = agreementsByProject[state.activeProjectId];
   const patch = (p: Partial<typeof docs>) => dispatch({ type: "DOCS_PATCH", patch: p });
-  const text = docs.source === "upload" && docs.uploadText ? docs.uploadText : agreementText;
-  const title = docs.source === "upload" && docs.uploadName ? docs.uploadName : AGREEMENT_TITLE;
+  const text = docs.source === "upload" && docs.uploadText ? docs.uploadText : agreement.text;
+  const title = docs.source === "upload" && docs.uploadName ? docs.uploadName : agreement.title;
   const parsed = useMemo(() => parseAgreement(text), [text]);
   const findings = useMemo(() => extractFindings(parsed.clauses), [parsed]);
   const marks = useMemo(() => clauseMarks(findings), [findings]);
@@ -150,9 +152,7 @@ export function DocumentsModule() {
           />
           <div data-testid="panel-workspace" className="mt-4 border-t border-[#e5e7eb] pt-3">
             <h3 className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">Key terms</h3>
-            {state.activeProjectId !== "AT-001" && (
-              <p role="note" className="mb-2 rounded-lg border border-sky-700 bg-sky-50 px-3 py-2 text-xs text-sky-900">Only sample agreement on file is for AT-001.</p>
-            )}
+            <p data-testid="docs-project-note" className="mb-2 text-xs font-semibold text-slate-700">Agreement on file for {state.activeProjectId}</p>
             <ul className="divide-y divide-[#e5e7eb] text-xs text-ink">
               {rows.map((r) => (
                 <li key={r.label} className="py-1.5">{r.f ? `${sectionOf(r.f.clauseId)} | ${r.label}` : r.label}</li>

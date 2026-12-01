@@ -1,4 +1,4 @@
-import type { GanttTask, PortfolioDeadline, ProgressItem, ProjectId } from "./types";
+import type { GanttTask, PortfolioDeadline, ProgressItem, ProjectId, Task } from "./types";
 
 export const progressItems: ProgressItem[] = [
   { key: "demolition", label: "Demolition", percent: 100, note: "Complete", tone: "ok" },
@@ -24,8 +24,51 @@ const baseTasks: GanttTask[] = [
 
 export const ganttTasks: Record<ProjectId, GanttTask[]> = {
   "AT-001": baseTasks,
-  "AT-002": baseTasks.map((t) => ({ ...t, delayedDays: undefined, dependsOn: t.dependsOn })).slice(0, 7),
-  "AT-003": baseTasks.slice(2).map((t) => ({ ...t, delayedDays: undefined })),
+  "AT-002": [
+    { id: "demo", name: "Demolition", start: "2026-11-02", end: "2026-11-13" },
+    { id: "framing", name: "Structural framing", start: "2026-11-09", end: "2026-12-11" },
+    { id: "windows", name: "Window and door openings", start: "2026-12-03", end: "2026-12-18", delayedDays: 2 },
+    { id: "plumbing", name: "Rough plumbing", start: "2026-12-07", end: "2027-01-08" },
+    { id: "electrical", name: "Electrical rough-in", start: "2026-12-14", end: "2027-01-22" },
+    { id: "insulation", name: "Insulation", start: "2027-01-11", end: "2027-01-29", dependsOn: "windows" },
+    { id: "drywall", name: "Drywall", start: "2027-02-01", end: "2027-02-26" },
+    { id: "millwork", name: "Millwork", start: "2027-03-01", end: "2027-03-19" },
+    { id: "punch", name: "Punch list", start: "2027-03-15", end: "2027-03-26" },
+  ],
+  "AT-003": [
+    { id: "demo", name: "Demolition", start: "2026-11-02", end: "2026-11-13" },
+    { id: "electrical", name: "Electrical", start: "2026-11-09", end: "2026-11-27" },
+    { id: "ceiling", name: "Ceiling grid", start: "2026-11-16", end: "2026-12-02" },
+    { id: "paint", name: "Paint", start: "2026-11-23", end: "2026-12-11" },
+    { id: "flooring", name: "Flooring install", start: "2026-12-09", end: "2026-12-23" },
+    { id: "fixtures", name: "Display fixtures", start: "2026-12-21", end: "2027-01-08" },
+    { id: "signage", name: "Signage", start: "2027-01-04", end: "2027-01-13" },
+    { id: "punch", name: "Punch list", start: "2027-01-11", end: "2027-01-14" },
+  ],
+};
+
+export const progressByProject: Record<ProjectId, ProgressItem[]> = {
+  "AT-001": progressItems,
+  "AT-002": [
+    { key: "demolition", label: "Demolition", percent: 100, note: "Complete", tone: "ok" },
+    { key: "framing", label: "Structural framing", percent: 60, note: "60%", tone: "neutral" },
+    { key: "windows", label: "Windows and doors", percent: 0, note: "Delayed 2 days", tone: "warn" },
+    { key: "plumbing", label: "Rough plumbing", percent: 40, note: "40%", tone: "neutral" },
+    { key: "electrical", label: "Electrical rough-in", percent: 20, note: "20%", tone: "neutral" },
+    { key: "insulation", label: "Insulation", percent: 0, note: "Not started", tone: "neutral" },
+    { key: "millwork", label: "Millwork", percent: 0, note: "Not started", tone: "neutral" },
+    { key: "punch", label: "Punch list", percent: 0, note: "Not started", tone: "neutral" },
+  ],
+  "AT-003": [
+    { key: "demolition", label: "Demolition", percent: 100, note: "Complete", tone: "ok" },
+    { key: "electrical", label: "Electrical", percent: 100, note: "Complete", tone: "ok" },
+    { key: "ceiling", label: "Ceiling grid", percent: 100, note: "Complete", tone: "ok" },
+    { key: "paint", label: "Paint", percent: 85, note: "85%", tone: "neutral" },
+    { key: "flooring", label: "Flooring install", percent: 40, note: "Install starts Dec 9", tone: "neutral" },
+    { key: "fixtures", label: "Display fixtures", percent: 0, note: "Not started", tone: "neutral" },
+    { key: "signage", label: "Signage", percent: 0, note: "Not started", tone: "neutral" },
+    { key: "punch", label: "Punch list", percent: 0, note: "Not started", tone: "neutral" },
+  ],
 };
 
 /** 12 deadlines within 14 days of DEMO_TODAY (2026-12-01). */
@@ -44,7 +87,18 @@ export const portfolioDeadlines: PortfolioDeadline[] = [
   { id: "D12", projectId: "AT-002", label: "Plumbing rough-in sign-off", date: "2026-12-15" },
 ];
 
-export const seedTasks = [
-  { id: "T-1", title: "Confirm elevator reservation for Dec 4", assignee: "Project manager", due: "2026-12-03", status: "open" as const },
-  { id: "T-2", title: "Collect electrical inspection checklist", assignee: "Voltline Electric", due: "2026-12-07", status: "open" as const },
-];
+export const seedTasksByProject: Record<ProjectId, Task[]> = {
+  "AT-001": [
+    { id: "T-1", title: "Confirm elevator reservation for Dec 4", assignee: "Project manager", due: "2026-12-03", status: "open" },
+    { id: "T-2", title: "Collect electrical inspection checklist", assignee: "Voltline Electric", due: "2026-12-07", status: "open" },
+  ],
+  "AT-002": [
+    { id: "T-1", title: "Book Brooklyn framing inspection for Dec 7", assignee: "Project manager", due: "2026-12-04", status: "open" },
+    { id: "T-2", title: "Collect window delivery confirmation", assignee: "Park Slope Glazing (fictional)", due: "2026-12-05", status: "open" },
+  ],
+  "AT-003": [
+    { id: "T-1", title: "Confirm flooring crew access for Dec 9", assignee: "Project manager", due: "2026-12-07", status: "open" },
+    { id: "T-2", title: "Collect showroom fixture install schedule", assignee: "Skyline Motors facilities", due: "2026-12-08", status: "open" },
+  ],
+};
+export const seedTasks = seedTasksByProject["AT-001"];

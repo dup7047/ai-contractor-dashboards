@@ -17,7 +17,7 @@ export function storyFlags(s: DemoState): StoryFlags {
   return {
     discovered: s.global.bd.decisions["OPP-001"] === "approved",
     estimated: s.projects["AT-001"].estimate.proposal !== "none",
-    contractReviewed: s.global.docs.analyzed,
+    contractReviewed: s.projects["AT-001"].docs.analyzed,
     tracked: s.projects["AT-001"].pm.report !== null,
     commsHandled: s.global.assistant.leads.some((l) => l.source === "simulated-call"),
   };
@@ -30,6 +30,10 @@ export function storyProgress(s: DemoState): number {
 export function qualifiedCount(s: DemoState): number {
   return opportunities.filter((o) => o.fitScore >= 85 && s.global.bd.decisions[o.id] !== "rejected").length;
 }
+
+export const activeProject = (s: DemoState) => s.projects[s.activeProjectId];
+export const activeEstimate = (s: DemoState) => activeProject(s).estimate;
+export const activeDocs = (s: DemoState) => activeProject(s).docs;
 
 export function estimateFor(s: DemoState, id: ProjectId) {
   const e = s.projects[id].estimate;
