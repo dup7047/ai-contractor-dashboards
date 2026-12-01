@@ -46,7 +46,7 @@ export function loadState(): DemoState {
     const p = read<DemoState["projects"][ProjectId]>(KEYS.project(id));
     if (p) {
       const seed = seeds.projects[id];
-      projects[id] = { ...seed, ...p, assistant: { ...seed.assistant, ...(p.assistant ?? {}), settings: { ...seed.assistant.settings, ...(p.assistant?.settings ?? {}) } } };
+      projects[id] = { ...seed, ...p, docs: { ...seed.docs, ...(p.docs ?? {}), riskStatus: { ...seed.docs.riskStatus, ...(p.docs?.riskStatus ?? {}) } }, assistant: { ...seed.assistant, ...(p.assistant ?? {}), settings: { ...seed.assistant.settings, ...(p.assistant?.settings ?? {}) } } };
     }
   }
   return {

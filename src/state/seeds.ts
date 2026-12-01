@@ -38,7 +38,7 @@ export function seedProject(id: ProjectId): ProjectState {
       followUps: followUpsByProject[id].map((f) => ({ ...f })),
       settings: { greeting: true, draft: true, voicemail: false, sms: false },
     },
-    docs: { source: "sample", analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } },
+    docs: { source: "sample", analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" }, riskStatus: {} },
   };
 }
 

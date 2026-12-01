@@ -53,11 +53,24 @@ export function newLeadCount(s: DemoState): number {
   return activeProject(s).assistant.leads.length;
 }
 
+/** EA leads shown as inbound opportunities on BD and counted on the hub BD tile. */
+export function inboundLeadCount(s: DemoState): number {
+  return newLeadCount(s);
+}
+
+/** Hub BD KPI: qualified pipeline plus inbound EA leads. */
+export function bdHubKpi(s: DemoState): string {
+  const inbound = inboundLeadCount(s);
+  const qualified = qualifiedCount(s);
+  if (inbound > 0) return `${qualified} qualified · ${inbound} inbound`;
+  return `${qualified} qualified opportunities`;
+}
+
 /** Live metric text for each launch tile. */
 export function launchMetrics(s: DemoState): Record<"bd" | "estimation" | "pm" | "documents" | "assistant" | "roi", string> {
   const unreviewed = risks.length;
   return {
-    bd: `${qualifiedCount(s)} qualified opportunities`,
+    bd: bdHubKpi(s),
     estimation: `${formatCurrency(estimateFor(s, "AT-001").bid)} draft bid`,
     pm: `${projects.length} active projects`,
     documents: `${unreviewed} risks identified`,

@@ -20,7 +20,9 @@ import {
   activeProject,
   activeProjectLabel,
   estimateFor,
+  bdHubKpi,
   followUpsAwaiting,
+  inboundLeadCount,
   launchMetrics,
   newLeadCount,
   qualifiedCount,
@@ -28,8 +30,10 @@ import {
   storyProgress,
 } from "@/state/selectors";
 import { seedState } from "@/state/seeds";
-import type { DemoState, ProjectId } from "@/state/types";
+import type { DemoState, DocRiskStatus, ProjectId } from "@/state/types";
 import type { CallRecord, Lead, Task } from "@/data/types";
+
+export type { DocRiskStatus };
 
 export const DEMO_STORE_EVENT = "acd-demo-store";
 
@@ -114,11 +118,68 @@ export function acknowledgeAlertTo(state: DemoState, projectId: ProjectId, riskI
 }
 
 export function flagRisk(projectId: ProjectId, riskId: string): Action {
-  return { type: "PM_PATCH", projectId, patch: { inspectedRiskId: riskId } };
+  return { type: "DOCS_RISK_STATUS", projectId, riskId, status: "flagged" };
+}
+
+export function acceptRisk(projectId: ProjectId, riskId: string): Action {
+  return { type: "DOCS_RISK_STATUS", projectId, riskId, status: "accepted" };
+}
+
+export function setRiskStatus(projectId: ProjectId, riskId: string, status: DocRiskStatus): Action {
+  return { type: "DOCS_RISK_STATUS", projectId, riskId, status };
 }
 
 export function decideOpportunity(oppId: string, decision: "approved" | "rejected"): Action {
   return { type: "BD_DECIDE", oppId, decision };
+}
+
+/** Prefix for opportunity rows derived from EA leads so they never collide with catalog ids. */
+export const INBOUND_OPP_PREFIX = "INBOUND-";
+
+export function inboundOpportunityId(leadId: string): string {
+  return `${INBOUND_OPP_PREFIX}${leadId}`;
+}
+
+/** Shape BD renders as a new inbound opportunity in the table/pipeline. */
+export interface InboundOpportunity {
+  id: string;
+  title: string;
+  stage: "discovery";
+  inbound: true;
+  leadId: string;
+  caller: string;
+  scope: string;
+  location: string;
+  budget: string;
+  contact: string;
+  source: Lead["source"];
+}
+
+export function leadToInboundOpportunity(lead: Lead): InboundOpportunity {
+  const title =
+    lead.scope && lead.scope !== "Unknown" ? `${lead.caller} — ${lead.scope}` : `${lead.caller} (inbound lead)`;
+  return {
+    id: inboundOpportunityId(lead.id),
+    title,
+    stage: "discovery",
+    inbound: true,
+    leadId: lead.id,
+    caller: lead.caller,
+    scope: lead.scope,
+    location: lead.location,
+    budget: lead.budget,
+    contact: lead.contact,
+    source: lead.source,
+  };
+}
+
+export function leadsAsInboundOpportunities(leads: Lead[]): InboundOpportunity[] {
+  return leads.map(leadToInboundOpportunity);
+}
+
+export function riskStatusOf(s: DemoState, riskId: string, projectId?: ProjectId): DocRiskStatus {
+  const id = projectId ?? s.activeProjectId;
+  return s.projects[id].docs.riskStatus[riskId] ?? "open";
 }
 
 /* -------------------- selectors (re-exported + a few helpers) -------------------- */
@@ -131,7 +192,9 @@ export const select = {
   estimateFor,
   followUpsAwaiting,
   launchMetrics,
+  bdHubKpi,
   newLeadCount,
+  inboundLeadCount,
   qualifiedCount,
   storyFlags,
   storyProgress,
@@ -139,6 +202,10 @@ export const select = {
   bookings: (s: DemoState) => s.projects[s.activeProjectId].assistant.bookings,
   calls: (s: DemoState) => s.projects[s.activeProjectId].assistant.calls,
   tasks: (s: DemoState, id?: ProjectId) => s.projects[id ?? s.activeProjectId].pm.tasks,
+  riskStatus: (s: DemoState, riskId: string, id?: ProjectId) => riskStatusOf(s, riskId, id),
+  riskStatusMap: (s: DemoState, id?: ProjectId) => s.projects[id ?? s.activeProjectId].docs.riskStatus,
+  inboundOpportunities: (s: DemoState, id?: ProjectId) =>
+    leadsAsInboundOpportunities((id ? s.projects[id] : s.projects[s.activeProjectId]).assistant.leads),
 };
 
 /* -------------------- React hook -------------------- */
@@ -172,6 +239,9 @@ export function useDemoStore() {
         dispatch(assignTaskTo(s, projectId, input)),
       acknowledgeAlert: (riskId: string, projectId: ProjectId = pid) => dispatch(acknowledgeAlertTo(s, projectId, riskId)),
       flagRisk: (riskId: string, projectId: ProjectId = pid) => dispatch(flagRisk(projectId, riskId)),
+      acceptRisk: (riskId: string, projectId: ProjectId = pid) => dispatch(acceptRisk(projectId, riskId)),
+      setRiskStatus: (riskId: string, status: DocRiskStatus, projectId: ProjectId = pid) =>
+        dispatch(setRiskStatus(projectId, riskId, status)),
       decideOpportunity: (oppId: string, decision: "approved" | "rejected") => dispatch(decideOpportunity(oppId, decision)),
       select,
     };

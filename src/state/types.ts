@@ -42,6 +42,8 @@ export interface BdState {
   outreach: { oppId: string; status: "draft" | "approved" | "discarded" } | null;
 }
 
+export type DocRiskStatus = "accepted" | "flagged" | "open";
+
 export interface DocsState {
   source: "sample" | "upload";
   uploadName?: string;
@@ -50,6 +52,8 @@ export interface DocsState {
   activeClauseId: string | null;
   qa: { question: string; answer: QaAnswer }[];
   notice: { status: "none" | "draft" | "approved" | "discarded" };
+  /** Per-risk status in Doc & Risk. Missing ids are "open". Persist with the project; Reset restores {}. */
+  riskStatus: Record<string, DocRiskStatus>;
 }
 
 export type EaSettingKey = "greeting" | "draft" | "voicemail" | "sms";
