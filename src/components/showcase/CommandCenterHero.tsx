@@ -2,7 +2,7 @@
 
 import { modules } from "@/data/modules";
 import { useDemo } from "@/state/DemoStateProvider";
-import { launchMetrics } from "@/state/selectors";
+import { activeProjectLabel, launchMetrics } from "@/state/selectors";
 import { LaunchTile, type TileStyle } from "./LaunchTile";
 
 const STYLES: Record<string, TileStyle> = {
@@ -20,6 +20,7 @@ export function CommandCenterHero() {
   const kpis = [
     { label: "AI applications", value: "5" },
     { label: "Active projects", value: metrics.pm.split(" ")[0] },
+    { label: "Active project bid", value: metrics.estimation.split(" ")[0] },
     { label: "Qualified opportunities", value: metrics.bd.split(" ")[0] },
     { label: "Risks identified", value: metrics.documents.split(" ")[0] },
   ];
@@ -27,8 +28,9 @@ export function CommandCenterHero() {
     <section className="pt-2 sm:pt-6" data-testid="hero-command-center" aria-labelledby="hero-title">
       <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-slate-600">ATLAS CONSTRUCTION / DEMO MODE</p>
       <h1 id="hero-title" data-testid="module-title" className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-5xl">Construction AI Command Center</h1>
+      <p data-testid="hub-active-project" className="mt-2 text-sm font-semibold text-teal-800">{activeProjectLabel(state)}</p>
       <p className="mt-3 max-w-2xl text-base sm:text-lg text-slate-600">Five AI applications and one ROI view, working together on fictional Atlas Construction data.</p>
-      <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
         {kpis.map((k) => (
           <div key={k.label} className="rounded-xl border border-border bg-card px-5 py-4 shadow-card">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{k.label}</dt>

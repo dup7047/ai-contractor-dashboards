@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 import { ModuleTemplate } from "@/components/module/ModuleTemplate";
 import { Panel } from "@/components/ui/Panel";
-import { RangeField } from "@/components/ui/RangeField";
 import { formatCurrency, formatNumber } from "@/lib/format";
 import { computeRoi } from "@/lib/roi";
+import { RoiField } from "./RoiField";
 import { RoiChart } from "./RoiChart";
 
 export function RoiCalculator() {
@@ -18,10 +18,10 @@ export function RoiCalculator() {
 
   const workspace = (
     <div className="grid gap-4 sm:grid-cols-2">
-      <RangeField id="roi-staff" testId="roi-staff" label="Staff using AI" value={staff} min={0} max={100} onChange={setStaff} />
-      <RangeField id="roi-hours" testId="roi-hours" label="Hours saved per person per week" value={hours} min={0} max={40} onChange={setHours} />
-      <RangeField id="roi-rate" testId="roi-rate" label="Hourly labor cost" unit="$" value={rate} min={0} max={250} onChange={setRate} />
-      <RangeField id="roi-fee" testId="roi-fee" label="Monthly fee" unit="$" value={fee} min={0} max={20000} step={50} onChange={setFee} />
+      <RoiField id="roi-staff" testId="roi-staff" label="Staff using AI" value={staff} min={0} max={100} onChange={setStaff} />
+      <RoiField id="roi-hours" testId="roi-hours" label="Hours saved per person per week" value={hours} min={0} max={40} onChange={setHours} />
+      <RoiField id="roi-rate" testId="roi-rate" label="Hourly labor cost" unit="$" value={rate} min={0} max={250} onChange={setRate} />
+      <RoiField id="roi-fee" testId="roi-fee" label="Monthly fee" unit="$" value={fee} min={0} max={20000} step={50} onChange={setFee} />
     </div>
   );
 
@@ -57,19 +57,19 @@ export function RoiCalculator() {
           <dl className="grid gap-3 sm:grid-cols-4">
             <div>
               <dt className="text-xs text-muted">Hours recovered per year</dt>
-              <dd data-testid="roi-hours-year" className="text-lg font-bold text-ink">{formatNumber(r.hoursPerYear)}</dd>
+              <dd data-testid="roi-hours-year" className="text-base font-bold tabular-nums text-ink">{formatNumber(r.hoursPerYear)}</dd>
             </div>
             <div>
               <dt className="text-xs text-muted">Annual productivity value</dt>
-              <dd data-testid="roi-annual-value" className="text-lg font-bold text-ink">{formatCurrency(r.annualValue)}</dd>
+              <dd data-testid="roi-annual-value" className="text-base font-bold tabular-nums text-ink">{formatCurrency(r.annualValue)}</dd>
             </div>
             <div>
               <dt className="text-xs text-muted">Annual fee</dt>
-              <dd data-testid="roi-annual-fee" className="text-lg font-bold text-ink">{formatCurrency(r.annualFee)}</dd>
+              <dd data-testid="roi-annual-fee" className="text-base font-bold tabular-nums text-ink">{formatCurrency(r.annualFee)}</dd>
             </div>
             <div>
               <dt className="text-xs text-muted">Annual net productivity value</dt>
-              <dd data-testid="roi-annual-net" className={`text-lg font-bold ${r.negative ? "text-red-700" : "text-teal-700"}`}>
+              <dd data-testid="roi-annual-net" className={`text-base font-bold tabular-nums ${r.negative ? "text-red-700" : "text-teal-700"}`}>
                 {formatCurrency(r.annualNet)}
                 {r.negative && <span className="ml-2 text-sm">Net negative</span>}
               </dd>
