@@ -4,10 +4,11 @@ export const PROJECT_SCOPED_ROUTES = [
   "/ai-solutions/project-management",
   "/ai-solutions/document-intelligence",
   "/ai-solutions/executive-assistant",
+  "/ai-solutions/business-development",
 ] as const;
 
 export const PROJECT_NOTE =
-  "Pipeline is firm-wide. Project selection applies to Estimation, Projects, Documents and the Assistant briefing.";
+  "Project selection applies to Business Development, Estimation, Projects, Documents and the Assistant briefing.";
 
 function normalize(p: string): string {
   return p.length > 1 ? p.replace(/\/+$/, "") : p;

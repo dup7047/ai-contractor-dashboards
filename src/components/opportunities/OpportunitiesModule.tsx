@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { NextStepLink } from "@/components/ui/NextStepLink";
+import { projectById } from "@/data/projects";
 import { moduleByKey } from "@/data/modules";
 import { opportunities } from "@/data/opportunities";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
@@ -30,15 +31,25 @@ export function OpportunitiesModule() {
   const { state, dispatch } = useDemo();
   const { bd } = state.global;
   const meta = moduleByKey("bd");
-  const results = useMemo(() => rankOpportunities(filterOpportunities(opportunities, bd.filters)), [bd.filters]);
+  const project = projectById(state.activeProjectId);
+  const scoped = useMemo(() => opportunities.filter((o) => o.linkedProjectId === state.activeProjectId), [state.activeProjectId]);
+  const results = useMemo(() => rankOpportunities(filterOpportunities(scoped, bd.filters)), [scoped, bd.filters]);
   const summary = summarizeOpportunities(results, bd.decisions);
-  const selected = opportunities.find((o) => o.id === bd.selectedOppId) ?? opportunities[0];
+  const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? results[0] ?? scoped[0] ?? opportunities[0];
   const rec = recommendBid(selected);
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
   const outreach = bd.outreach && bd.outreach.oppId === selected.id ? bd.outreach : null;
   const [tab, setTab] = useState<CrmTab>("Pipeline");
   const [toast, setToast] = useState<string | null>(null);
+  const outreachRef = useRef<HTMLDivElement>(null);
+  const toastRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (outreach) outreachRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
+  }, [outreach?.oppId, outreach?.status]);
+  useEffect(() => {
+    if (toast) toastRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
+  }, [toast]);
 
   const avgDays =
     results.length === 0
@@ -115,7 +126,7 @@ export function OpportunitiesModule() {
             />
 
             <p data-testid="bd-results-count" aria-live="polite" className="text-sm font-medium text-slate-300">
-              Showing {results.length} of {opportunities.length} opportunities
+              Showing {results.length} of {scoped.length} opportunities linked to {project.id} {project.name}
             </p>
 
             {results.length === 0 ? (
@@ -160,19 +171,21 @@ export function OpportunitiesModule() {
 
             {(tab === "Pipeline" || tab === "Opportunities") && <OpportunityDetail opp={selected} decision={bd.decisions[selected.id]} onDecide={(d) => dispatch({ type: "BD_DECIDE", oppId: selected.id, decision: d })} />}
             {outreach && (
+              <div ref={outreachRef} data-testid="outreach-anchor" className="scroll-mt-24">
               <OutreachDraft
                 opp={selected}
                 status={outreach.status}
                 onApprove={() => patch({ outreach: { oppId: selected.id, status: "approved" } })}
                 onDiscard={() => patch({ outreach: { oppId: selected.id, status: "discarded" } })}
               />
+              </div>
             )}
           </div>
         </div>
       </div>
 
       {toast && (
-        <p role="status" aria-live="polite" className="rounded-xl border border-sky-400/30 bg-[#101c34] px-4 py-2 text-sm text-slate-100">
+        <p ref={toastRef} data-testid="bd-toast" role="status" aria-live="polite" className="rounded-xl border border-sky-400/30 bg-[#101c34] px-4 py-2 text-sm text-slate-100">
           {toast}
         </p>
       )}

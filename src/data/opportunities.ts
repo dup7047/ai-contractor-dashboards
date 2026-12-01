@@ -1,4 +1,4 @@
-import type { FitFactors, OppStage, OppType, Opportunity } from "./types";
+import type { FitFactors, ProjectId, OppStage, OppType, Opportunity } from "./types";
 
 /** Deterministic split of a fit score into the four weighted factors (max 40/25/20/15). */
 export function splitFit(fit: number): FitFactors {
@@ -41,6 +41,14 @@ const rows: Row[] = [
   ["027", "Garden City medical imaging suite", "Healthcare", "Long Island", "Garden City", 160000, 45, "2027-02-20", "discovery", "Meridian Imaging (fictional)", "Dr. Paul Lindgren", "Medical Director"],
   ["028", "Brooklyn Heights co-op lobby", "Residential", "Brooklyn", "Brooklyn Heights", 120000, 41, "2027-02-25", "discovery", "Montague Court Co-op (fictional)", "Ines Duarte", "Board President"],
 ];
+
+/** Every deal belongs to the selectable project it is most relevant to (AT-001 Midtown, AT-002 Brooklyn, AT-003 Queens/LIC). */
+const LINKS: Record<string, ProjectId> = {};
+for (const [pid, ns] of Object.entries({
+  "AT-001": ["001", "004", "005", "006", "008", "009", "011", "014", "017", "020", "024"],
+  "AT-002": ["002", "010", "012", "013", "016", "019", "022", "025", "026", "028"],
+  "AT-003": ["003", "007", "015", "018", "021", "023", "027"],
+}) as [ProjectId, string[]][]) for (const n of ns) LINKS[n] = pid;
 
 function slug(s: string): string {
   return s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a-z ]/g, "").trim().replace(/\s+/g, ".");
@@ -88,6 +96,6 @@ export const opportunities: Opportunity[] = rows.map(
       email: `${slug(contact)}@example.com`,
       phone: `212-555-01${String(10 + i).padStart(2, "0")}`,
     },
-    ...(n === "001" ? { linkedProjectId: "AT-001" as const } : n === "002" ? { linkedProjectId: "AT-002" as const } : {}),
+    linkedProjectId: LINKS[n],
   }),
 );
