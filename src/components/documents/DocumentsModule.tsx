@@ -34,7 +34,7 @@ const TABS = [
   { id: "doc-review", label: "Contract Review", icon: <ShieldIcon /> },
   { id: "doc-qa", label: "Q&A", icon: <ChatIcon /> },
 ];
-const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+const jumpTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
 function Card({ title, id, className = "", actions, children }: { title: string; id?: string; className?: string; actions?: ReactNode; children: ReactNode }) {
   return (
@@ -95,6 +95,8 @@ export function DocumentsModule() {
     ];
   };
 
+  const [tab, setTab] = useState("doc-pane");
+  const jump = (id: string) => { setTab(id); jumpTo(id); };
   const [focusClause, setFocusClause] = useState<{ id: string; n: number } | null>(null);
   useEffect(() => {
     if (!focusClause) return;
@@ -164,7 +166,7 @@ export function DocumentsModule() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <nav aria-label="Document sections" className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
               {TABS.map((t) => (
-                <button key={t.label} type="button" aria-current={t.id === "doc-pane" ? "true" : undefined} onClick={() => jump(t.id)} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${t.id === "doc-pane" ? "bg-white text-ink shadow-sm" : "text-slate-700 hover:bg-white/70"}`}>
+                <button key={t.label} type="button" data-testid={`doc-tab-${t.id}`} aria-current={t.id === tab ? "true" : undefined} onClick={() => jump(t.id)} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${t.id === tab ? "bg-white text-ink shadow-sm" : "text-slate-700 hover:bg-white/70"}`}>
                   {t.icon}{t.label}
                 </button>
               ))}
