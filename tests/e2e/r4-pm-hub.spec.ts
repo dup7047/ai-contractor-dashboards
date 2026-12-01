@@ -63,7 +63,7 @@ test("editing AT-002 tasks updates overall, portfolio, hub, phase and schedule",
 
 test("landing is firm-wide; hub and BD qualified are project-scoped", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("body")).toContainText(/7 qualified firm-wide/);
+  await expect(page.getByTestId("solution-kpi-bd")).toHaveText("Firm-wide: 28 found · 7 qualified");
 
   await page.goto(HUB);
   await waitHydrated(page);
@@ -84,8 +84,7 @@ test("landing is firm-wide; hub and BD qualified are project-scoped", async ({ p
 test("R4 A/D/E/H/I: labeled counts, no 'deterministic', hub names, no tagline, PM panels", async ({ page }) => {
   // A: landing figures are labeled firm-wide
   await page.goto("/");
-  await expect(page.getByTestId("solution-kpi-bd")).toContainText("28 opportunities found firm-wide");
-  await expect(page.getByTestId("solution-kpi-bd")).toContainText("7 qualified firm-wide");
+  await expect(page.getByTestId("solution-kpi-bd")).toHaveText("Firm-wide: 28 found · 7 qualified");
 
   // A + H: hub risk/qualified labels name their scope; no colored tagline line
   await page.goto(HUB);

@@ -24,7 +24,7 @@ export function AiApplications() {
   const { state } = useDemo();
   const est = estimateFor(state, "AT-001");
   const kpis = [
-    `${opportunities.length} opportunities found firm-wide · ${firmWideQualified(state)} qualified firm-wide`,
+    `Firm-wide: ${opportunities.length} found · ${firmWideQualified(state)} qualified`,
     `${formatCurrency(est.bid)} bid · ${state.projects["AT-001"].estimate.markupPct}% markup`,
     `${projects.length} projects in portfolio`,
     `${risks.length} portfolio risks identified`,
@@ -40,7 +40,7 @@ export function AiApplications() {
             <span className="min-w-0 flex-1">
               <span className={`${KICKER} whitespace-nowrap`}>AI SOLUTION 0{i + 1}</span>
               <span className="mt-0.5 block text-[15px] font-semibold text-ink">{m.name}</span>
-              <span data-testid={`solution-kpi-${ROWS[i].kpi}`} className={`mt-0.5 block text-[13px] font-semibold ${ROWS[i].color}`}>{kpis[i]}</span>
+              <span data-testid={`solution-kpi-${ROWS[i].kpi}`} className={`mt-0.5 block text-[13px] font-semibold ${ROWS[i].color}${ROWS[i].kpi === "bd" ? " whitespace-nowrap" : ""}`}>{kpis[i]}</span>
               <span data-testid={`solution-outcome-0${i + 1}`} className="sr-only">{m.tagline}</span>
             </span>
             <span aria-hidden="true" className="text-lg text-slate-500 transition-transform group-hover:translate-x-1 group-hover:text-teal-700 motion-reduce:transition-none">→</span>

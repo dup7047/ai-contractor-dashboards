@@ -33,8 +33,7 @@ test("hub metrics change with the active project", async ({ page }) => {
 // Compatibility: showcase.spec reads the first number of solution-kpi-bd as the discovered count (28); it stays first.
 test("landing BD KPI shows found and qualified", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("solution-kpi-bd")).toContainText("28 opportunities found firm-wide");
-  await expect(page.getByTestId("solution-kpi-bd")).toContainText("7 qualified firm-wide");
+  await expect(page.getByTestId("solution-kpi-bd")).toHaveText("Firm-wide: 28 found · 7 qualified");
 });
 
 test("reset shows a visible toast", async ({ page }) => {
