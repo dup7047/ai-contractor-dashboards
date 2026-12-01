@@ -55,9 +55,11 @@ test("p10 landing: title, websites with thumbnails, AI solutions, ROI CTA", asyn
 
 test("landing top bar links and hero tag", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Feature status" })).toHaveAttribute("href", /\/status\/?$/);
+  await expect(page.getByRole("link", { name: "Feature status" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Status", exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "AI Command Center" })).toHaveAttribute("href", /\/ai-solutions\/?$/);
-  await expect(page.getByText("Atlas Construction / Demo mode · fictional data")).toBeVisible();
+  await expect(page.getByTestId("demo-banner")).toBeVisible();
+  await expect(page.getByText("Atlas Construction / Demo mode · fictional data")).toHaveCount(0);
   await expect(page.getByTestId("roi-cta")).toContainText("Calculate ROI");
 });
 

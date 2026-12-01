@@ -31,7 +31,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = normalize(usePathname() ?? "/");
   return (
     <ul className="flex flex-col gap-1">
-      {NAV_ITEMS.map((item) => {
+      {NAV_ITEMS.filter((item) => item.key !== "status").map((item) => {
         const href = item.href;
         const active = pathname === href;
         return (

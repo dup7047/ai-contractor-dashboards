@@ -19,7 +19,6 @@ export function ShowcaseTopBar({ back, landingLinks = false }: { back: boolean; 
       )}
       {landingLinks && (
         <nav aria-label="Showcase" className="flex items-center gap-0.5 sm:gap-2">
-          <Link href="/status" className={NAV}>Feature status</Link>
           <Link href="/ai-solutions" className={NAV}>AI Command Center</Link>
         </nav>
       )}

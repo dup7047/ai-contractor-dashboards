@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { test, expect, ROUTES } from "./helpers";
 import { selectProject } from "./selectProject";
 
-const NAV_LABELS = ["Overview", "AI Applications", "Business Development", "Estimation & Procurement", "Project Management", "Document & Risk", "Executive Assistant", "Business Analytics (ROI)", "Status"];
+const NAV_LABELS = ["Overview", "AI Applications", "Business Development", "Estimation & Procurement", "Project Management", "Document & Risk", "Executive Assistant", "Business Analytics (ROI)"];
 
 /** The hub page lands from another worker; hub-dependent checks skip until it exists. */
 async function hubUp(page: Page): Promise<boolean> {
@@ -66,7 +66,8 @@ test("mobile drawer opens, closes on Esc, backdrop and navigation", async ({ pag
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByTestId("nav-link-status")).toBeVisible();
+  await expect(page.getByTestId("nav-link-status")).toHaveCount(0);
+  await expect(page.getByTestId("nav-link-estimation")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeFocused();

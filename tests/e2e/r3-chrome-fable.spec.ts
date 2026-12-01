@@ -54,12 +54,9 @@ test("click-all: landing and hub links/buttons are not no-ops", async ({ page })
   await page.goto("/");
   // Landing logo is not a self-link.
   await expect(page.getByTestId("showcase-top-bar").locator("a[href='/']")).toHaveCount(0);
-  for (const name of ["Feature status", "AI Command Center"]) {
-    await page.goto("/");
-    const before = page.url();
-    await page.getByRole("link", { name }).first().click();
-    await expect(page).not.toHaveURL(before);
-  }
+  await expect(page.getByRole("link", { name: "Feature status" })).toHaveCount(0);
+  await page.getByRole("link", { name: "AI Command Center" }).first().click();
+  await expect(page).toHaveURL(/\/ai-solutions\/?$/);
   await page.goto("/ai-solutions");
   const hrefs = await page.getByTestId("hero-command-center").locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   expect(hrefs.length).toBeGreaterThanOrEqual(6);
