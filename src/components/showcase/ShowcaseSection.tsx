@@ -9,7 +9,18 @@ export function ShowcaseSection() {
     <div className="bg-[#f4f6f9] text-ink">
       <section aria-labelledby="showcase-title" className="relative isolate overflow-hidden bg-[#0f172a] px-4 pb-12 pt-12 text-center text-white sm:pb-14 sm:pt-14">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/images/hero/construction-hero.webp")} alt="" width={2000} height={1326} fetchPriority="high" decoding="async" data-testid="hero-photo" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_45%]" />
+        <img
+          src={asset("/images/hero/construction-hero-1200.webp")}
+          srcSet={`${asset("/images/hero/construction-hero-800.webp")} 800w, ${asset("/images/hero/construction-hero-1200.webp")} 1200w, ${asset("/images/hero/construction-hero.webp")} 2000w`}
+          sizes="100vw"
+          alt=""
+          width={2000}
+          height={1326}
+          fetchPriority="high"
+          decoding="async"
+          data-testid="hero-photo"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_45%]"
+        />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b1426]/85 via-[#0f1d36]/90 to-[#0b1426]/95" />
         <p className="mx-auto inline-block rounded-full border border-white/30 px-3 py-1 text-xs text-slate-100">Atlas Construction / Demo mode · fictional data</p>
         <h1 id="showcase-title" data-testid="module-title" className="mt-3.5 text-3xl font-bold tracking-tight sm:text-5xl">BMTech Client Showcase</h1>
