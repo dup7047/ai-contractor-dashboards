@@ -4,9 +4,9 @@ import { RoiBand } from "./RoiBand";
 
 export function ShowcaseSection() {
   return (
-    <section aria-labelledby="showcase-title" className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-8">
+    <section aria-labelledby="showcase-title" className="enter rounded-2xl border border-border bg-gradient-to-b from-white to-slate-50 p-5 shadow-card sm:p-8">
       <div className="text-center">
-        <h2 id="showcase-title" className="text-2xl font-semibold text-slate-500">BMTech Client Showcase</h2>
+        <h1 id="showcase-title" data-testid="module-title" className="text-3xl font-semibold tracking-tight text-slate-600 sm:text-4xl">BMTech Client Showcase</h1>
         <p className="mt-2 text-sm text-slate-600">Construction Industry Solutions</p>
       </div>
       <svg aria-hidden="true" viewBox="0 0 400 40" preserveAspectRatio="none" className="mx-auto mt-4 hidden h-10 w-[calc(50%+1px)] min-w-[240px] text-slate-400 lg:block" fill="none" stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke">

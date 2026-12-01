@@ -1,7 +1,8 @@
 import { test as base, expect, type Page } from "@playwright/test";
 
 export const ROUTES = [
-  { path: "/", title: "Construction AI Command Center", nav: "overview" },
+  { path: "/", title: "BMTech Client Showcase", nav: "overview" },
+  { path: "/ai-solutions", title: "Construction AI Command Center", nav: "applications" },
   { path: "/ai-solutions/business-development", title: "Opportunity pipeline", nav: "opportunities" },
   { path: "/ai-solutions/estimation", title: "Estimate workspace", nav: "estimation" },
   { path: "/ai-solutions/project-management", title: "Project command center", nav: "projects" },

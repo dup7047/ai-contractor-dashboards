@@ -21,6 +21,7 @@ test("full walkthrough via Next step links reaches 5/5", async ({ page }) => {
   for (let i = 0; i < 7; i++) await page.getByTestId("call-option-1").click();
   await expect(page.getByTestId("call-status")).toContainText("Lead L-105 created");
   await page.getByTestId("next-step-link").click();
+  await expect(page).toHaveURL(/\/ai-solutions\/?$/);
   await expect(page.getByTestId("hero-command-center")).toBeVisible();
   for (const k of ["discover", "estimate", "contract", "track", "comms"]) {
     await expect(page.getByTestId(`story-step-${k}`)).toContainText("Done");

@@ -20,8 +20,35 @@ const TAGLINES: Record<string, string> = {
 
 const SITES = ["portfolio", "commercial", "luxury", "ai", "portal"];
 
-test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ page }) => {
+test("p10 landing: title, websites with thumbnails, AI solutions, ROI CTA", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("BMTech Client Showcase");
+  await expect(page.getByText("Construction Industry Solutions")).toBeVisible();
+  await expect(page.getByText("Website Showcase")).toBeVisible();
+  await expect(page.getByText("Digital presence")).toBeVisible();
+  await expect(page.getByText("Business automation")).toBeVisible();
+  const names = ["Business Development", "Estimation & Procurement", "Project Management", "Document & Risk", "Executive Assistant"];
+  for (let i = 0; i < 5; i++) {
+    const card = page.getByTestId(`website-card-0${i + 1}`);
+    await expect(card).toHaveAttribute("href", `https://dup7047.github.io/bmtech-contractor-demos/${SITES[i]}/`);
+    await expect(card).toHaveAttribute("target", "_blank");
+    await expect(card).toHaveAttribute("rel", /noopener/);
+    await expect(card).toHaveAttribute("rel", /noreferrer/);
+    await expect(card).toHaveAccessibleName(/\(opens in new tab\)/);
+    const img = card.locator("img");
+    await expect(img).toHaveAttribute("src", /\/images\/websites\/website-0\d-.*\.webp$/);
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    await expect(page.getByTestId(`ai-solution-card-0${i + 1}`)).toContainText(names[i]);
+  }
+  await expect(page.getByTestId("roi-cta")).toContainText("Demonstrate the financial value of AI adoption");
+  await expect(page.getByTestId("roi-cta")).toHaveAttribute("href", /roi-calculator/);
+  await page.getByTestId("roi-cta").click();
+  await expect(page.getByTestId("module-title")).toContainText("Business ROI calculator");
+});
+
+test("ai-solutions hub: hero, tiles, story stepper", async ({ page }) => {
+  await page.goto("/ai-solutions");
   const hero = page.getByTestId("hero-command-center");
   await expect(hero).toContainText("Construction AI Command Center");
   await expect(hero).toContainText("ATLAS CONSTRUCTION / DEMO MODE");
@@ -36,23 +63,11 @@ test("showcase hero, tiles, story, website cards, solutions, ROI CTA", async ({ 
   for (const k of ["discover", "estimate", "contract", "track", "comms"]) {
     await expect(stepper.getByTestId(`story-step-${k}`)).toContainText("Not started");
   }
-  for (let i = 0; i < 5; i++) {
-    const card = page.getByTestId(`website-card-0${i + 1}`);
-    await expect(card).toHaveAttribute("href", `https://dup7047.github.io/bmtech-contractor-demos/${SITES[i]}/`);
-    await expect(card).toHaveAttribute("target", "_blank");
-    await expect(card).toHaveAttribute("rel", /noopener/);
-    await expect(card).toHaveAttribute("rel", /noreferrer/);
-    await expect(card).toHaveAccessibleName(/\(opens in new tab\)/);
-    await expect(page.getByTestId(`ai-solution-card-0${i + 1}`)).toBeVisible();
-  }
-  await expect(page.getByTestId("roi-cta")).toHaveAttribute("href", /roi-calculator/);
-  await page.getByTestId("roi-cta").click();
-  await expect(page.getByTestId("module-title")).toContainText("Business ROI calculator");
 });
 
 test("showcase: every launch tile navigates to its module", async ({ page }) => {
   for (const [key, , , route, title] of TILES) {
-    await page.goto("/");
+    await page.goto("/ai-solutions");
     await page.getByTestId(`launch-tile-${key}`).getByRole("link", { name: /Launch application/ }).click();
     await expect(page.getByTestId("module-title")).toContainText(title);
     expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe((process.env.PW_BASE_PATH ?? "") + route);
@@ -73,7 +88,7 @@ test("showcase: website cards open exact external URLs without leaving the app",
 test("showcase: story stepper advances after actions in each module", async ({ page }) => {
   const stepStatus = async (k: string) => page.getByTestId(`story-step-${k}`);
   const back = async () => {
-    await page.goto("/");
+    await page.goto("/ai-solutions");
   };
   await back();
   await expect(page.getByTestId("story-panel")).toContainText("0/5");
