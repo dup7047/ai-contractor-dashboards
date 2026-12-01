@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { moduleByKey } from "@/data/modules";
-import { KpiCard } from "@/components/ui/KpiCard";
 import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
@@ -23,7 +22,20 @@ import { LeadsTable } from "./LeadsTable";
 import { AppNav } from "./AppNav";
 import { BookingCard } from "./BookingCard";
 import { CallCard } from "./CallCard";
+import { IconPhone, IconUsers, IconCheck } from "./icons";
 import "./assistant.css";
+
+function EaKpi({ testId, value, label, tone, icon }: { testId: string; value: number; label: string; tone: string; icon: React.ReactNode }) {
+  return (
+    <div data-testid={testId} className="flex items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(17,24,39,0.05),0_6px_16px_-8px_rgba(76,29,149,0.18)]">
+      <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>{icon}</span>
+      <div className="min-w-0 leading-tight">
+        <div className="text-xl font-bold tabular-nums text-slate-900">{value}</div>
+        <div className="text-xs font-medium text-slate-600">{label}</div>
+      </div>
+    </div>
+  );
+}
 
 export function AssistantModule() {
   const { state, dispatch } = useDemo();
@@ -118,19 +130,19 @@ export function AssistantModule() {
         <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
       </header>
       <div className="grid gap-3 sm:grid-cols-3">
-        <KpiCard testId="kpi-leads" value={a.leads.length} label="new leads" />
-        <KpiCard testId="kpi-calls" value={a.calls.length} label="sample calls" />
-        <KpiCard testId="kpi-followups" value={followUpsAwaiting(state)} label="follow-ups" />
+        <EaKpi testId="kpi-leads" value={a.leads.length} label="new leads" tone="bg-violet-100 text-violet-700" icon={<IconUsers size={20} />} />
+        <EaKpi testId="kpi-calls" value={a.calls.length} label="sample calls" tone="bg-sky-100 text-sky-700" icon={<IconPhone size={20} />} />
+        <EaKpi testId="kpi-followups" value={followUpsAwaiting(state)} label="follow-ups" tone="bg-amber-100 text-amber-800" icon={<IconCheck size={20} />} />
       </div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
-      <section data-testid="panel-workspace" aria-label="Workspace" className={`ea-hero rounded-2xl p-3 sm:p-6 lg:p-8`}>
-        <div className={`ea-app grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[150px_minmax(0,1.15fr)_minmax(0,1fr)]`}>
-          <AppNav />
+      <section data-testid="panel-workspace" aria-label="Workspace" className={`ea-hero rounded-2xl p-2 sm:p-4 lg:p-5 self-start`}>
+        <div className={`ea-app grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[128px_minmax(0,1fr)_minmax(0,1.3fr)]`}>
+          <div className="lg:row-span-2"><AppNav /></div>
           <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
             {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
           </CallCard>
-          <div className="flex min-w-0 flex-col gap-4">
-            <BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+          <BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+          <div className="min-w-0 lg:col-span-2 lg:col-start-2">
             <LeadCard lead={shown} live={inProgress} />
           </div>
         </div>
