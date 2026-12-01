@@ -18,6 +18,7 @@ const TAGLINES: Record<string, string> = {
   roi: "Measure recovered time",
 };
 
+const OUTCOMES = ["Win more contracts", "Protect profit margins", "Deliver projects on time", "Prevent costly mistakes", "Reduce administrative work"];
 const SITES = ["portfolio", "commercial", "luxury", "ai", "portal"];
 
 test("p10 landing: title, websites with thumbnails, AI solutions, ROI CTA", async ({ page }) => {
@@ -40,6 +41,11 @@ test("p10 landing: title, websites with thumbnails, AI solutions, ROI CTA", asyn
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
     await expect(page.getByTestId(`ai-solution-card-0${i + 1}`)).toContainText(names[i]);
+    const sthumb = page.getByTestId(`solution-thumb-0${i + 1}`);
+    await expect(sthumb).toHaveAttribute("src", /\/images\/solutions\/0\d-.*\.webp$/);
+    await sthumb.scrollIntoViewIfNeeded();
+    await expect.poll(() => sthumb.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    await expect(page.getByTestId(`solution-outcome-0${i + 1}`)).toHaveText(OUTCOMES[i]);
   }
   await expect(page.getByTestId("roi-cta")).toContainText("Demonstrate the financial value of AI adoption");
   await expect(page.getByTestId("roi-cta")).toHaveAttribute("href", /roi-calculator/);
