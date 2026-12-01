@@ -72,7 +72,7 @@ test("projects, risks, deadlines, slots, websites", () => {
 test("agreement key clauses and completion date", () => {
   expect(agreementText).toContain('The Contract Sum is $575,000.');
   expect(agreementText).toContain("Liquidated damages of $2,500 per day");
-  expect(addDays("2027-01-04", 180)).toBe("2027-07-03");
+  expect(addDays("2026-11-02", 180)).toBe("2027-05-01");
 });
 
 test("quotes and rates", () => {

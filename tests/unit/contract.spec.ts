@@ -17,9 +17,9 @@ test("six findings; every quote is a substring of its clause", () => {
   for (const f of findings) for (const s of f.sources) expect(parsed.clauses.find((c) => c.id === s.clauseId)!.text).toContain(s.quote);
 });
 
-test("completion date is 2027-07-03", () => {
+test("completion date is 2027-05-01", () => {
   const f = findings.find((x) => x.id === "F-COMPLETION")!;
-  expect(f.value).toContain("July 3, 2027");
+  expect(f.value).toContain("May 1, 2027");
   expect(f.severity).toBe("deadline");
   expect(findings.find((x) => x.id === "F-LD")!.severity).toBe("high");
 });
@@ -40,7 +40,7 @@ test("Q&A cites clauses; out-of-scope is not found", () => {
     expect(a.found).toBe(true);
     expect(a.citations.length).toBeGreaterThan(0);
   }
-  expect(answerQuestion(QA_SUGGESTIONS[0], parsed.clauses).text).toContain("July 3, 2027");
+  expect(answerQuestion(QA_SUGGESTIONS[0], parsed.clauses).text).toContain("May 1, 2027");
   expect(answerQuestion("Who pays for parking?", parsed.clauses).text).toBe("Not found in the agreement.");
   const w = answerQuestion("Is there a warranty period?", parsed.clauses);
   expect(w.text).toContain("Not found in the agreement.");
@@ -50,11 +50,11 @@ test("Q&A cites clauses; out-of-scope is not found", () => {
 test("obligations", () => {
   const o = buildObligations(parsed.clauses);
   const dates = Object.fromEntries(o.map((x) => [x.id, x.date]));
-  expect(dates.commencement).toBe("2027-01-04");
+  expect(dates.commencement).toBe("2026-11-02");
   expect(dates["insurance-reminder"]).toBe("2027-03-01");
   expect(dates["insurance-expiry"]).toBe("2027-03-31");
-  expect(dates.completion).toBe("2027-07-03");
-  expect(o.filter((x) => x.id.startsWith("pay-")).map((x) => x.date)).toEqual(["2027-01-25", "2027-02-25", "2027-03-25", "2027-04-25", "2027-05-25", "2027-06-25"]);
+  expect(dates.completion).toBe("2027-05-01");
+  expect(o.filter((x) => x.id.startsWith("pay-")).map((x) => x.date)).toEqual(["2026-11-25", "2026-12-25", "2027-01-25", "2027-02-25", "2027-03-25", "2027-04-25"]);
   expect(dates["change-notice"]).toBeNull();
 });
 
@@ -84,4 +84,21 @@ test("AT-002 and AT-003 agreements drive distinct KPI findings", async () => {
   expect(v(c, "F-COMPLETION")).toContain("90 days");
   expect(v(c, "F-LD")).toBe("$1,000/day");
   expect(v(c, "F-CHANGE")).toBe("3 business days");
+});
+
+test("typed Q&A answers sum, termination, scope, parties, commencement, disputes", () => {
+  const cases: [string, string, string][] = [
+    ["What is the contract sum?", "4.1", "$575,000"],
+    ["Can we terminate?", "11.1", "terminate"],
+    ["What is the scope of work?", "2.1", "interior renovation"],
+    ["Who are the parties?", "1.1", "Atlas Construction"],
+    ["When is commencement?", "3.1", "November 2, 2026"],
+    ["How are disputes resolved?", "13.1", "negotiation"],
+  ];
+  for (const [q, id, text] of cases) {
+    const a = answerQuestion(q, parsed.clauses);
+    expect(a.found, q).toBe(true);
+    expect(a.citations[0].clauseId).toBe(id);
+    expect(a.text).toContain(text);
+  }
 });

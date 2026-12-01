@@ -42,7 +42,7 @@ test("Assistant: seed state, history transcripts, follow-ups and briefing", asyn
   await expect(page.getByTestId("briefing-bid")).toContainText("$575,000");
   await expect(page.getByTestId("briefing-bid")).toContainText("proposal not yet generated");
   await expect(page.getByTestId("briefing-risks")).toContainText("3 project risks awaiting review: drywall delay on AT-001");
-  await expect(page.getByTestId("briefing-contract")).toContainText("July 3, 2027");
+  await expect(page.getByTestId("briefing-contract")).toContainText("May 1, 2027");
   await expect(page.getByTestId("briefing-contract")).toContainText("5 business days");
   await expect(page.getByTestId("briefing-leads")).toContainText("4 leads on file (0 from simulated calls); 0 consultations booked");
   await expect(page.getByTestId("briefing-followups")).toContainText("3 follow-up drafts awaiting approval");

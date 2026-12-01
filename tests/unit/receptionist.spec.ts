@@ -43,7 +43,7 @@ test("briefing reflects state", () => {
   const b = buildBriefing(st);
   expect(b.date).toBe("Tue, Dec 1, 2026");
   expect(b.bullets.find((x) => x.id === "risks")!.text).toContain("drywall");
-  expect(b.bullets.find((x) => x.id === "contract")!.text).toContain("July 3, 2027");
+  expect(b.bullets.find((x) => x.id === "contract")!.text).toContain("May 1, 2027");
   st.global.assistant.followUps[0].status = "approved";
   expect(buildBriefing(st).bullets.find((x) => x.id === "followups")!.text).toContain("2 follow-up");
 });
