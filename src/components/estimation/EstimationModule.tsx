@@ -28,6 +28,7 @@ import { ProposalPreview } from "./ProposalPreview";
 import { QuoteComparison } from "./QuoteComparison";
 import { ScopeExtractor } from "./ScopeExtractor";
 import { ScopeForm } from "./ScopeForm";
+import { Stepper } from "./Stepper";
 
 
 export function EstimationModule() {
@@ -84,12 +85,21 @@ export function EstimationModule() {
         <div className="flex flex-col gap-4">
           <p className="text-xs text-muted">Project {project.id} · {project.name}</p>
           <dl data-testid="est-summary-rows" className="border-t border-border">
-            {([["Materials", est.lines.materials], ["Labor", est.lines.labor], ["Subcontractors", est.lines.subcontractors], ["Other", est.lines.other]] as const).map(([k, v]) => (
-              <div key={k} data-testid={`est-summary-${k.toLowerCase()}`} className="flex items-center justify-between border-b border-border py-2 text-sm">
+            {([["Materials", "materials"], ["Labor", "labor"], ["Subcontractors", "subcontractors"], ["Other", "other"]] as const).map(([k, l]) => (
+              <div key={k} data-testid={`est-summary-${k.toLowerCase()}`} className="flex items-center justify-between gap-2 border-b border-border py-1.5 text-sm">
                 <dt className="text-muted">{k}</dt>
-                <dd className="font-semibold tabular-nums text-ink">{formatCurrency(v)}</dd>
+                <dd className="font-semibold tabular-nums text-ink">
+                  <span className="sr-only">{formatCurrency(est.lines[l])}</span>
+                  <Stepper id={`est-summary-${k.toLowerCase()}`} label={`${k} cost`} value={est.lines[l]} step={1000} onChange={(v) => patch({ overrides: { ...e.overrides, [l]: v } })} width="w-28" />
+                </dd>
               </div>
             ))}
+            <div data-testid="est-summary-markup" className="flex items-center justify-between gap-2 border-b border-border py-1.5 text-sm">
+              <dt className="text-muted">Markup %</dt>
+              <dd className="font-semibold tabular-nums text-ink">
+                <Stepper id="est-summary-markup" label="Markup percent" value={e.markupPct} step={1} max={40} onChange={(v) => patch({ markupPct: v })} width="w-16" />
+              </dd>
+            </div>
           </dl>
           <CostChart est={est} />
           <ScopeForm

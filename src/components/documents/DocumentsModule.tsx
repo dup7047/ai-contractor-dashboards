@@ -49,7 +49,7 @@ function Card({ title, id, className = "", actions, children }: { title: string;
 }
 
 export function DocumentsModule() {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch, resetMessage } = useDemo();
   const docs = activeDocs(state);
   const agreement = agreementsByProject[state.activeProjectId];
   const patch = (p: Partial<typeof docs>) => dispatch({ type: "DOCS_PATCH", patch: p });
@@ -95,6 +95,8 @@ export function DocumentsModule() {
     ];
   };
 
+  const [noticeDays, setNoticeDays] = useState(5);
+  useEffect(() => { setNoticeDays(5); }, [resetMessage]);
   const [tab, setTab] = useState("doc-pane");
   const jump = (id: string) => { setTab(id); jumpTo(id); };
   const [focusClause, setFocusClause] = useState<{ id: string; n: number } | null>(null);
@@ -223,6 +225,8 @@ export function DocumentsModule() {
         <NoticeDraft
           status={docs.notice.status}
           available={!!chg}
+          days={noticeDays}
+          onDays={setNoticeDays}
           onDraft={() => patch({ notice: { status: "draft" } })}
           onApprove={() => patch({ notice: { status: "approved" } })}
           onDiscard={() => patch({ notice: { status: "discarded" } })}
