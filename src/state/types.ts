@@ -62,7 +62,6 @@ export interface AssistantState {
 
 export interface GlobalState {
   bd: BdState;
-  docs: DocsState;
   assistant: AssistantState;
 }
 
@@ -86,6 +85,7 @@ export interface PmState {
 export interface ProjectState {
   estimate: EstimateState;
   pm: PmState;
+  docs: DocsState;
 }
 
 export interface DemoState {

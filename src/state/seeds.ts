@@ -2,7 +2,7 @@ import { calls } from "@/data/calls";
 import { followUps } from "@/data/followUps";
 import { leads } from "@/data/leads";
 import { estimateSeeds, PROJECT_IDS } from "@/data/projects";
-import { seedTasks } from "@/data/schedule";
+import { seedTasksByProject } from "@/data/schedule";
 import { siteNoteSeeds } from "@/data/siteNotes";
 import type { DemoState, GlobalState, ProjectId, ProjectState } from "./types";
 
@@ -15,7 +15,6 @@ export function seedGlobal(): GlobalState {
       decisions: {},
       outreach: null,
     },
-    docs: { source: "sample", analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } },
     assistant: {
       call: null,
       leads: leads.map((l) => ({ ...l })),
@@ -35,8 +34,9 @@ export function seedProject(id: ProjectId): ProjectState {
       report: null,
       reviewedRiskIds: [],
       inspectedRiskId: null,
-      tasks: seedTasks.map((t) => ({ ...t })),
+      tasks: seedTasksByProject[id].map((t) => ({ ...t })),
     },
+    docs: { source: "sample", analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } },
   };
 }
 

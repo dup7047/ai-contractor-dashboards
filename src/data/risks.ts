@@ -1,4 +1,4 @@
-import type { Risk } from "./types";
+import type { ProjectId, Risk } from "./types";
 
 export const risks: Risk[] = [
   {
@@ -20,3 +20,29 @@ export const risks: Risk[] = [
     suggestedAction: "Accept the new slot and notify the client of the revised closeout date.",
   },
 ];
+
+/** Project-specific risks shown first in that project's PM list. AT-001's are the firm-wide R-1. */
+export const projectRisks: Record<ProjectId, Risk[]> = {
+  "AT-001": [],
+  "AT-002": [
+    {
+      id: "R-4", projectId: "AT-002", title: "Window delivery delayed 2 days", severity: "medium",
+      evidence: ["Supplier notice dated Nov 30 moves delivery from Dec 3 to Dec 5.", "Window openings block insulation and envelope closeout."],
+      affectedTasks: ["Window install", "Insulation", "Envelope closeout"],
+      suggestedAction: "Confirm revised window delivery with the supplier and re-check the framing inspection slot on Dec 7.",
+    },
+  ],
+  "AT-003": [
+    {
+      id: "R-5", projectId: "AT-003", title: "Flooring install window is tight", severity: "low",
+      evidence: ["Flooring crew arrives Dec 9 and showroom reopening is fixed for Jan 15.", "Subfloor leveling is excluded from supplier B."],
+      affectedTasks: ["Flooring install", "Display fixtures", "Signage"],
+      suggestedAction: "Hold supplier C and confirm leveling scope before Dec 9.",
+    },
+  ],
+};
+
+/** Risks for the PM view of a project: its own first, then the firm-wide list. */
+export function risksForProject(id: ProjectId): Risk[] {
+  return [...projectRisks[id], ...risks];
+}

@@ -33,3 +33,13 @@ test("empty note is all Unknown", () => {
   const r = parseSiteNote("");
   for (const v of Object.values(r.fields)) expect(v.value).toBe("Unknown");
 });
+
+test("AT-002 and AT-003 seeded notes parse to their distinctive fields", async () => {
+  const { siteNoteSeeds } = await import("../../src/data/siteNotes");
+  const a = parseSiteNote(siteNoteSeeds["AT-002"]).fields;
+  expect(a.workforce.value).toBe("14 workers");
+  expect(a.plumbing.value).toBe("40% complete");
+  expect(a.materialDelivery.value).toMatch(/window/i);
+  const c = parseSiteNote(siteNoteSeeds["AT-003"]).fields;
+  expect(c.workforce.value).toBe("8 workers");
+});

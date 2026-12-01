@@ -7,7 +7,7 @@ import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { portfolioDeadlines } from "@/data/schedule";
 import { projectById, projects } from "@/data/projects";
-import { risks } from "@/data/risks";
+import { risksForProject } from "@/data/risks";
 import { addDays, DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { downloadText } from "@/lib/download";
 import { parseSiteNote, reportToText } from "@/lib/siteReport";
@@ -27,6 +27,12 @@ import { SiteNoteForm } from "./SiteNoteForm";
 import { SubcontractorTable } from "./SubcontractorTable";
 import { TaskQueue } from "./TaskQueue";
 
+const FINDING: Record<string, string> = {
+  "AT-001": "Confirm revised drywall delivery; review finishing dependency.",
+  "AT-002": "Confirm revised window delivery; protect the Dec 7 framing inspection and insulation start.",
+  "AT-003": "Hold flooring supplier C and confirm subfloor leveling before the Dec 9 install.",
+};
+
 export function ProjectsModule() {
   const { state, dispatch } = useDemo();
   const id = state.activeProjectId;
@@ -37,6 +43,7 @@ export function ProjectsModule() {
   const generated = useRef(false);
 
   const reviewedAll = Array.from(new Set(Object.values(state.projects).flatMap((p) => p.pm.reviewedRiskIds)));
+  const risks = risksForProject(id);
   const awaiting = risks.filter((r) => !reviewedAll.includes(r.id)).length;
   const deadlines = portfolioDeadlines.filter((d) => {
     const n = daysBetween(DEMO_TODAY, d.date);
@@ -91,7 +98,7 @@ export function ProjectsModule() {
         <Card title="AI findings" testId="panel-findings" live>
           <div className="mb-2"><SimulatedBadge /></div>
           <div className="space-y-2 text-sm text-slate-800">
-            <p>Confirm revised drywall delivery; review finishing dependency.</p>
+            <p>{FINDING[id]}</p>
             {report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {report.fields.recommendedAction.value}</p>}
           </div>
         </Card>
@@ -114,12 +121,13 @@ export function ProjectsModule() {
       <ScheduleApp />
 
       <Card title="Portfolio"><PortfolioTable activeId={id} /></Card>
-      <Card title="Subcontractor assignments"><SubcontractorTable /></Card>
+      <Card title="Subcontractor assignments"><SubcontractorTable projectId={id} /></Card>
       <Card title="Site photos" id="site-photos"><PhotoGrid /></Card>
       <Card title="AI alerts and risks" id="alerts">
         <div className="grid gap-3 lg:grid-cols-2">
           <RiskList
             risks={risks}
+            projectId={id}
             reviewed={reviewedAll}
             inspectedId={pm.inspectedRiskId}
             onInspect={(rid) => patch({ inspectedRiskId: pm.inspectedRiskId === rid ? null : rid })}
@@ -130,6 +138,7 @@ export function ProjectsModule() {
       </Card>
       <Card title="Task queue" id="task-queue">
         <TaskQueue
+          projectId={id}
           tasks={pm.tasks}
           dueDate={addDays(DEMO_TODAY, 2)}
           onAssign={assign}

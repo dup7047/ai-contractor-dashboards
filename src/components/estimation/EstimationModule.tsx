@@ -9,8 +9,9 @@ import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { CalcIcon, ChartIcon, ListIcon } from "./icons";
 import "./estimation.css";
 import { PROJECT_TYPES } from "@/data/rates";
+import { sampleScopes } from "@/data/sampleScope";
 import { projectById } from "@/data/projects";
-import { quotes } from "@/data/quotes";
+import { quotesByProject, quotePackageByProject } from "@/data/quotes";
 import type { CostLine, Finish } from "@/data/types";
 import { downloadText } from "@/lib/download";
 import { computeEstimate } from "@/lib/estimator";
@@ -37,7 +38,7 @@ export function EstimationModule() {
   const [projectType, setProjectType] = useState<string>(PROJECT_TYPES[0]);
   const [note, setNote] = useState("");
   const est = useMemo(() => computeEstimate(e.sqft, e.finish, e.markupPct, e.overrides), [e.sqft, e.finish, e.markupPct, e.overrides]);
-  const cmp = useMemo(() => compareQuotes(quotes), []);
+  const cmp = useMemo(() => compareQuotes(quotesByProject[id]), [id]);
   const chosen = cmp.ranked.find((q) => q.id === e.selectedQuoteId) ?? null;
   const patch = (p: Partial<EstimateState>) => dispatch({ type: "EST_PATCH", projectId: id, patch: p });
 
@@ -47,7 +48,7 @@ export function EstimationModule() {
     setNote(hadOverrides ? "Scope changed: lines recalculated" : "");
   };
 
-  const proposal = buildProposal({ project, projectType, sqft: e.sqft, finish: e.finish, markupPct: e.markupPct }, est, chosen);
+  const proposal = buildProposal({ project, projectType, sqft: e.sqft, finish: e.finish, markupPct: e.markupPct, packageLabel: quotePackageByProject[id].replace(/ \(.*$/, "") }, est, chosen);
 
   const meta = moduleByKey("estimation");
   const kpis = [
@@ -154,8 +155,10 @@ export function EstimationModule() {
          patch({ overrides: next });
        }}
      />
-      <QuoteComparison cmp={cmp} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
+      <QuoteComparison cmp={cmp} packageName={quotePackageByProject[id]} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
       <ScopeExtractor
+        key={id}
+        sample={sampleScopes[id]}
         onApply={(s) => {
           const p: Partial<EstimateState> = {};
           if (s.sqft) p.sqft = Math.min(MAX_SQFT, Math.max(MIN_SQFT, s.sqft));

@@ -46,3 +46,13 @@ test("RESET returns seeds", () => {
   s = reducer(s, { type: "PM_PATCH", projectId: "AT-001", patch: { reviewedRiskIds: ["R-1"] } });
   expect(reducer(s, { type: "RESET" })).toEqual(seedState());
 });
+
+test("docs state is per project and Reset clears it", () => {
+  let s = seedState();
+  s = reducer(s, { type: "SET_ACTIVE_PROJECT", id: "AT-002" });
+  s = reducer(s, { type: "DOCS_PATCH", patch: { analyzed: true } });
+  expect(s.projects["AT-002"].docs.analyzed).toBe(true);
+  expect(s.projects["AT-001"].docs.analyzed).toBe(false);
+  expect(storyFlags(s).contractReviewed).toBe(false);
+  expect(reducer(s, { type: "RESET" }).projects["AT-002"].docs.analyzed).toBe(false);
+});

@@ -1,4 +1,5 @@
 import { test, expect } from "./helpers";
+import { selectProject } from "./selectProject";
 
 test("reset restores every module to seeds", async ({ page }, info) => {
   const reset = async () => {
@@ -20,9 +21,9 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   await page.getByTestId("primary-action").click();
   for (let i = 0; i < 7; i++) await page.getByTestId("call-option-1").click();
   await expect(page.getByTestId("kpi-leads")).toContainText("5");
-  await page.getByTestId("project-selector").selectOption("AT-002");
+  await selectProject(page, "AT-002");
   await reset();
-  await expect(page.getByTestId("project-selector")).toHaveValue("AT-001");
+  await expect(page.getByTestId("active-project-label")).toContainText("AT-001");
   await expect(page.getByTestId("kpi-leads")).toContainText("4");
   await expect(page.getByTestId("kpi-calls")).toContainText("8");
   await page.goto("/ai-solutions/business-development");

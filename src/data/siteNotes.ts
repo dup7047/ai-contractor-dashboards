@@ -8,6 +8,6 @@ export const QUIET_SITE_NOTE =
 
 export const siteNoteSeeds: Record<ProjectId, string> = {
   "AT-001": DEFAULT_SITE_NOTE,
-  "AT-002": DEFAULT_SITE_NOTE,
-  "AT-003": DEFAULT_SITE_NOTE,
+  "AT-002": "Framing crew completed the first floor today. Plumbing is 40 percent complete. We have 14 workers on site. Window delivery has been delayed by two days.",
+  "AT-003": "Flooring prep is complete in the showroom. Paint is 85 percent complete. We have 8 workers on site. Flooring delivery arrived this morning.",
 };

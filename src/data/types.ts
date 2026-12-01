@@ -71,6 +71,8 @@ export interface GanttTask {
   end: string;
   dependsOn?: string;
   delayedDays?: number;
+  /** Row group in the Gantt; falls back to the AT-001 grouping by id. */
+  group?: string;
 }
 
 export interface PortfolioDeadline {
@@ -84,7 +86,7 @@ export interface Risk {
   id: string;
   projectId: string;
   title: string;
-  severity: "high" | "medium";
+  severity: "high" | "medium" | "low";
   evidence: string[];
   affectedTasks: string[];
   suggestedAction: string;
