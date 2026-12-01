@@ -53,6 +53,42 @@ test("p10 landing: title, websites with thumbnails, AI solutions, ROI CTA", asyn
   await expect(page.getByTestId("module-title")).toContainText("Business ROI calculator");
 });
 
+test("landing top bar links and hero tag", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Feature status" })).toHaveAttribute("href", /\/status\/?$/);
+  await expect(page.getByRole("link", { name: "AI Command Center" })).toHaveAttribute("href", /\/ai-solutions\/?$/);
+  await expect(page.getByText("Atlas Construction / Demo mode · fictional data")).toBeVisible();
+  await expect(page.getByTestId("roi-cta")).toContainText("Calculate ROI");
+});
+
+test("landing KPI lines match each module's live figures", async ({ page }) => {
+  await page.goto("/");
+  const kpi = async (k: string) => (await page.getByTestId(`solution-kpi-${k}`).innerText()).replace(/,/g, "");
+  const num = (t: string) => t.match(/\d+/g) ?? [];
+  const bd = await kpi("bd"), est = await kpi("estimation"), pm = await kpi("pm"), docs = await kpi("documents"), asst = await kpi("assistant");
+
+  await page.goto("/ai-solutions/business-development");
+  expect(num(bd)[0]).toBe((await page.getByTestId("kpi-discovered").innerText()).match(/\d+/)![0]);
+  expect(bd).toContain("28");
+
+  await page.goto("/ai-solutions/estimation");
+  const bid = (await page.getByTestId("kpi-bid").innerText()).replace(/,/g, "").match(/\d+/)![0];
+  const markup = (await page.getByTestId("kpi-markup").innerText()).match(/\d+/)![0];
+  expect(est).toContain(bid);
+  expect(est).toContain(`${markup}%`);
+
+  await page.goto("/ai-solutions/project-management");
+  expect(num(pm)[0]).toBe((await page.getByTestId("kpi-active-jobs").innerText()).match(/\d+/)![0]);
+  expect(pm).toContain("8");
+  // Document & Risk count is the seeded risk register size, shown as the PM risks KPI
+  expect(num(docs)[0]).toBe((await page.getByTestId("kpi-risks").innerText()).match(/\d+/)![0]);
+  expect(docs).toContain("3");
+
+  await page.goto("/ai-solutions/executive-assistant");
+  expect(num(asst)[0]).toBe((await page.getByTestId("kpi-leads").innerText()).match(/\d+/)![0]);
+  expect(asst).toContain("4");
+});
+
 test("ai-solutions hub: hero, tiles, story stepper", async ({ page }) => {
   await page.goto("/ai-solutions");
   const hero = page.getByTestId("hero-command-center");
