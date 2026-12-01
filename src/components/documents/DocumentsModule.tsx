@@ -186,8 +186,8 @@ export function DocumentsModule() {
       <section id="doc-analysis" className="scroll-mt-4 rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_rgba(16,24,40,.06)] sm:p-6">
         <div className="flex items-start gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#e5e7eb] bg-slate-50 text-ink"><FileIcon size={20} /></span>
-          <div>
-            <h2 className="text-lg font-bold text-ink">{title}</h2>
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold text-ink [overflow-wrap:anywhere]">{title}</h2>
             <p className="text-sm text-slate-700">Simulated document analysis</p>
           </div>
         </div>

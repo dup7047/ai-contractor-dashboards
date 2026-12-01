@@ -9,8 +9,7 @@ import { ChevronDownIcon, GanttIcon, ListIcon } from "./icons";
 import { ScheduleList } from "./ScheduleList";
 
 const RANGE_START = "2026-11-30";
-const WEEKS = 13;
-const TOTAL = WEEKS * 7;
+const BASE_WEEKS = 13;
 const NAME_W = 232;
 const WEEK_W = 62;
 
@@ -19,8 +18,8 @@ export const GROUPS = [
   { key: "f2", label: "Floor 2", ids: ["electrical", "plumbing", "drywall"] },
   { key: "f3", label: "Floor 3", ids: ["finishing", "flooring", "punch"] },
 ];
-export function groupOf(id: string) {
-  return GROUPS.find((g) => g.ids.includes(id))?.label ?? "Core & shell";
+export function groupOf(t: GanttTask) {
+  return t.group ?? GROUPS.find((g) => g.ids.includes(t.id))?.label ?? "Core & shell";
 }
 
 export function effectiveDates(t: GanttTask) {
@@ -28,11 +27,7 @@ export function effectiveDates(t: GanttTask) {
   return { start: addDays(t.start, d), end: addDays(t.end, d) };
 }
 
-function pos(iso: string) {
-  return (daysBetween(RANGE_START, iso) / TOTAL) * 100;
-}
-
-function months() {
+function months(WEEKS: number) {
   const out: { label: string; weeks: number }[] = [];
   for (let i = 0; i < WEEKS; i++) {
     const d = addDays(RANGE_START, i * 7 + 3);
@@ -49,18 +44,23 @@ export function Gantt({ projectId, selectedId, onSelect }: { projectId: ProjectI
   const [closed, setClosed] = useState<string[]>([]);
   const [tip, setTip] = useState<string | null>(null);
   const tasks = ganttTasks[projectId];
+  const lastEnd = tasks.reduce((m, t) => { const e = effectiveDates(t).end; return e > m ? e : m; }, RANGE_START);
+  const WEEKS = Math.max(BASE_WEEKS, Math.ceil((daysBetween(RANGE_START, lastEnd) + 1) / 7));
+  const pos = (iso: string) => (daysBetween(RANGE_START, iso) / (WEEKS * 7)) * 100;
+  const rangeEnd = addDays(RANGE_START, WEEKS * 7 - 1);
   const weeks = Array.from({ length: WEEKS }, (_, i) => addDays(RANGE_START, i * 7));
   const dep = tasks.find((t) => t.dependsOn);
   const depOn = dep ? tasks.find((t) => t.id === dep.dependsOn) : null;
   const today = pos(DEMO_TODAY);
   let n = 0;
-  const groups = GROUPS.map((g) => ({ ...g, tasks: tasks.filter((t) => g.ids.includes(t.id)) })).filter((g) => g.tasks.length);
+  const labels = Array.from(new Set(tasks.map(groupOf)));
+  const groups = labels.map((label) => ({ key: label, label, tasks: tasks.filter((t) => groupOf(t) === label) }));
   const trackW = WEEKS * WEEK_W;
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-3">
-        <p className="text-xs text-muted">Weeks from Nov 30, 2026 to Feb 28, 2027. Today marker: {formatDate(DEMO_TODAY)}.</p>
+        <p className="text-xs text-muted">Weeks from {formatDate(RANGE_START, "long")} to {formatDate(rangeEnd, "long")}. Today marker: {formatDate(DEMO_TODAY)}.</p>
         <button
           type="button"
           data-testid="gantt-list-toggle"
@@ -91,7 +91,7 @@ export function Gantt({ projectId, selectedId, onSelect }: { projectId: ProjectI
               <div className="relative" style={{ width: trackW }}>
                 <span className="absolute top-full z-[3] rounded-br rounded-bl bg-orange-800 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white" style={{ left: `${today}%` }}>Today</span>
                 <div className="flex">
-                  {months().map((m) => (
+                  {months(WEEKS).map((m) => (
                     <div key={m.label} className="border-l border-[#e5e7eb] px-2 py-1 font-semibold text-slate-700" style={{ width: m.weeks * WEEK_W }}>
                       {m.label}
                     </div>

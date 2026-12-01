@@ -41,8 +41,8 @@ export function ProjectSelector() {
           aria-describedby={scoped ? undefined : "project-selector-note"}
           className="ps-trigger"
         >
-          <Select.Value className="block min-w-0 flex-1">
-            <span className="flex min-w-0 items-center gap-2.5">
+          <Select.Value className="block min-w-0 flex-1 overflow-hidden">
+            <span className="flex min-w-0 items-center gap-2.5 overflow-hidden">
               <span aria-hidden="true" className={dotClass(active.risk)} />
               <span data-testid="active-project-label" className="truncate"><span className="max-sm:hidden">Project </span>{active.id} · {active.name}</span>
             </span>
@@ -54,17 +54,19 @@ export function ProjectSelector() {
             <Select.Viewport className="ps-viewport">
               {options.map((p) => (
                 <Select.Item key={p.id} value={p.id} className="ps-item" data-testid={`project-option-${p.id}`}>
-                  <span className="ps-item-top">
-                    <span aria-hidden="true" className={dotClass(p.risk)} />
-                    <Select.ItemText>{p.name}</Select.ItemText>
-                    <span className="ps-item-id">{p.id}</span>
-                  </span>
-                  <span className="ps-item-meta">
-                    <span>{p.sqft.toLocaleString("en-US")} sf</span>
-                    <span>{p.percentComplete}% complete</span>
-                    <span>{p.phase}</span>
-                    <span>{RISK_TEXT[p.risk]}</span>
-                  </span>
+                  <Select.ItemText>
+                    <span className="ps-item-top">
+                      <span aria-hidden="true" className={dotClass(p.risk)} />
+                      <span>{p.name}</span>
+                      <span className="ps-item-id">{p.id}</span>
+                    </span>
+                    <span className="ps-item-meta">
+                      <span>{p.sqft.toLocaleString("en-US")} sf</span>
+                      <span>{p.percentComplete}% complete</span>
+                      <span>{p.phase}</span>
+                      <span>{RISK_TEXT[p.risk]}</span>
+                    </span>
+                  </Select.ItemText>
                 </Select.Item>
               ))}
             </Select.Viewport>

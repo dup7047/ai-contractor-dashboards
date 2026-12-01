@@ -98,7 +98,7 @@ export function ScheduleApp() {
 
         {/* detail panel */}
         <aside aria-label="Task detail" className="border-t border-[#e5e7eb] bg-white p-4 lg:border-l lg:border-t-0">
-          <p className="text-[11px] text-slate-600">{proj?.name} › {groupOf(task.id)} › {task.name}</p>
+          <p className="text-[11px] text-slate-600">{proj?.name} › {groupOf(task)} › {task.name}</p>
           <div className="mt-1 flex items-start justify-between gap-2">
             <h3 className="text-base font-bold leading-snug text-slate-900">{task.name}</h3>
             <span className="shrink-0 rounded bg-teal-100 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-teal-900">{formatDate(end, "monthDay")}</span>

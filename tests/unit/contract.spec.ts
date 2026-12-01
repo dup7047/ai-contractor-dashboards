@@ -71,3 +71,17 @@ test("Q&A finds clauses by text, so it also works on differently numbered upload
   expect(a.text).toContain("$900");
   expect(a.citations.map((c) => c.clauseId)).toEqual(["1.1"]);
 });
+
+test("AT-002 and AT-003 agreements drive distinct KPI findings", async () => {
+  const { agreementsByProject } = await import("../../src/data/agreement");
+  const f = (id: "AT-002" | "AT-003") => extractFindings(parseAgreement(agreementsByProject[id].text).clauses);
+  const v = (list: ReturnType<typeof f>, id: string) => list.find((x) => x.id === id)?.value;
+  const a = f("AT-002");
+  expect(v(a, "F-COMPLETION")).toContain("150 days");
+  expect(v(a, "F-LD")).toBe("$1,500/day");
+  expect(v(a, "F-CHANGE")).toBe("7 business days");
+  const c = f("AT-003");
+  expect(v(c, "F-COMPLETION")).toContain("90 days");
+  expect(v(c, "F-LD")).toBe("$1,000/day");
+  expect(v(c, "F-CHANGE")).toBe("3 business days");
+});

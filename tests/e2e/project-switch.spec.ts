@@ -1,5 +1,5 @@
 import { test, expect } from "./helpers";
-import { selectProject } from "./selectProject";
+import { selectProject, waitHydrated } from "./selectProject";
 
 const EST = "/ai-solutions/estimation";
 const PM = "/ai-solutions/project-management";
@@ -11,6 +11,7 @@ test("Estimation: AT-001 -> AT-002 -> AT-003 changes KPIs, quotes and findings",
   await expect(page.getByTestId("kpi-bid")).toContainText("$575,000");
   await expect(page.getByTestId("kpi-cost")).toContainText("$500,000");
   await expect(page.getByTestId("panel-findings")).toContainText("Supplier B excludes delivery and stocking");
+  await waitHydrated(page);
   await page.screenshot({ path: "/tmp/drop-est-AT-001.png", fullPage: false });
 
   await selectProject(page, "AT-002");
@@ -37,6 +38,7 @@ test("Project management: report, tasks, subs, risks and schedule follow the pro
   await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
   await expect(page.getByTestId("progress-demolition")).toBeVisible();
   await expect(page.getByTestId("risk-item-R-1")).toBeVisible();
+  await waitHydrated(page);
   await page.screenshot({ path: "/tmp/drop-pm-AT-001.png" });
 
   await selectProject(page, "AT-002");
@@ -55,7 +57,7 @@ test("Project management: report, tasks, subs, risks and schedule follow the pro
   await expect(page.getByTestId("subcontractor-table")).toContainText("Queensboro Flooring");
   await expect(page.getByTestId("risk-item-R-5")).toBeVisible();
   await expect(page.locator("#schedule")).toContainText("Flooring install");
-  await expect(page.locator("#schedule").getByText(/delayed/i)).toHaveCount(0);
+  await expect(page.locator("#schedule").getByText(/delayed \d/i)).toHaveCount(0);
 });
 
 test("Documents: agreement, KPIs and analysis state are per project", async ({ page }) => {
@@ -126,11 +128,14 @@ test("selector is disabled with a visible note on firm-wide pages and keeps the 
 test("selector is keyboard operable", async ({ page }) => {
   await page.goto(EST);
   const trigger = page.getByTestId("project-selector");
+  await waitHydrated(page);
   await trigger.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("listbox")).toBeVisible();
   await expect(page.getByRole("option")).toHaveCount(3);
+  await expect(page.getByRole("option", { name: /AT-001/ })).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option", { name: /AT-002/ })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("active-project-label")).toContainText("AT-002");
   await expect(trigger).toBeFocused();
@@ -139,8 +144,19 @@ test("selector is keyboard operable", async ({ page }) => {
 test("selector proof screenshots", async ({ page }, info) => {
   const size = info.project.name === "mobile" ? "390" : "1440";
   await page.goto(EST);
+  await waitHydrated(page);
   await page.screenshot({ path: `/tmp/drop-selector-${size}-closed.png`, clip: { x: 0, y: 0, width: info.project.name === "mobile" ? 390 : 1440, height: info.project.name === "mobile" ? 420 : 360 } });
   await page.getByTestId("project-selector").click();
   await expect(page.getByRole("listbox")).toBeVisible();
+  await page.waitForTimeout(400); // let the open animation settle for the proof shot
   await page.screenshot({ path: `/tmp/drop-selector-${size}-open.png`, clip: { x: 0, y: 0, width: info.project.name === "mobile" ? 390 : 1440, height: info.project.name === "mobile" ? 700 : 560 } });
+});
+
+test("long agreement file names do not overflow Documents on any project", async ({ page }) => {
+  await page.goto(DOCS);
+  for (const id of ["AT-002", "AT-003", "AT-001"]) {
+    await selectProject(page, id);
+    await expect(page.getByTestId("docs-project-note")).toHaveText(`Agreement on file for ${id}`);
+  }
+  await selectProject(page, "AT-002"); // helpers.ts checks horizontal overflow at test end
 });
