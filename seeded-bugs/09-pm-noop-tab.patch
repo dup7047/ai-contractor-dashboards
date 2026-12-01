@@ -1,0 +1,11 @@
+diff --git a/src/components/projects/ScheduleApp.tsx b/src/components/projects/ScheduleApp.tsx
+--- a/src/components/projects/ScheduleApp.tsx
++++ b/src/components/projects/ScheduleApp.tsx
+@@ -16,6 +16,7 @@
+   { id: "daily-report", label: "Daily report", href: "#daily-report", Icon: FileTextIcon },
+   { id: "reports", label: "AI alerts", href: "#alerts", Icon: BarChartIcon },
+   { id: "settings", label: "Task queue", href: "#task-queue", Icon: SettingsIcon },
++  { id: "overview", label: "Overview", href: "#overview", Icon: BarChartIcon },
+ ];
+
+ const TABS = [

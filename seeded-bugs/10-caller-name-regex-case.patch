@@ -1,0 +1,12 @@
+diff --git a/src/lib/receptionist.ts b/src/lib/receptionist.ts
+--- a/src/lib/receptionist.ts
++++ b/src/lib/receptionist.ts
+@@ -56,7 +56,7 @@
+   let role = UNKNOWN;
+   const t = input.trim().replace(/[.!]+$/, "");
+   const parts = t.split(/\s*,\s*|\s+[-–]\s+|\s+from\s+|\s+and I(?:'m| am)\s+/);
+-  const intro = t.match(/\b(?:i'?m|i am|this is|my name is|name'?s|it'?s)\s+([a-z][a-z'.-]*(?:\s+[a-z][a-z'.-]*)?)/i);
++  const intro = t.match(/\b(?:i'?m|i am|this is|my name is|name'?s|it'?s)\s+([a-z][a-z'.-]*(?:\s+[a-z][a-z'.-]*)?)/);
+   const STOP = new Set(["a", "an", "the", "and", "from", "with", "at", "in", "of", "for", "looking", "calling", "the", "i", "owner", "manager", "property", "interested", "hoping", "trying", "wondering", "here", "just", "new", "not", "so", "on"]);
+   if (intro) {
+     const w = intro[1].split(/\s+/);

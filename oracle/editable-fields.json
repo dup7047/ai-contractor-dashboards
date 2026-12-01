@@ -1,0 +1,508 @@
+{
+  "version": 1,
+  "fields": [
+    {
+      "testid": "project-selector",
+      "route": "/ai-solutions",
+      "kind": "select",
+      "dependents": [
+        "active-project-label"
+      ],
+      "name": "Active project: Midtown office renovation (AT-001)"
+    },
+    {
+      "testid": "project-selector",
+      "route": "/ai-solutions/business-development",
+      "kind": "select",
+      "dependents": [
+        "active-project-label"
+      ],
+      "name": "Active project: Midtown office renovation (AT-001)"
+    },
+    {
+      "testid": "bd-query-input",
+      "route": "/ai-solutions/business-development",
+      "kind": "text",
+      "dependents": [],
+      "name": "Describe the opportunities you want"
+    },
+    {
+      "testid": "bd-filter-type",
+      "route": "/ai-solutions/business-development",
+      "kind": "select",
+      "dependents": [
+        "bd-results-count"
+      ],
+      "name": "Type"
+    },
+    {
+      "testid": "bd-filter-location",
+      "route": "/ai-solutions/business-development",
+      "kind": "select",
+      "dependents": [],
+      "name": "Location"
+    },
+    {
+      "testid": "bd-filter-min",
+      "route": "/ai-solutions/business-development",
+      "kind": "number",
+      "dependents": [],
+      "name": "Min value ($)"
+    },
+    {
+      "testid": "bd-filter-max",
+      "route": "/ai-solutions/business-development",
+      "kind": "number",
+      "dependents": [],
+      "name": "Max value ($)"
+    },
+    {
+      "testid": "project-selector",
+      "route": "/ai-solutions/estimation",
+      "kind": "select",
+      "dependents": [
+        "active-project-label"
+      ],
+      "name": "Active project: Midtown office renovation (AT-001)"
+    },
+    {
+      "testid": "est-summary-materials-input",
+      "route": "/ai-solutions/estimation",
+      "kind": "text",
+      "dependents": [],
+      "name": "Materials cost"
+    },
+    {
+      "testid": "est-summary-labor-input",
+      "route": "/ai-solutions/estimation",
+      "kind": "text",
+      "dependents": [],
+      "name": "Labor cost"
+    },
+    {
+      "testid": "est-summary-subcontractors-input",
+      "route": "/ai-solutions/estimation",
+      "kind": "text",
+      "dependents": [],
+      "name": "Subcontractors cost"
+    },
+    {
+      "testid": "est-summary-other-input",
+      "route": "/ai-solutions/estimation",
+      "kind": "text",
+      "dependents": [],
+      "name": "Other cost"
+    },
+    {
+      "testid": "est-summary-markup-input",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [],
+      "name": "Markup percent"
+    },
+    {
+      "testid": "est-project-type",
+      "route": "/ai-solutions/estimation",
+      "kind": "select",
+      "dependents": [],
+      "name": "Project type"
+    },
+    {
+      "testid": "est-sqft",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [
+        "kpi-bid",
+        "est-bid",
+        "est-profit",
+        "est-total-cost"
+      ],
+      "name": "Square footage"
+    },
+    {
+      "testid": "est-finish-standard",
+      "route": "/ai-solutions/estimation",
+      "kind": "checkbox",
+      "dependents": [
+        "kpi-bid",
+        "est-bid"
+      ],
+      "name": "Standard"
+    },
+    {
+      "testid": "est-finish-premium",
+      "route": "/ai-solutions/estimation",
+      "kind": "checkbox",
+      "dependents": [
+        "kpi-bid",
+        "est-bid"
+      ],
+      "name": "Premium"
+    },
+    {
+      "testid": "est-finish-luxury",
+      "route": "/ai-solutions/estimation",
+      "kind": "checkbox",
+      "dependents": [
+        "kpi-bid",
+        "est-bid"
+      ],
+      "name": "Luxury"
+    },
+    {
+      "testid": "est-markup",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [
+        "kpi-bid",
+        "est-bid",
+        "est-profit",
+        "kpi-markup"
+      ],
+      "name": "Profit markup"
+    },
+    {
+      "testid": "est-markup-slider",
+      "route": "/ai-solutions/estimation",
+      "kind": "slider",
+      "dependents": [
+        "kpi-bid",
+        "est-bid",
+        "est-markup"
+      ],
+      "name": "Profit markup slider"
+    },
+    {
+      "testid": "est-line-materials",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [],
+      "name": "Materials amount in dollars"
+    },
+    {
+      "testid": "est-line-labor",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [],
+      "name": "Labor amount in dollars"
+    },
+    {
+      "testid": "est-line-subcontractors",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [],
+      "name": "Subcontractors amount in dollars"
+    },
+    {
+      "testid": "est-line-other",
+      "route": "/ai-solutions/estimation",
+      "kind": "number",
+      "dependents": [],
+      "name": "Other amount in dollars"
+    },
+    {
+      "testid": "css=#scope-text",
+      "route": "/ai-solutions/estimation",
+      "kind": "text",
+      "dependents": [],
+      "name": "Scope of work text"
+    },
+    {
+      "testid": "project-selector",
+      "route": "/ai-solutions/project-management",
+      "kind": "select",
+      "dependents": [
+        "active-project-label"
+      ],
+      "name": "Active project: Midtown office renovation (AT-001)"
+    },
+    {
+      "testid": "pm-progress-input-demolition",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-demolition",
+        "pm-progress-overall"
+      ],
+      "name": "Demolition percent complete"
+    },
+    {
+      "testid": "pm-progress-input-electrical",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-electrical",
+        "pm-progress-overall"
+      ],
+      "name": "Electrical percent complete"
+    },
+    {
+      "testid": "pm-progress-input-plumbing",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-plumbing",
+        "pm-progress-overall"
+      ],
+      "name": "Plumbing percent complete"
+    },
+    {
+      "testid": "pm-progress-input-drywall",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-drywall",
+        "pm-progress-overall"
+      ],
+      "name": "Drywall percent complete"
+    },
+    {
+      "testid": "pm-progress-input-hvac",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-hvac",
+        "pm-progress-overall"
+      ],
+      "name": "HVAC ductwork percent complete"
+    },
+    {
+      "testid": "pm-progress-input-finishing",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-finishing",
+        "pm-progress-overall"
+      ],
+      "name": "Interior finishing percent complete"
+    },
+    {
+      "testid": "pm-progress-input-flooring",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-flooring",
+        "pm-progress-overall"
+      ],
+      "name": "Flooring percent complete"
+    },
+    {
+      "testid": "pm-progress-input-punch",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-punch",
+        "pm-progress-overall"
+      ],
+      "name": "Punch list percent complete"
+    },
+    {
+      "testid": "pm-progress-input-framing",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-framing",
+        "pm-progress-overall"
+      ],
+      "name": "Framing percent complete"
+    },
+    {
+      "testid": "pm-progress-input-windows",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-windows",
+        "pm-progress-overall"
+      ],
+      "name": "Windows and doors percent complete"
+    },
+    {
+      "testid": "pm-progress-input-insulation",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-insulation",
+        "pm-progress-overall"
+      ],
+      "name": "Insulation percent complete"
+    },
+    {
+      "testid": "pm-progress-input-millwork",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-millwork",
+        "pm-progress-overall"
+      ],
+      "name": "Millwork percent complete"
+    },
+    {
+      "testid": "pm-progress-input-ceiling",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-ceiling",
+        "pm-progress-overall"
+      ],
+      "name": "Ceiling percent complete"
+    },
+    {
+      "testid": "pm-progress-input-paint",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-paint",
+        "pm-progress-overall"
+      ],
+      "name": "Paint percent complete"
+    },
+    {
+      "testid": "pm-progress-input-fixtures",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-fixtures",
+        "pm-progress-overall"
+      ],
+      "name": "Fixtures percent complete"
+    },
+    {
+      "testid": "pm-progress-input-signage",
+      "route": "/ai-solutions/project-management",
+      "kind": "number",
+      "dependents": [
+        "progress-signage",
+        "pm-progress-overall"
+      ],
+      "name": "Signage percent complete"
+    },
+    {
+      "testid": "site-note-input",
+      "route": "/ai-solutions/project-management",
+      "kind": "text",
+      "dependents": [
+        "site-note-input"
+      ],
+      "name": "Example of a transcribed site supervisor update"
+    },
+    {
+      "testid": "pm-project-select",
+      "route": "/ai-solutions/project-management",
+      "kind": "select",
+      "dependents": [],
+      "name": "Project"
+    },
+    {
+      "testid": "css=[data-testid=site-camera] input[type=range]",
+      "route": "/ai-solutions/project-management",
+      "kind": "slider",
+      "dependents": [],
+      "name": "Camera replay position"
+    },
+    {
+      "testid": "followup-assignee",
+      "route": "/ai-solutions/project-management",
+      "kind": "select",
+      "dependents": [],
+      "name": "Assignee"
+    },
+    {
+      "testid": "project-selector",
+      "route": "/ai-solutions/document-intelligence",
+      "kind": "select",
+      "dependents": [
+        "active-project-label"
+      ],
+      "name": "Active project: Midtown office renovation (AT-001)"
+    },
+    {
+      "testid": "qa-input",
+      "route": "/ai-solutions/document-intelligence",
+      "kind": "text",
+      "dependents": [],
+      "name": "Ask about the agreement"
+    },
+    {
+      "testid": "notice-days-input",
+      "route": "/ai-solutions/document-intelligence",
+      "kind": "number",
+      "dependents": [
+        "notice-days-label"
+      ],
+      "name": "What if notice were N days"
+    },
+    {
+      "testid": "project-selector",
+      "route": "/ai-solutions/executive-assistant",
+      "kind": "select",
+      "dependents": [
+        "active-project-label",
+        "briefing-project"
+      ],
+      "name": "Active project: Midtown office renovation (AT-001)"
+    },
+    {
+      "testid": "call-input",
+      "route": "/ai-solutions/executive-assistant",
+      "kind": "text",
+      "dependents": [],
+      "name": "Or type the caller's reply"
+    },
+    {
+      "testid": "roi-staff-slider",
+      "route": "/roi-calculator",
+      "kind": "slider",
+      "dependents": [],
+      "name": "Staff using AI slider"
+    },
+    {
+      "testid": "roi-staff",
+      "route": "/roi-calculator",
+      "kind": "number",
+      "dependents": [],
+      "name": "Staff using AI"
+    },
+    {
+      "testid": "roi-hours-slider",
+      "route": "/roi-calculator",
+      "kind": "slider",
+      "dependents": [],
+      "name": "Hours saved per person per week slider"
+    },
+    {
+      "testid": "roi-hours",
+      "route": "/roi-calculator",
+      "kind": "number",
+      "dependents": [],
+      "name": "Hours saved per person per week"
+    },
+    {
+      "testid": "roi-rate-slider",
+      "route": "/roi-calculator",
+      "kind": "slider",
+      "dependents": [],
+      "name": "Hourly labor cost slider"
+    },
+    {
+      "testid": "roi-rate",
+      "route": "/roi-calculator",
+      "kind": "number",
+      "dependents": [],
+      "name": "Hourly labor cost ($)"
+    },
+    {
+      "testid": "roi-fee-slider",
+      "route": "/roi-calculator",
+      "kind": "slider",
+      "dependents": [],
+      "name": "Monthly fee slider"
+    },
+    {
+      "testid": "roi-fee",
+      "route": "/roi-calculator",
+      "kind": "number",
+      "dependents": [],
+      "name": "Monthly fee ($)"
+    }
+  ]
+}

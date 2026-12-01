@@ -4,7 +4,8 @@ const baseURL = process.env.PW_BASE_URL ?? "http://localhost:3100";
 const isStatic = process.env.PW_STATIC === "1";
 
 export default defineConfig({
-  testDir: "tests/e2e",
+  testDir: "tests",
+  testIgnore: ["unit/**", "visual/**"],
   workers: 4,
   timeout: 60_000,
   expect: { timeout: 7_000 },

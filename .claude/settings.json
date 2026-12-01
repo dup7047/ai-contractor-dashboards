@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Glob", "Grep", "Edit", "Write",
+      "Bash(npx tsc --noEmit:*)", "Bash(npx eslint:*)", "Bash(npx playwright test:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(ls:*)", "Bash(curl -fsS http://127.0.0.1:*)"
+    ],
+    "deny": [
+      "Edit(tests/acceptance/**)", "Edit(tests/sweep/**)", "Edit(oracle/**)", "Edit(scripts/**)",
+      "Edit(.claude/**)", "Edit(.github/**)", "Edit(playwright.config.ts)", "Edit(package.json)",
+      "Edit(.env*)", "Read(.env*)",
+      "Bash(git push:*)", "Bash(git merge:*)", "Bash(git rebase:*)", "Bash(git reset:*)",
+      "Bash(git checkout:*)", "Bash(git worktree:*)", "Bash(git commit --no-verify:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/stop-gate.sh\"", "timeout": 600 } ] }
+    ]
+  }
+}

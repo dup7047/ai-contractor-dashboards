@@ -1,0 +1,12 @@
+diff --git a/src/components/estimation/EstimationModule.tsx b/src/components/estimation/EstimationModule.tsx
+--- a/src/components/estimation/EstimationModule.tsx
++++ b/src/components/estimation/EstimationModule.tsx
+@@ -149,7 +149,7 @@
+           </div>
+         </Panel>
+       </div>
+-      <PrimaryAction onClick={() => patch({ proposal: e.proposal === "approved" ? "approved" : "draft" })}>Generate proposal</PrimaryAction>
++      <PrimaryAction onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" })}>Generate proposal</PrimaryAction>
+       <MarginCallout markupPct={e.markupPct} margin={est.margin} />
+       {e.proposal === "none" ? (
+         <p data-testid="proposal-empty" className="rounded-xl border border-dashed border-border bg-card px-4 py-3 text-sm text-muted">Use “Generate proposal” to draft a proposal from the figures above.</p>

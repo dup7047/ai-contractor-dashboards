@@ -1,0 +1,16 @@
+diff --git a/src/state/reducer.ts b/src/state/reducer.ts
+--- a/src/state/reducer.ts
++++ b/src/state/reducer.ts
+@@ -15,8 +15,10 @@
+
+ export function reducer(state: DemoState, action: Action): DemoState {
+   switch (action.type) {
+-    case "RESET":
+-      return seedState();
++    case "RESET": {
++      const s = seedState();
++      return { ...s, global: { ...s.global, bd: state.global.bd } };
++    }
+     case "HYDRATE":
+       return action.state;
+     case "SET_ACTIVE_PROJECT":

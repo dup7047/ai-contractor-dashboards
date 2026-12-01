@@ -1,0 +1,12 @@
+diff --git a/src/state/selectors.ts b/src/state/selectors.ts
+--- a/src/state/selectors.ts
++++ b/src/state/selectors.ts
+@@ -96,7 +96,7 @@
+   const own = risksForProject(s.activeProjectId).filter((r) => r.projectId === s.activeProjectId).length;
+   return {
+     bd: bdHubKpi(s),
+-    estimation: `${formatCurrency(estimateFor(s, s.activeProjectId).bid)} draft bid`,
++    estimation: `${formatCurrency(computeEstimate(5000, "standard", 15, {}).bid)} draft bid`,
+     pm: `${projects.length} in portfolio · ${p.id} ${overallProgress(s, p.id)}% complete`,
+     documents: `${risks.length} open risks across ${projects.length} projects · ${own} on ${p.id}`,
+     assistant: `${newLeadCount(s)} new customer leads for ${p.id}`,

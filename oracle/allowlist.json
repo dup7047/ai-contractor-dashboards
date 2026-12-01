@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "website-card-01",
+      "route": "/",
+      "reason": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "website-card-02",
+      "route": "/",
+      "reason": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "website-card-03",
+      "route": "/",
+      "reason": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "website-card-04",
+      "route": "/",
+      "reason": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "website-card-05",
+      "route": "/",
+      "reason": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href^=\"https://unsplash.com\"]",
+      "route": "/",
+      "reason": "Opens photo credit in a new tab; in-page DOM and demoStore unchanged by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/ai-solutions",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "project-option-AT-001",
+      "route": "/ai-solutions",
+      "reason": "[requires:project-selector open] Selecting the already-active project closes the listbox only; no demoStore change at seed",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/ai-solutions/business-development",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "nav-link-opportunities",
+      "route": "/ai-solutions/business-development",
+      "reason": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+      "when": "seed state"
+    },
+    {
+      "testid": "project-option-AT-001",
+      "route": "/ai-solutions/business-development",
+      "reason": "[requires:project-selector open] Already active at seed: closes listbox only",
+      "when": "seed state"
+    },
+    {
+      "testid": "crm-tab-pipeline",
+      "route": "/ai-solutions/business-development",
+      "reason": "Default active tab (aria-current=page) at seed: no change; from another tab restores crm-panel-title 'Opportunity Pipeline' and the kanban board",
+      "when": "seed state"
+    },
+    {
+      "testid": "bd-filter-clear",
+      "route": "/ai-solutions/business-development",
+      "reason": "Filters and query reset to empty; at seed filters are already empty so nothing visible changes",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=[data-testid=\"opp-kcard-OPP-001\"] button",
+      "route": "/ai-solutions/business-development",
+      "reason": "Selected at seed (aria-pressed=true): no change; otherwise reselects OPP-001",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=#bd-tab-insights",
+      "route": "/ai-solutions/business-development",
+      "reason": "Selected at seed (aria-selected=true): no change; from activity shows #bd-tabpanel-insights with bd-qualified-worth",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=[data-testid=\"opp-row-OPP-001\"] button",
+      "route": "/ai-solutions/business-development",
+      "reason": "[viewport:1440] Selected at seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=[data-testid=\"opp-card-OPP-001\"] button",
+      "route": "/ai-solutions/business-development",
+      "reason": "[viewport:390] Selected at seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/ai-solutions/estimation",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "nav-link-estimation",
+      "route": "/ai-solutions/estimation",
+      "reason": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+      "when": "seed state"
+    },
+    {
+      "testid": "project-option-AT-001",
+      "route": "/ai-solutions/estimation",
+      "reason": "[requires:project-selector open] Already active at seed: closes listbox only",
+      "when": "seed state"
+    },
+    {
+      "testid": "proposal-download",
+      "route": "/ai-solutions/estimation",
+      "reason": "[requires:primary-action Generate proposal] Triggers download atlas-AT-001-proposal-draft.txt; no DOM/demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "est-finish-standard",
+      "route": "/ai-solutions/estimation",
+      "reason": "Checked at seed: no change; otherwise finish=standard and all lines/kpi-cost/kpi-bid recalculate",
+      "when": "seed state"
+    },
+    {
+      "testid": "scope-extract",
+      "route": "/ai-solutions/estimation",
+      "reason": "Disabled while #scope-text is blank (seed). With text: scope-extracted renders (5,000 sq. ft., Commercial office renovation, Standard) and scope-apply appears",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/ai-solutions/project-management",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "nav-link-projects",
+      "route": "/ai-solutions/project-management",
+      "reason": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+      "when": "seed state"
+    },
+    {
+      "testid": "project-option-AT-001",
+      "route": "/ai-solutions/project-management",
+      "reason": "[requires:project-selector open] Already active at seed: closes listbox only",
+      "when": "seed state"
+    },
+    {
+      "testid": "pm-progress-inc-demolition",
+      "route": "/ai-solutions/project-management",
+      "reason": "Disabled at 100 (seed): no change; below 100 adds 5",
+      "when": "seed state"
+    },
+    {
+      "testid": "pm-progress-dec-drywall",
+      "route": "/ai-solutions/project-management",
+      "reason": "Disabled at 0 (seed): no change; above 0 subtracts 5",
+      "when": "seed state"
+    },
+    {
+      "testid": "pm-progress-dec-finishing",
+      "route": "/ai-solutions/project-management",
+      "reason": "Disabled at 0 (seed): no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "pm-progress-dec-flooring",
+      "route": "/ai-solutions/project-management",
+      "reason": "Disabled at 0 (seed on AT-001): no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "pm-progress-dec-punch",
+      "route": "/ai-solutions/project-management",
+      "reason": "Disabled at 0 (seed): no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "site-note-sample-default",
+      "route": "/ai-solutions/project-management",
+      "reason": "Sets site-note-input to the default supervisor note; on AT-001 seed it is already that text, so no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "report-download",
+      "route": "/ai-solutions/project-management",
+      "reason": "[requires:primary-action Generate daily report] Triggers download atlas-AT-001-daily-report-2026-12-01.txt; no DOM change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "report-print",
+      "route": "/ai-solutions/project-management",
+      "reason": "[requires:primary-action Generate daily report] Calls window.print(); no DOM change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "pm-nav-schedule",
+      "route": "/ai-solutions/project-management",
+      "reason": "Current at seed (aria-current=page); click only re-scrolls to #schedule",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=4",
+      "route": "/ai-solutions/project-management",
+      "reason": "Selected at seed (drywall): no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "gantt-bar-drywall",
+      "route": "/ai-solutions/project-management",
+      "reason": "Selected at seed: click only shows tooltip",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=#pm-tab-am",
+      "route": "/ai-solutions/project-management",
+      "reason": "Selected at seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "nav-link-documents",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+      "when": "seed state"
+    },
+    {
+      "testid": "project-option-AT-001",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "[requires:project-selector open] Already active at seed: closes listbox only",
+      "when": "seed state"
+    },
+    {
+      "testid": "doc-open-sample",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "Source is already sample at seed (aria-pressed=true): no-op by design; after an upload restores the sample",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=button[aria-label=\"Download Construction_Agreement.txt\"]",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "Triggers blob download of the sample agreement; no DOM/demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "doc-tab-doc-pane",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "Active at seed (aria-current=true): click only re-scrolls #doc-pane",
+      "when": "seed state"
+    },
+    {
+      "testid": "qa-submit",
+      "route": "/ai-solutions/document-intelligence",
+      "reason": "Empty input at seed is ignored by design; with a question: docs.qa appended, qa-answer and qa-citation render, qa-input cleared",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "nav-link-assistant",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+      "when": "seed state"
+    },
+    {
+      "testid": "project-option-AT-001",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "[requires:project-selector open] Already active at seed: closes listbox only",
+      "when": "seed state"
+    },
+    {
+      "testid": "ea-nav-calls",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Default view at seed (aria-current=page): no change; from another view restores call-card and booking-card",
+      "when": "seed state"
+    },
+    {
+      "testid": "call-mute",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled before a call (seed). During a call: aria-pressed=true; call-status-line 'Microphone muted (simulated)'",
+      "when": "seed state"
+    },
+    {
+      "testid": "call-keypad-btn",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled before a call (seed). During a call: aria-pressed=true; call-keypad renders",
+      "when": "seed state"
+    },
+    {
+      "testid": "call-hold",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled before a call (seed). During a call: aria-pressed=true; call-status-line 'Caller on hold (simulated)'",
+      "when": "seed state"
+    },
+    {
+      "testid": "call-end",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled before a call (seed). During a call: call=null; booking-status 'Call ended before completion. No lead created (mock).'; call-panel removed",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=[role=group][aria-label=\"Choose a day\"] button >> nth=0",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Selected at seed (aria-pressed=true): no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "slot-S2",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled (Busy) on AT-001 seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "slot-S7",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled (Busy) on AT-001 seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "slot-S12",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled (Busy) on AT-001 seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "slot-S14",
+      "route": "/ai-solutions/executive-assistant",
+      "reason": "Disabled (Busy) on AT-001 seed: no change",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/roi-calculator",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    },
+    {
+      "testid": "css=a[href=\"#main\"]",
+      "route": "/status",
+      "reason": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+      "when": "seed state"
+    }
+  ]
+}

@@ -1,0 +1,4422 @@
+{
+  "version": 1,
+  "viewports": [
+    1440,
+    390
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=nav[aria-label=\"Showcase\"] a",
+          "role": "link",
+          "name": "AI Command Center",
+          "expectedChange": "Navigates to /ai-solutions; hero-command-center renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "website-card-01",
+          "role": "link",
+          "name": "Personal Portfolio (opens in new tab)",
+          "expectedChange": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "website-card-02",
+          "role": "link",
+          "name": "Commercial Contractor (opens in new tab)",
+          "expectedChange": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "website-card-03",
+          "role": "link",
+          "name": "Luxury Residential (opens in new tab)",
+          "expectedChange": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "website-card-04",
+          "role": "link",
+          "name": "AI-Powered Contractor (opens in new tab)",
+          "expectedChange": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "website-card-05",
+          "role": "link",
+          "name": "Construction Client Portal (opens in new tab)",
+          "expectedChange": "Opens external demo site in a new tab (target=_blank); in-page DOM and demoStore unchanged by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "ai-solution-card-01",
+          "role": "link",
+          "name": "AI SOLUTION 01 Business Development",
+          "expectedChange": "Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "ai-solution-card-02",
+          "role": "link",
+          "name": "AI SOLUTION 02 Estimation & Procurement",
+          "expectedChange": "Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "ai-solution-card-03",
+          "role": "link",
+          "name": "AI SOLUTION 03 Project Management",
+          "expectedChange": "Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "ai-solution-card-04",
+          "role": "link",
+          "name": "AI SOLUTION 04 Document & Risk",
+          "expectedChange": "Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "ai-solution-card-05",
+          "role": "link",
+          "name": "AI SOLUTION 05 Executive Assistant",
+          "expectedChange": "Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-cta",
+          "role": "link",
+          "name": "Business ROI Calculator Calculate ROI",
+          "expectedChange": "Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=a[href^=\"https://unsplash.com\"]",
+          "role": "link",
+          "name": "Unsplash (opens in new tab)",
+          "expectedChange": "Opens photo credit in a new tab; in-page DOM and demoStore unchanged by design",
+          "allowlisted": true
+        }
+      ]
+    },
+    {
+      "path": "/ai-solutions",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=showcase-top-bar] > a:not([data-testid])",
+          "role": "link",
+          "name": "Showcase home (brand link)",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-selector",
+          "role": "combobox",
+          "name": "Active project: Midtown office renovation (AT-001)",
+          "expectedChange": "Opens listbox; aria-expanded=true; project-option-AT-001..AT-003 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-001",
+          "role": "menuitem",
+          "name": "Midtown office renovation AT-001",
+          "expectedChange": "[requires:project-selector open] Selecting the already-active project closes the listbox only; no demoStore change at seed",
+          "allowlisted": true
+        },
+        {
+          "testid": "project-option-AT-002",
+          "role": "menuitem",
+          "name": "Brooklyn brownstone renovation AT-002",
+          "expectedChange": "[requires:project-selector open] demoStore activeProjectId=AT-002 (acd:v1:active-project); active-project-label, hub-active-project, launch-metric-bd, launch-metric-estimation, launch-metric-pm, launch-metric-documents, launch-metric-assistant update",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-003",
+          "role": "menuitem",
+          "name": "Long Island City showroom refresh AT-003",
+          "expectedChange": "[requires:project-selector open] demoStore activeProjectId=AT-003; active-project-label, hub-active-project, launch-metric-bd, launch-metric-estimation, launch-metric-pm, launch-metric-documents, launch-metric-assistant update",
+          "allowlisted": false
+        },
+        {
+          "testid": "reset-demo",
+          "role": "button",
+          "name": "Reset demo",
+          "expectedChange": "reset-status/reset-toast shows 'Demo reset to initial state'; demoStore back to seed (activeProjectId AT-001, acd:* keys cleared); story-stepper back to 0/5",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=launch-tile-bd] a",
+          "role": "link",
+          "name": "Launch application Business Development",
+          "expectedChange": "Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=launch-tile-estimation] a",
+          "role": "link",
+          "name": "Launch application Estimation & Procurement",
+          "expectedChange": "Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=launch-tile-pm] a",
+          "role": "link",
+          "name": "Launch application Project Management",
+          "expectedChange": "Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=launch-tile-documents] a",
+          "role": "link",
+          "name": "Launch application Document & Risk",
+          "expectedChange": "Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=launch-tile-assistant] a",
+          "role": "link",
+          "name": "Launch application Executive Assistant",
+          "expectedChange": "Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=launch-tile-roi] a",
+          "role": "link",
+          "name": "Launch application Business Analytics (ROI)",
+          "expectedChange": "Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=story-step-discover] a",
+          "role": "link",
+          "name": "Discover",
+          "expectedChange": "Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=story-step-estimate] a",
+          "role": "link",
+          "name": "Estimate",
+          "expectedChange": "Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=story-step-contract] a",
+          "role": "link",
+          "name": "Review contract",
+          "expectedChange": "Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=story-step-track] a",
+          "role": "link",
+          "name": "Track construction",
+          "expectedChange": "Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=story-step-comms] a",
+          "role": "link",
+          "name": "Customer comms",
+          "expectedChange": "Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/ai-solutions/business-development",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "mobile-nav-toggle",
+          "role": "button",
+          "name": "Menu",
+          "expectedChange": "[viewport:390] mobile-nav-drawer becomes visible, mobile-nav-backdrop renders, aria-expanded=true; second click closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "mobile-nav-backdrop",
+          "role": "button",
+          "name": "Close navigation (backdrop)",
+          "expectedChange": "[viewport:390][requires:drawer open] Drawer closes, backdrop removed, mobile-nav-toggle aria-expanded=false",
+          "allowlisted": false
+        },
+        {
+          "testid": "sidebar-back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "[drawer:390] Navigates to /; drawer closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-overview",
+          "role": "link",
+          "name": "Overview",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-applications",
+          "role": "link",
+          "name": "AI Applications",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-opportunities",
+          "role": "link",
+          "name": "Business Development",
+          "expectedChange": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+          "allowlisted": true
+        },
+        {
+          "testid": "nav-link-estimation",
+          "role": "link",
+          "name": "Estimation & Procurement",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-projects",
+          "role": "link",
+          "name": "Project Management",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-documents",
+          "role": "link",
+          "name": "Document & Risk",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-assistant",
+          "role": "link",
+          "name": "Executive Assistant",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-roi",
+          "role": "link",
+          "name": "Business Analytics (ROI)",
+          "expectedChange": "[drawer:390] Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-selector",
+          "role": "combobox",
+          "name": "Active project: Midtown office renovation (AT-001)",
+          "expectedChange": "Opens listbox; aria-expanded=true; project-option-AT-001..AT-003 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-001",
+          "role": "menuitem",
+          "name": "Midtown office renovation AT-001",
+          "expectedChange": "[requires:project-selector open] Already active at seed: closes listbox only",
+          "allowlisted": true
+        },
+        {
+          "testid": "project-option-AT-002",
+          "role": "menuitem",
+          "name": "Brooklyn brownstone renovation AT-002",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-002; BD filters and query cleared; bd-results-count, bd-inbound-count, bd-bell-badge, kpi-discovered, kpi-qualified, kpi-pipeline, opp-detail update",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-003",
+          "role": "menuitem",
+          "name": "Long Island City showroom refresh AT-003",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-003; BD filters and query cleared; bd-results-count, bd-inbound-count, bd-bell-badge, kpi-discovered, kpi-qualified, kpi-pipeline, opp-detail update",
+          "allowlisted": false
+        },
+        {
+          "testid": "reset-demo",
+          "role": "button",
+          "name": "Reset demo",
+          "expectedChange": "reset-toast shows 'Demo reset to initial state'; demoStore global.bd back to seed (filters empty, selectedOppId OPP-001, decisions {}, outreach null)",
+          "allowlisted": false
+        },
+        {
+          "testid": "crm-tab-pipeline",
+          "role": "button",
+          "name": "Pipeline",
+          "expectedChange": "Default active tab (aria-current=page) at seed: no change; from another tab restores crm-panel-title 'Opportunity Pipeline' and the kanban board",
+          "allowlisted": true
+        },
+        {
+          "testid": "crm-tab-opportunities",
+          "role": "button",
+          "name": "Opportunities",
+          "expectedChange": "aria-current moves; crm-panel-title='Opportunities'; board hidden, ranked table/cards and opp-detail shown",
+          "allowlisted": false
+        },
+        {
+          "testid": "crm-tab-companies",
+          "role": "button",
+          "name": "Companies",
+          "expectedChange": "aria-current moves; crm-panel-title='Companies'; crm-view-companies renders; filters/KPIs hidden",
+          "allowlisted": false
+        },
+        {
+          "testid": "crm-tab-activities",
+          "role": "button",
+          "name": "Activities",
+          "expectedChange": "aria-current moves; crm-panel-title='Activities'; crm-view-activities renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "crm-tab-tasks",
+          "role": "button",
+          "name": "Tasks",
+          "expectedChange": "aria-current moves; crm-panel-title='Tasks'; crm-view-tasks renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "crm-tab-insights",
+          "role": "button",
+          "name": "Insights",
+          "expectedChange": "aria-current moves; crm-panel-title='Insights'; Forecast and Intelligence panels only",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-bell",
+          "role": "button",
+          "name": "Notifications",
+          "expectedChange": "bd-notifications dialog opens (aria-expanded=true) listing bd-notification-lead-L-101..L-104; Escape/outside click closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-query-input",
+          "role": "textbox",
+          "name": "Describe the opportunities you want",
+          "expectedChange": "Typed value shown; demoStore global.bd.query updated (filters unchanged until submit)",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-query-submit",
+          "role": "button",
+          "name": "Search",
+          "expectedChange": "Empty query: bd-toast 'Describe what you are looking for...'. Non-empty: filters parsed into bd-filter-* and bd-results-count/kpi-* update",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-sample-query",
+          "role": "button",
+          "name": "Try sample search",
+          "expectedChange": "bd-query-input filled; bd-filter-type=commercial, bd-filter-location=Manhattan, min 250000, max 5000000; bd-results-count 'Showing 9 of 15'",
+          "allowlisted": false
+        },
+        {
+          "testid": "primary-action",
+          "role": "button",
+          "name": "Draft outreach",
+          "expectedChange": "demoStore global.bd.outreach={oppId:selected,status:draft}; outreach-anchor/outreach-draft/outreach-status render",
+          "allowlisted": false
+        },
+        {
+          "testid": "role=button[name=\"Add opportunity\"]",
+          "role": "button",
+          "name": "Add opportunity",
+          "expectedChange": "bd-toast shows 'Adding an opportunity is simulated in this demo and is not saved.'",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-filter-type",
+          "role": "combobox",
+          "name": "Type",
+          "expectedChange": "global.bd.filters.type set; bd-results-count, kpi-discovered, kpi-qualified, kpi-pipeline, opp-row-* set update",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-filter-location",
+          "role": "combobox",
+          "name": "Location",
+          "expectedChange": "global.bd.filters.location set; bd-results-count, kpi-discovered, kpi-pipeline update",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-filter-min",
+          "role": "spinbutton",
+          "name": "Min value ($)",
+          "expectedChange": "global.bd.filters.min set; bd-results-count, kpi-discovered, kpi-pipeline update; min>max shows bd-filter-warning",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-filter-max",
+          "role": "spinbutton",
+          "name": "Max value ($)",
+          "expectedChange": "global.bd.filters.max set; bd-results-count, kpi-discovered, kpi-pipeline update",
+          "allowlisted": false
+        },
+        {
+          "testid": "bd-filter-clear",
+          "role": "button",
+          "name": "Clear filters",
+          "expectedChange": "Filters and query reset to empty; at seed filters are already empty so nothing visible changes",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-101\"] button",
+          "role": "button",
+          "name": "Inbound lead L-101 card",
+          "expectedChange": "selectedOppId=INBOUND-L-101; card aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-102\"] button",
+          "role": "button",
+          "name": "Inbound lead L-102 card",
+          "expectedChange": "selectedOppId=INBOUND-L-102; card aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-103\"] button",
+          "role": "button",
+          "name": "Inbound lead L-103 card",
+          "expectedChange": "selectedOppId=INBOUND-L-103; card aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-104\"] button",
+          "role": "button",
+          "name": "Inbound lead L-104 card",
+          "expectedChange": "selectedOppId=INBOUND-L-104; card aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-004\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-004 card",
+          "expectedChange": "selectedOppId=OPP-004; bd-stage-qualification marked (selected); opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-001\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-001 card",
+          "expectedChange": "Selected at seed (aria-pressed=true): no change; otherwise reselects OPP-001",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-005\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-005 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-005 approved] selectedOppId=OPP-005; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-006\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-006 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-006 approved] selectedOppId=OPP-006; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-008\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-008 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-008 approved] selectedOppId=OPP-008; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-009\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-009 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-009 approved] selectedOppId=OPP-009; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-011\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-011 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-011 approved] selectedOppId=OPP-011; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-014\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-014 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-014 approved] selectedOppId=OPP-014; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-017\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-017 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-017 approved] selectedOppId=OPP-017; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-020\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-020 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-020 approved] selectedOppId=OPP-020; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-024\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-024 card",
+          "expectedChange": "[requires:filters reduce inbound cards or OPP-024 approved] selectedOppId=OPP-024; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-002\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-002 card",
+          "expectedChange": "[project:AT-002] Fallback-selected on AT-002; click sets selectedOppId=OPP-002 (aria-pressed already true)",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-201\"] button",
+          "role": "button",
+          "name": "Inbound lead L-201 card",
+          "expectedChange": "[project:AT-002] selectedOppId=INBOUND-L-201; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-202\"] button",
+          "role": "button",
+          "name": "Inbound lead L-202 card",
+          "expectedChange": "[project:AT-002] selectedOppId=INBOUND-L-202; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-203\"] button",
+          "role": "button",
+          "name": "Inbound lead L-203 card",
+          "expectedChange": "[project:AT-002] selectedOppId=INBOUND-L-203; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-OPP-003\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-003 card",
+          "expectedChange": "[project:AT-003] selectedOppId=OPP-003; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-301\"] button",
+          "role": "button",
+          "name": "Inbound lead L-301 card",
+          "expectedChange": "[project:AT-003] selectedOppId=INBOUND-L-301; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-302\"] button",
+          "role": "button",
+          "name": "Inbound lead L-302 card",
+          "expectedChange": "[project:AT-003] selectedOppId=INBOUND-L-302; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-303\"] button",
+          "role": "button",
+          "name": "Inbound lead L-303 card",
+          "expectedChange": "[project:AT-003] selectedOppId=INBOUND-L-303; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-304\"] button",
+          "role": "button",
+          "name": "Inbound lead L-304 card",
+          "expectedChange": "[project:AT-003] selectedOppId=INBOUND-L-304; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-kcard-INBOUND-L-305\"] button",
+          "role": "button",
+          "name": "Inbound lead L-305 card",
+          "expectedChange": "[project:AT-003] selectedOppId=INBOUND-L-305; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#bd-tab-insights",
+          "role": "tab",
+          "name": "insights",
+          "expectedChange": "Selected at seed (aria-selected=true): no change; from activity shows #bd-tabpanel-insights with bd-qualified-worth",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=#bd-tab-activity",
+          "role": "tab",
+          "name": "activity",
+          "expectedChange": "aria-selected moves; #bd-tabpanel-activity shows 4 activity items; bd-qualified-worth hidden",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-001\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-001 row",
+          "expectedChange": "[viewport:1440] Selected at seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-004\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-004 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-004; row aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-005\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-005 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-005; row aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-006\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-006 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-006; row aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-102\"] button",
+          "role": "button",
+          "name": "Inbound lead L-102 row",
+          "expectedChange": "[viewport:1440] selectedOppId=INBOUND-L-102; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-008\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-008 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-008; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-009\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-009 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-009; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-104\"] button",
+          "role": "button",
+          "name": "Inbound lead L-104 row",
+          "expectedChange": "[viewport:1440] selectedOppId=INBOUND-L-104; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-011\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-011 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-011; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-101\"] button",
+          "role": "button",
+          "name": "Inbound lead L-101 row",
+          "expectedChange": "[viewport:1440] selectedOppId=INBOUND-L-101; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-103\"] button",
+          "role": "button",
+          "name": "Inbound lead L-103 row",
+          "expectedChange": "[viewport:1440] selectedOppId=INBOUND-L-103; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-014\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-014 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-014; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-017\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-017 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-017; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-020\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-020 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-020; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-024\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-024 row",
+          "expectedChange": "[viewport:1440] selectedOppId=OPP-024; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-002\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-002 row",
+          "expectedChange": "[viewport:1440][project:AT-002] Fallback-selected on AT-002 (aria-pressed=true); click stores selectedOppId=OPP-002",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-201\"] button",
+          "role": "button",
+          "name": "Inbound lead L-201 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=INBOUND-L-201; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-202\"] button",
+          "role": "button",
+          "name": "Inbound lead L-202 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=INBOUND-L-202; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-203\"] button",
+          "role": "button",
+          "name": "Inbound lead L-203 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=INBOUND-L-203; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-010\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-010 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-010; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-012\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-012 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-012; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-013\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-013 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-013; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-016\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-016 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-016; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-019\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-019 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-019; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-022\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-022 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-022; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-025\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-025 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-025; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-026\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-026 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-026; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-028\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-028 row",
+          "expectedChange": "[viewport:1440][project:AT-002] selectedOppId=OPP-028; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-003\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-003 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=OPP-003; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-007\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-007 row",
+          "expectedChange": "[viewport:1440][project:AT-003] Fallback-selected on AT-003 (aria-pressed=true); click stores selectedOppId=OPP-007",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-301\"] button",
+          "role": "button",
+          "name": "Inbound lead L-301 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=INBOUND-L-301; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-302\"] button",
+          "role": "button",
+          "name": "Inbound lead L-302 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=INBOUND-L-302; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-303\"] button",
+          "role": "button",
+          "name": "Inbound lead L-303 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=INBOUND-L-303; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-304\"] button",
+          "role": "button",
+          "name": "Inbound lead L-304 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=INBOUND-L-304; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-INBOUND-L-305\"] button",
+          "role": "button",
+          "name": "Inbound lead L-305 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=INBOUND-L-305; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-015\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-015 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=OPP-015; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-018\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-018 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=OPP-018; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-021\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-021 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=OPP-021; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-023\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-023 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=OPP-023; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-row-OPP-027\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-027 row",
+          "expectedChange": "[viewport:1440][project:AT-003] selectedOppId=OPP-027; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-001\"] button",
+          "role": "button",
+          "name": "1. Opportunity OPP-001",
+          "expectedChange": "[viewport:390] Selected at seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-004\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-004 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-004; card aria-pressed=true; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-005\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-005 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-005; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-006\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-006 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-006; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-102\"] button",
+          "role": "button",
+          "name": "Inbound lead L-102 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=INBOUND-L-102; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-008\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-008 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-008; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-009\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-009 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-009; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-104\"] button",
+          "role": "button",
+          "name": "Inbound lead L-104 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=INBOUND-L-104; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-011\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-011 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-011; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-101\"] button",
+          "role": "button",
+          "name": "Inbound lead L-101 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=INBOUND-L-101; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-103\"] button",
+          "role": "button",
+          "name": "Inbound lead L-103 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=INBOUND-L-103; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-014\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-014 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-014; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-017\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-017 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-017; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-020\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-020 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-020; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-024\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-024 card (mobile)",
+          "expectedChange": "[viewport:390] selectedOppId=OPP-024; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-002\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-002 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] Fallback-selected on AT-002; click stores selectedOppId=OPP-002",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-201\"] button",
+          "role": "button",
+          "name": "Inbound lead L-201 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=INBOUND-L-201; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-202\"] button",
+          "role": "button",
+          "name": "Inbound lead L-202 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=INBOUND-L-202; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-203\"] button",
+          "role": "button",
+          "name": "Inbound lead L-203 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=INBOUND-L-203; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-010\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-010 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-010; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-012\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-012 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-012; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-013\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-013 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-013; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-016\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-016 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-016; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-019\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-019 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-019; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-022\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-022 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-022; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-025\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-025 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-025; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-026\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-026 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-026; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-028\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-028 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-002] selectedOppId=OPP-028; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-003\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-003 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=OPP-003; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-007\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-007 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] Fallback-selected on AT-003; click stores selectedOppId=OPP-007",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-301\"] button",
+          "role": "button",
+          "name": "Inbound lead L-301 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=INBOUND-L-301; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-302\"] button",
+          "role": "button",
+          "name": "Inbound lead L-302 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=INBOUND-L-302; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-303\"] button",
+          "role": "button",
+          "name": "Inbound lead L-303 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=INBOUND-L-303; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-304\"] button",
+          "role": "button",
+          "name": "Inbound lead L-304 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=INBOUND-L-304; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-INBOUND-L-305\"] button",
+          "role": "button",
+          "name": "Inbound lead L-305 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=INBOUND-L-305; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-015\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-015 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=OPP-015; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-018\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-018 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=OPP-018; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-021\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-021 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=OPP-021; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-023\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-023 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=OPP-023; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=\"opp-card-OPP-027\"] button",
+          "role": "button",
+          "name": "Opportunity OPP-027 card (mobile)",
+          "expectedChange": "[viewport:390][project:AT-003] selectedOppId=OPP-027; opp-detail switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "opp-approve",
+          "role": "button",
+          "name": "Approve bid pursuit",
+          "expectedChange": "decisions[selected]=approved; opp-decision-status 'Approved for pursuit (demo)'; kanban card moves to bd-stage-approval",
+          "allowlisted": false
+        },
+        {
+          "testid": "opp-reject",
+          "role": "button",
+          "name": "Reject",
+          "expectedChange": "decisions[selected]=rejected; opp-decision-status 'Rejected (no-bid)'; opp-recommendation 'Rejected'; fit>=85 drops kpi-qualified by 1",
+          "allowlisted": false
+        },
+        {
+          "testid": "outreach-approve",
+          "role": "button",
+          "name": "Approve draft (not sent)",
+          "expectedChange": "[requires:primary-action Draft outreach] outreach.status=approved; outreach-status 'Approved (demo, not sent)'",
+          "allowlisted": false
+        },
+        {
+          "testid": "outreach-discard",
+          "role": "button",
+          "name": "Discard",
+          "expectedChange": "[requires:primary-action Draft outreach] outreach.status=discarded; outreach-status 'Discarded (demo, not sent)'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=0",
+          "role": "button",
+          "name": "Company accordion 1",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true; contact line and opportunity link render",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=1",
+          "role": "button",
+          "name": "Company accordion 2",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true; previously open company closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=2",
+          "role": "button",
+          "name": "Company accordion 3",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=3",
+          "role": "button",
+          "name": "Company accordion 4",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=4",
+          "role": "button",
+          "name": "Company accordion 5",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=5",
+          "role": "button",
+          "name": "Company accordion 6",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=6",
+          "role": "button",
+          "name": "Company accordion 7",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=7",
+          "role": "button",
+          "name": "Company accordion 8",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=8",
+          "role": "button",
+          "name": "Company accordion 9",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=9",
+          "role": "button",
+          "name": "Company accordion 10",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=10",
+          "role": "button",
+          "name": "Company accordion 11",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=11",
+          "role": "button",
+          "name": "Company accordion 12",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=12",
+          "role": "button",
+          "name": "Company accordion 13",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=13",
+          "role": "button",
+          "name": "Company accordion 14",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] > ul > li > button >> nth=14",
+          "role": "button",
+          "name": "Company accordion 15",
+          "expectedChange": "[requires:crm-tab-companies] aria-expanded=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-companies] li li button",
+          "role": "button",
+          "name": "Opportunity title link (inside open company)",
+          "expectedChange": "[requires:crm-tab-companies and a company accordion open] selectedOppId set; inner tab switches to Opportunities (crm-panel-title 'Opportunities'); opp-detail shows that opportunity",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=0",
+          "role": "button",
+          "name": "Mark done (task 1)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'; task text struck through",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=1",
+          "role": "button",
+          "name": "Mark done (task 2)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=2",
+          "role": "button",
+          "name": "Mark done (task 3)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=3",
+          "role": "button",
+          "name": "Mark done (task 4)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=4",
+          "role": "button",
+          "name": "Mark done (task 5)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=5",
+          "role": "button",
+          "name": "Mark done (task 6)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=6",
+          "role": "button",
+          "name": "Mark done (task 7)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=crm-view-tasks] li button >> nth=7",
+          "role": "button",
+          "name": "Mark done (task 8)",
+          "expectedChange": "[requires:crm-tab-tasks] aria-pressed=true; label 'Done'",
+          "allowlisted": false
+        },
+        {
+          "testid": "next-step-link",
+          "role": "link",
+          "name": "Next step: Estimate this bid",
+          "expectedChange": "Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/ai-solutions/estimation",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "mobile-nav-toggle",
+          "role": "button",
+          "name": "Menu",
+          "expectedChange": "[viewport:390] mobile-nav-drawer becomes visible, mobile-nav-backdrop renders, aria-expanded=true; second click closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "mobile-nav-backdrop",
+          "role": "button",
+          "name": "Close navigation (backdrop)",
+          "expectedChange": "[viewport:390][requires:drawer open] Drawer closes, backdrop removed",
+          "allowlisted": false
+        },
+        {
+          "testid": "sidebar-back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-overview",
+          "role": "link",
+          "name": "Overview",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-applications",
+          "role": "link",
+          "name": "AI Applications",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-opportunities",
+          "role": "link",
+          "name": "Business Development",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-estimation",
+          "role": "link",
+          "name": "Estimation & Procurement",
+          "expectedChange": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+          "allowlisted": true
+        },
+        {
+          "testid": "nav-link-projects",
+          "role": "link",
+          "name": "Project Management",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-documents",
+          "role": "link",
+          "name": "Document & Risk",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-assistant",
+          "role": "link",
+          "name": "Executive Assistant",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-roi",
+          "role": "link",
+          "name": "Business Analytics (ROI)",
+          "expectedChange": "[drawer:390] Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-selector",
+          "role": "combobox",
+          "name": "Active project: Midtown office renovation (AT-001)",
+          "expectedChange": "Opens listbox; aria-expanded=true; project-option-AT-001..AT-003 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-001",
+          "role": "menuitem",
+          "name": "Midtown office renovation AT-001",
+          "expectedChange": "[requires:project-selector open] Already active at seed: closes listbox only",
+          "allowlisted": true
+        },
+        {
+          "testid": "project-option-AT-002",
+          "role": "menuitem",
+          "name": "Brooklyn brownstone renovation AT-002",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-002; kpi-bid $624,456, kpi-markup 18%, est-sqft 4200, est-finish-premium checked, quote-recommendation B",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-003",
+          "role": "menuitem",
+          "name": "Long Island City showroom refresh AT-003",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-003; kpi-bid $345,000, kpi-cost $300,000, est-sqft 3000",
+          "allowlisted": false
+        },
+        {
+          "testid": "reset-demo",
+          "role": "button",
+          "name": "Reset demo",
+          "expectedChange": "reset-toast shows 'Demo reset to initial state'; estimate back to seed (kpi-bid $575,000, proposal none)",
+          "allowlisted": false
+        },
+        {
+          "testid": "primary-action",
+          "role": "button",
+          "name": "Generate proposal",
+          "expectedChange": "estimate.proposal=draft; proposal-empty replaced by proposal-preview; proposal-status 'DRAFT: requires approval (demo, not sent)'; proposal-download and proposal-approve render",
+          "allowlisted": false
+        },
+        {
+          "testid": "proposal-download",
+          "role": "button",
+          "name": "Download draft (.txt)",
+          "expectedChange": "[requires:primary-action Generate proposal] Triggers download atlas-AT-001-proposal-draft.txt; no DOM/demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "proposal-approve",
+          "role": "button",
+          "name": "Approve for submission (demo, not sent)",
+          "expectedChange": "[requires:primary-action Generate proposal] estimate.proposal=approved; proposal-status 'Approved for AT-001 (demo, not sent)'; button disabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-materials-dec",
+          "role": "button",
+          "name": "Decrease Materials cost",
+          "expectedChange": "overrides.materials -1000; est-summary-materials-input, est-line-materials, kpi-cost, kpi-bid, est-bid, est-total-cost update; est-line-reset-materials appears",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-materials-input",
+          "role": "textbox",
+          "name": "Materials cost",
+          "expectedChange": "overrides.materials set; est-line-materials, kpi-cost, kpi-bid, est-bid, est-total-cost update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-materials-inc",
+          "role": "button",
+          "name": "Increase Materials cost",
+          "expectedChange": "overrides.materials +1000; est-line-materials, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-labor-dec",
+          "role": "button",
+          "name": "Decrease Labor cost",
+          "expectedChange": "overrides.labor -1000; est-line-labor, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-labor-input",
+          "role": "textbox",
+          "name": "Labor cost",
+          "expectedChange": "overrides.labor set; est-line-labor, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-labor-inc",
+          "role": "button",
+          "name": "Increase Labor cost",
+          "expectedChange": "overrides.labor +1000; est-line-labor, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-subcontractors-dec",
+          "role": "button",
+          "name": "Decrease Subcontractors cost",
+          "expectedChange": "overrides.subcontractors -1000; est-line-subcontractors, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-subcontractors-input",
+          "role": "textbox",
+          "name": "Subcontractors cost",
+          "expectedChange": "overrides.subcontractors set; est-line-subcontractors, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-subcontractors-inc",
+          "role": "button",
+          "name": "Increase Subcontractors cost",
+          "expectedChange": "overrides.subcontractors +1000; est-line-subcontractors, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-other-dec",
+          "role": "button",
+          "name": "Decrease Other cost",
+          "expectedChange": "overrides.other -1000; est-line-other, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-other-input",
+          "role": "textbox",
+          "name": "Other cost",
+          "expectedChange": "overrides.other set; est-line-other, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-other-inc",
+          "role": "button",
+          "name": "Increase Other cost",
+          "expectedChange": "overrides.other +1000; est-line-other, kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-markup-dec",
+          "role": "button",
+          "name": "Decrease Markup percent",
+          "expectedChange": "markupPct 15->14; kpi-markup, kpi-bid, est-bid, est-profit, est-markup, est-markup-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-markup-input",
+          "role": "spinbutton",
+          "name": "Markup percent",
+          "expectedChange": "markupPct set (clamped 0-40); kpi-markup, kpi-bid, est-bid, est-profit, est-markup update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-summary-markup-inc",
+          "role": "button",
+          "name": "Increase Markup percent",
+          "expectedChange": "markupPct 15->16; kpi-markup, kpi-bid, est-bid, est-profit, est-markup update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-project-type",
+          "role": "combobox",
+          "name": "Project type",
+          "expectedChange": "[requires:primary-action Generate proposal] proposal-preview scope sentence names the new project type (local state only)",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-sqft",
+          "role": "spinbutton",
+          "name": "Square footage",
+          "expectedChange": "estimate.sqft set (500-50000), overrides cleared; est-line-*, kpi-cost, kpi-bid, est-bid, est-total-cost update; out of range shows #est-sqft-error",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-finish-standard",
+          "role": "radio",
+          "name": "Standard",
+          "expectedChange": "Checked at seed: no change; otherwise finish=standard and all lines/kpi-cost/kpi-bid recalculate",
+          "allowlisted": true
+        },
+        {
+          "testid": "est-finish-premium",
+          "role": "radio",
+          "name": "Premium",
+          "expectedChange": "finish=premium, overrides cleared; est-line-*, kpi-cost, kpi-bid, est-bid, est-total-cost update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-finish-luxury",
+          "role": "radio",
+          "name": "Luxury",
+          "expectedChange": "finish=luxury, overrides cleared; est-line-*, kpi-cost, kpi-bid, est-bid, est-total-cost update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-markup",
+          "role": "spinbutton",
+          "name": "Profit markup",
+          "expectedChange": "markupPct set (clamped 0-40); kpi-markup, kpi-bid, est-bid, est-profit, est-markup-slider, est-summary-markup-input update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-markup-slider",
+          "role": "slider",
+          "name": "Profit markup slider",
+          "expectedChange": "markupPct set; kpi-markup, kpi-bid, est-bid, est-profit, est-markup, est-summary-markup-input update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-materials",
+          "role": "spinbutton",
+          "name": "Materials amount in dollars",
+          "expectedChange": "overrides.materials set; Edited pill + est-line-reset-materials appear; kpi-cost, kpi-bid, est-bid, est-summary-materials-input update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-labor",
+          "role": "spinbutton",
+          "name": "Labor amount in dollars",
+          "expectedChange": "overrides.labor set; est-line-reset-labor appears; kpi-cost, kpi-bid, est-bid, est-summary-labor-input update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-subcontractors",
+          "role": "spinbutton",
+          "name": "Subcontractors amount in dollars",
+          "expectedChange": "overrides.subcontractors set; est-line-reset-subcontractors appears; kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-other",
+          "role": "spinbutton",
+          "name": "Other amount in dollars",
+          "expectedChange": "overrides.other set; est-line-reset-other appears; kpi-cost, kpi-bid, est-bid update",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-reset-materials",
+          "role": "button",
+          "name": "Reset line",
+          "expectedChange": "[requires:materials overridden] override removed; est-line-materials back to computed; reset button disappears",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-reset-labor",
+          "role": "button",
+          "name": "Reset line",
+          "expectedChange": "[requires:labor overridden] override removed; est-line-labor back to computed",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-reset-subcontractors",
+          "role": "button",
+          "name": "Reset line",
+          "expectedChange": "[requires:subcontractors overridden] override removed; est-line-subcontractors back to computed",
+          "allowlisted": false
+        },
+        {
+          "testid": "est-line-reset-other",
+          "role": "button",
+          "name": "Reset line",
+          "expectedChange": "[requires:other overridden] override removed; est-line-other back to computed",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=est-figures-details] > summary",
+          "role": "button",
+          "name": "Other, profit, cost and price figures",
+          "expectedChange": "details open attribute toggles; 8 read-only figure inputs become visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "quote-select-A",
+          "role": "button",
+          "name": "Select quote A",
+          "expectedChange": "selectedQuoteId=A; quote-row-A highlighted; button becomes 'Quote A selected' (aria-pressed=true); proposal approval reverts to draft",
+          "allowlisted": false
+        },
+        {
+          "testid": "quote-select-B",
+          "role": "button",
+          "name": "Select quote B",
+          "expectedChange": "selectedQuoteId=B; quote-row-B highlighted; aria-pressed=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "quote-select-C",
+          "role": "button",
+          "name": "Select quote C",
+          "expectedChange": "selectedQuoteId=C; quote-row-C highlighted; aria-pressed=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#scope-text",
+          "role": "textbox",
+          "name": "Scope of work text",
+          "expectedChange": "Text shown; scope-extract becomes enabled when non-blank; clears any extracted result",
+          "allowlisted": false
+        },
+        {
+          "testid": "scope-sample-load",
+          "role": "button",
+          "name": "Load sample scope of work",
+          "expectedChange": "#scope-text filled with the AT-001 sample scope; scope-extract enabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "scope-extract",
+          "role": "button",
+          "name": "Extract scope",
+          "expectedChange": "Disabled while #scope-text is blank (seed). With text: scope-extracted renders (5,000 sq. ft., Commercial office renovation, Standard) and scope-apply appears",
+          "allowlisted": true
+        },
+        {
+          "testid": "scope-apply",
+          "role": "button",
+          "name": "Apply to estimate",
+          "expectedChange": "[requires:scope-extract] Extracted sqft/finish applied, overrides cleared; 'Applied to estimate' status renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "next-step-link",
+          "role": "link",
+          "name": "Next step: Review the contract",
+          "expectedChange": "Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/ai-solutions/project-management",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "mobile-nav-toggle",
+          "role": "button",
+          "name": "Menu",
+          "expectedChange": "[viewport:390] mobile-nav-drawer becomes visible, mobile-nav-backdrop renders, aria-expanded=true; second click closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "mobile-nav-backdrop",
+          "role": "button",
+          "name": "Close navigation (backdrop)",
+          "expectedChange": "[viewport:390][requires:drawer open] Drawer closes, backdrop removed",
+          "allowlisted": false
+        },
+        {
+          "testid": "sidebar-back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-overview",
+          "role": "link",
+          "name": "Overview",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-applications",
+          "role": "link",
+          "name": "AI Applications",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-opportunities",
+          "role": "link",
+          "name": "Business Development",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-estimation",
+          "role": "link",
+          "name": "Estimation & Procurement",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-projects",
+          "role": "link",
+          "name": "Project Management",
+          "expectedChange": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+          "allowlisted": true
+        },
+        {
+          "testid": "nav-link-documents",
+          "role": "link",
+          "name": "Document & Risk",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-assistant",
+          "role": "link",
+          "name": "Executive Assistant",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-roi",
+          "role": "link",
+          "name": "Business Analytics (ROI)",
+          "expectedChange": "[drawer:390] Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-selector",
+          "role": "combobox",
+          "name": "Active project: Midtown office renovation (AT-001)",
+          "expectedChange": "Opens listbox; aria-expanded=true; project-option-AT-001..AT-003 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-001",
+          "role": "menuitem",
+          "name": "Midtown office renovation AT-001",
+          "expectedChange": "[requires:project-selector open] Already active at seed: closes listbox only",
+          "allowlisted": true
+        },
+        {
+          "testid": "project-option-AT-002",
+          "role": "menuitem",
+          "name": "Brooklyn brownstone renovation AT-002",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-002; pm-project-name, pm-project-select, pm-progress-overall 27.5%, pm-phase 'Framing', kpi-risks 4 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-003",
+          "role": "menuitem",
+          "name": "Long Island City showroom refresh AT-003",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-003; pm-project-name, pm-progress-overall 53.1%, pm-phase 'Finishes', kpi-risks 4 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "reset-demo",
+          "role": "button",
+          "name": "Reset demo",
+          "expectedChange": "reset-toast shows 'Demo reset to initial state'; pm back to seed (progress edits, report, reviewed risks, tasks cleared)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-demolition",
+          "role": "button",
+          "name": "Decrease Demolition progress",
+          "expectedChange": "progressEdits.demolition 100->95; progress-demolition, pm-progress-overall, portfolio-pct-AT-001 update; pm-progress-inc-demolition enabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-demolition",
+          "role": "spinbutton",
+          "name": "Demolition percent complete",
+          "expectedChange": "progressEdits.demolition set (0-100); progress-demolition, pm-progress-overall, portfolio-pct-AT-001 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-demolition",
+          "role": "button",
+          "name": "Increase Demolition progress",
+          "expectedChange": "Disabled at 100 (seed): no change; below 100 adds 5",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-progress-dec-electrical",
+          "role": "button",
+          "name": "Decrease Electrical progress",
+          "expectedChange": "progressEdits.electrical 50->45; progress-electrical, pm-progress-overall, portfolio-pct-AT-001 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-electrical",
+          "role": "spinbutton",
+          "name": "Electrical percent complete",
+          "expectedChange": "progressEdits.electrical set; progress-electrical, pm-progress-overall, portfolio-pct-AT-001 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-electrical",
+          "role": "button",
+          "name": "Increase Electrical progress",
+          "expectedChange": "progressEdits.electrical 50->55; progress-electrical, pm-progress-overall, portfolio-pct-AT-001 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-plumbing",
+          "role": "button",
+          "name": "Decrease Plumbing progress",
+          "expectedChange": "progressEdits.plumbing 80->75; progress-plumbing, pm-progress-overall, portfolio-pct-AT-001 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-plumbing",
+          "role": "spinbutton",
+          "name": "Plumbing percent complete",
+          "expectedChange": "progressEdits.plumbing set; progress-plumbing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-plumbing",
+          "role": "button",
+          "name": "Increase Plumbing progress",
+          "expectedChange": "progressEdits.plumbing 80->85; progress-plumbing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-drywall",
+          "role": "button",
+          "name": "Decrease Drywall progress",
+          "expectedChange": "Disabled at 0 (seed): no change; above 0 subtracts 5",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-progress-input-drywall",
+          "role": "spinbutton",
+          "name": "Drywall percent complete",
+          "expectedChange": "progressEdits.drywall set; progress-drywall, pm-progress-overall update; 100 removes the drywall delay (gantt-bar-drywall, pm-task-dates) and changes pm-finding",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-drywall",
+          "role": "button",
+          "name": "Increase Drywall progress",
+          "expectedChange": "progressEdits.drywall 0->5; progress-drywall, pm-progress-overall, pm-phase may update; pm-progress-dec-drywall enabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-hvac",
+          "role": "button",
+          "name": "Decrease HVAC ductwork progress",
+          "expectedChange": "progressEdits.hvac 60->55; progress-hvac, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-hvac",
+          "role": "spinbutton",
+          "name": "HVAC ductwork percent complete",
+          "expectedChange": "progressEdits.hvac set; progress-hvac, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-hvac",
+          "role": "button",
+          "name": "Increase HVAC ductwork progress",
+          "expectedChange": "progressEdits.hvac 60->65; progress-hvac, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-finishing",
+          "role": "button",
+          "name": "Decrease Interior finishing progress",
+          "expectedChange": "Disabled at 0 (seed): no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-progress-input-finishing",
+          "role": "spinbutton",
+          "name": "Interior finishing percent complete",
+          "expectedChange": "progressEdits.finishing set; progress-finishing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-finishing",
+          "role": "button",
+          "name": "Increase Interior finishing progress",
+          "expectedChange": "progressEdits.finishing 0->5; progress-finishing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-flooring",
+          "role": "button",
+          "name": "Decrease Flooring progress",
+          "expectedChange": "Disabled at 0 (seed on AT-001): no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-progress-input-flooring",
+          "role": "spinbutton",
+          "name": "Flooring percent complete",
+          "expectedChange": "progressEdits.flooring set; progress-flooring, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-flooring",
+          "role": "button",
+          "name": "Increase Flooring progress",
+          "expectedChange": "progressEdits.flooring 0->5; progress-flooring, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-punch",
+          "role": "button",
+          "name": "Decrease Punch list progress",
+          "expectedChange": "Disabled at 0 (seed): no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-progress-input-punch",
+          "role": "spinbutton",
+          "name": "Punch list percent complete",
+          "expectedChange": "progressEdits.punch set; progress-punch, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-punch",
+          "role": "button",
+          "name": "Increase Punch list progress",
+          "expectedChange": "progressEdits.punch 0->5; progress-punch, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-framing",
+          "role": "button",
+          "name": "Decrease Framing progress",
+          "expectedChange": "[project:AT-002] progressEdits.framing 60->55; progress-framing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-framing",
+          "role": "spinbutton",
+          "name": "Framing percent complete",
+          "expectedChange": "[project:AT-002] progress-framing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-framing",
+          "role": "button",
+          "name": "Increase Framing progress",
+          "expectedChange": "[project:AT-002] progressEdits.framing 60->65; progress-framing, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-windows",
+          "role": "button",
+          "name": "Decrease Windows and doors progress",
+          "expectedChange": "[project:AT-002] Disabled at 0 (seed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-windows",
+          "role": "spinbutton",
+          "name": "Windows and doors percent complete",
+          "expectedChange": "[project:AT-002] progress-windows, pm-progress-overall update; 100 removes the windows delay",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-windows",
+          "role": "button",
+          "name": "Increase Windows and doors progress",
+          "expectedChange": "[project:AT-002] progressEdits.windows 0->5; progress-windows, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-insulation",
+          "role": "button",
+          "name": "Decrease Insulation progress",
+          "expectedChange": "[project:AT-002] Disabled at 0 (seed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-insulation",
+          "role": "spinbutton",
+          "name": "Insulation percent complete",
+          "expectedChange": "[project:AT-002] progress-insulation, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-insulation",
+          "role": "button",
+          "name": "Increase Insulation progress",
+          "expectedChange": "[project:AT-002] progress-insulation, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-millwork",
+          "role": "button",
+          "name": "Decrease Millwork progress",
+          "expectedChange": "[project:AT-002] Disabled at 0 (seed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-millwork",
+          "role": "spinbutton",
+          "name": "Millwork percent complete",
+          "expectedChange": "[project:AT-002] progress-millwork, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-millwork",
+          "role": "button",
+          "name": "Increase Millwork progress",
+          "expectedChange": "[project:AT-002] progress-millwork, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-ceiling",
+          "role": "button",
+          "name": "Decrease Ceiling progress",
+          "expectedChange": "[project:AT-003] progressEdits.ceiling 100->95; progress-ceiling, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-ceiling",
+          "role": "spinbutton",
+          "name": "Ceiling percent complete",
+          "expectedChange": "[project:AT-003] progress-ceiling, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-ceiling",
+          "role": "button",
+          "name": "Increase Ceiling progress",
+          "expectedChange": "[project:AT-003] Disabled at 100 (seed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-paint",
+          "role": "button",
+          "name": "Decrease Paint progress",
+          "expectedChange": "[project:AT-003] progressEdits.paint 85->80; progress-paint, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-paint",
+          "role": "spinbutton",
+          "name": "Paint percent complete",
+          "expectedChange": "[project:AT-003] progress-paint, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-paint",
+          "role": "button",
+          "name": "Increase Paint progress",
+          "expectedChange": "[project:AT-003] progressEdits.paint 85->90; progress-paint, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-fixtures",
+          "role": "button",
+          "name": "Decrease Fixtures progress",
+          "expectedChange": "[project:AT-003] Disabled at 0 (seed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-fixtures",
+          "role": "spinbutton",
+          "name": "Fixtures percent complete",
+          "expectedChange": "[project:AT-003] progress-fixtures, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-fixtures",
+          "role": "button",
+          "name": "Increase Fixtures progress",
+          "expectedChange": "[project:AT-003] progress-fixtures, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-dec-signage",
+          "role": "button",
+          "name": "Decrease Signage progress",
+          "expectedChange": "[project:AT-003] Disabled at 0 (seed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-input-signage",
+          "role": "spinbutton",
+          "name": "Signage percent complete",
+          "expectedChange": "[project:AT-003] progress-signage, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-progress-inc-signage",
+          "role": "button",
+          "name": "Increase Signage progress",
+          "expectedChange": "[project:AT-003] progress-signage, pm-progress-overall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "site-note-input",
+          "role": "textbox",
+          "name": "Example of a transcribed site supervisor update",
+          "expectedChange": "pm.siteNote set; with a generated report, report-field-workforce/materialDelivery/scheduleRisk/recommendedAction rebuild live",
+          "allowlisted": false
+        },
+        {
+          "testid": "site-note-sample-default",
+          "role": "button",
+          "name": "Supervisor update (default)",
+          "expectedChange": "Sets site-note-input to the default supervisor note; on AT-001 seed it is already that text, so no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "site-note-sample-quiet",
+          "role": "button",
+          "name": "Quiet day",
+          "expectedChange": "site-note-input becomes 'We had 4 workers on site. No deliveries today.'; with a report, report-field-workforce '4 workers'",
+          "allowlisted": false
+        },
+        {
+          "testid": "primary-action",
+          "role": "button",
+          "name": "Generate daily report",
+          "expectedChange": "pm.report built; report-output replaces 'No report yet' with report-field-workforce '12 workers', report-field-materialDelivery, report-field-recommendedAction; report-download/report-print render",
+          "allowlisted": false
+        },
+        {
+          "testid": "report-download",
+          "role": "button",
+          "name": "Download report (.txt)",
+          "expectedChange": "[requires:primary-action Generate daily report] Triggers download atlas-AT-001-daily-report-2026-12-01.txt; no DOM change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "report-print",
+          "role": "button",
+          "name": "Print / Save as PDF",
+          "expectedChange": "[requires:primary-action Generate daily report] Calls window.print(); no DOM change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-project-select",
+          "role": "combobox",
+          "name": "Project",
+          "expectedChange": "SET_ACTIVE_PROJECT; pm-project-name, active-project-label, pm-progress-overall, pm-phase, kpi-risks update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-nav-site-cameras",
+          "role": "link",
+          "name": "Site photos",
+          "expectedChange": "URL hash #site-photos; aria-current moves to this link; site photos heading focused",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-nav-schedule",
+          "role": "link",
+          "name": "Schedule",
+          "expectedChange": "Current at seed (aria-current=page); click only re-scrolls to #schedule",
+          "allowlisted": true
+        },
+        {
+          "testid": "pm-nav-daily-report",
+          "role": "link",
+          "name": "Daily report",
+          "expectedChange": "URL hash #daily-report; aria-current moves to this link",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-nav-reports",
+          "role": "link",
+          "name": "AI alerts",
+          "expectedChange": "URL hash #alerts; aria-current moves to this link",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-nav-settings",
+          "role": "link",
+          "name": "Task queue",
+          "expectedChange": "URL hash #task-queue; aria-current moves to this link",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-list-toggle",
+          "role": "button",
+          "name": "List view",
+          "expectedChange": "aria-pressed=true; gantt chart replaced by schedule list table; label becomes 'Chart view'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-expanded] >> nth=0",
+          "role": "button",
+          "name": "Core & shell 2",
+          "expectedChange": "aria-expanded=false; group rows and gantt-bar-demo, gantt-bar-hvac hidden",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-expanded] >> nth=1",
+          "role": "button",
+          "name": "Floor 2 3",
+          "expectedChange": "aria-expanded=false; gantt-bar-electrical, gantt-bar-plumbing, gantt-bar-drywall hidden",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-expanded] >> nth=2",
+          "role": "button",
+          "name": "Floor 3 3",
+          "expectedChange": "aria-expanded=false; gantt-bar-finishing, gantt-bar-flooring, gantt-bar-punch hidden",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=0",
+          "role": "button",
+          "name": "1 Demolition task row",
+          "expectedChange": "Task demo selected: aria-pressed=true; pm-task-dates and pm-delay-input switch to demo",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=1",
+          "role": "button",
+          "name": "2 HVAC task row",
+          "expectedChange": "Task hvac selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=2",
+          "role": "button",
+          "name": "3 Electrical task row",
+          "expectedChange": "Task electrical selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=3",
+          "role": "button",
+          "name": "4 Plumbing task row",
+          "expectedChange": "Task plumbing selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=4",
+          "role": "button",
+          "name": "5 Drywall task row",
+          "expectedChange": "Selected at seed (drywall): no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=5",
+          "role": "button",
+          "name": "6 Interior finishing task row",
+          "expectedChange": "Task finishing selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=6",
+          "role": "button",
+          "name": "7 Flooring task row",
+          "expectedChange": "Task flooring selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=7",
+          "role": "button",
+          "name": "8 Punch list task row",
+          "expectedChange": "Task punch selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=gantt] button[aria-pressed] >> nth=8",
+          "role": "button",
+          "name": "9 Punch list task row (AT-002)",
+          "expectedChange": "[project:AT-002] Ninth task selected; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-demo",
+          "role": "button",
+          "name": "Demolition bar",
+          "expectedChange": "Click selects task demo; pm-task-dates switches; tooltip on hover/focus",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-hvac",
+          "role": "button",
+          "name": "HVAC bar",
+          "expectedChange": "Click selects task hvac; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-electrical",
+          "role": "button",
+          "name": "Electrical bar",
+          "expectedChange": "Click selects task electrical; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-plumbing",
+          "role": "button",
+          "name": "Plumbing bar",
+          "expectedChange": "Click selects task plumbing; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-drywall",
+          "role": "button",
+          "name": "Drywall bar, delayed 3 days",
+          "expectedChange": "Selected at seed: click only shows tooltip",
+          "allowlisted": true
+        },
+        {
+          "testid": "gantt-bar-finishing",
+          "role": "button",
+          "name": "Interior finishing bar",
+          "expectedChange": "Click selects task finishing; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-flooring",
+          "role": "button",
+          "name": "Flooring bar",
+          "expectedChange": "Click selects task flooring; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-punch",
+          "role": "button",
+          "name": "Punch list bar",
+          "expectedChange": "Click selects task punch; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-framing",
+          "role": "button",
+          "name": "Framing bar",
+          "expectedChange": "[project:AT-002] Click selects task framing; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-windows",
+          "role": "button",
+          "name": "Window and door openings bar, delayed 2 days",
+          "expectedChange": "[project:AT-002] Click selects task windows; pm-task-dates switches",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-insulation",
+          "role": "button",
+          "name": "Insulation bar",
+          "expectedChange": "[project:AT-002] Click selects task insulation",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-millwork",
+          "role": "button",
+          "name": "Millwork bar",
+          "expectedChange": "[project:AT-002] Click selects task millwork",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-ceiling",
+          "role": "button",
+          "name": "Ceiling bar",
+          "expectedChange": "[project:AT-003] Click selects task ceiling",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-paint",
+          "role": "button",
+          "name": "Paint bar",
+          "expectedChange": "[project:AT-003] Click selects task paint",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-fixtures",
+          "role": "button",
+          "name": "Fixtures bar",
+          "expectedChange": "[project:AT-003] Click selects task fixtures",
+          "allowlisted": false
+        },
+        {
+          "testid": "gantt-bar-signage",
+          "role": "button",
+          "name": "Signage bar",
+          "expectedChange": "[project:AT-003] Click selects task signage",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-delay-dec",
+          "role": "button",
+          "name": "Decrease delay",
+          "expectedChange": "delayEdits[selected] -1 (drywall 3->2); pm-delay-input, pm-task-dates, gantt-bar-drywall label update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-delay-input",
+          "role": "spinbutton",
+          "name": "Delay (days)",
+          "expectedChange": "delayEdits[selected] set (0-60); pm-task-dates, gantt-bar-{task} update",
+          "allowlisted": false
+        },
+        {
+          "testid": "pm-delay-inc",
+          "role": "button",
+          "name": "Increase delay",
+          "expectedChange": "delayEdits[selected] +1 (drywall 3->4); pm-delay-input, pm-task-dates, gantt-bar-drywall update",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#pm-tab-am",
+          "role": "tab",
+          "name": "07:00 \u2013 12:00",
+          "expectedChange": "Selected at seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=#pm-tab-pm",
+          "role": "tab",
+          "name": "12:30 \u2013 16:30",
+          "expectedChange": "aria-selected moves; #pm-tabpanel shows afternoon breaks and 3.75 hours",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=site-camera] button >> nth=0",
+          "role": "button",
+          "name": "Play camera replay (simulated)",
+          "expectedChange": "Overlay changes PAUSED -> STILL REPLAY; label becomes Pause; frame advances every 3 s",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=site-camera] input[type=range]",
+          "role": "slider",
+          "name": "Camera replay position",
+          "expectedChange": "Frame index set; overlay 'CAM n', image and caption change",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=site-camera] button >> nth=1",
+          "role": "button",
+          "name": "Playback speed 1x, change",
+          "expectedChange": "Speed cycles 1x -> 2x -> 4x; overlay and label update",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=aside[aria-label=\"Task detail\"] a[href$=\"#daily-report\"]",
+          "role": "link",
+          "name": "Daily report",
+          "expectedChange": "URL hash #daily-report; pm-nav-daily-report becomes aria-current",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-inspect-R-1",
+          "role": "button",
+          "name": "Inspect",
+          "expectedChange": "inspectedRiskId=R-1; aria-expanded=true; risk-detail renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-review-R-1",
+          "role": "button",
+          "name": "Mark reviewed",
+          "expectedChange": "reviewedRiskIds += R-1; label 'Reviewed', disabled; kpi-risks awaiting count drops",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-inspect-R-2",
+          "role": "button",
+          "name": "Inspect",
+          "expectedChange": "inspectedRiskId=R-2; aria-expanded=true; risk-detail renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-review-R-2",
+          "role": "button",
+          "name": "Mark reviewed",
+          "expectedChange": "reviewedRiskIds += R-2; disabled; kpi-risks updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-inspect-R-3",
+          "role": "button",
+          "name": "Inspect",
+          "expectedChange": "inspectedRiskId=R-3; aria-expanded=true; risk-detail renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-review-R-3",
+          "role": "button",
+          "name": "Mark reviewed",
+          "expectedChange": "reviewedRiskIds += R-3; disabled; kpi-risks updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-inspect-R-4",
+          "role": "button",
+          "name": "Inspect",
+          "expectedChange": "[project:AT-002] inspectedRiskId=R-4; risk-detail renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-review-R-4",
+          "role": "button",
+          "name": "Mark reviewed",
+          "expectedChange": "[project:AT-002] reviewedRiskIds += R-4; disabled; kpi-risks updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-inspect-R-5",
+          "role": "button",
+          "name": "Inspect",
+          "expectedChange": "[project:AT-003] inspectedRiskId=R-5; risk-detail renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-review-R-5",
+          "role": "button",
+          "name": "Mark reviewed",
+          "expectedChange": "[project:AT-003] reviewedRiskIds += R-5; disabled; kpi-risks updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "followup-assignee",
+          "role": "combobox",
+          "name": "Assignee",
+          "expectedChange": "Selected assignee shown (local state); used by followup-assign",
+          "allowlisted": false
+        },
+        {
+          "testid": "followup-assign",
+          "role": "button",
+          "name": "Assign draft follow-up",
+          "expectedChange": "pm.tasks += T-3 (draft, due Dec 3, 2026); task-T-3 and task-approve-T-3 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "task-approve-T-3",
+          "role": "button",
+          "name": "Approve",
+          "expectedChange": "[requires:followup-assign] task T-3 status=assigned; pill 'Assigned (demo)'; button removed",
+          "allowlisted": false
+        },
+        {
+          "testid": "next-step-link",
+          "role": "link",
+          "name": "Next step: Handle customer communications",
+          "expectedChange": "Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/ai-solutions/document-intelligence",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "mobile-nav-toggle",
+          "role": "button",
+          "name": "Menu",
+          "expectedChange": "[viewport:390] mobile-nav-drawer becomes visible, mobile-nav-backdrop renders, aria-expanded=true; second click closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "mobile-nav-backdrop",
+          "role": "button",
+          "name": "Close navigation (backdrop)",
+          "expectedChange": "[viewport:390][requires:drawer open] Drawer closes, backdrop removed",
+          "allowlisted": false
+        },
+        {
+          "testid": "sidebar-back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-overview",
+          "role": "link",
+          "name": "Overview",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-applications",
+          "role": "link",
+          "name": "AI Applications",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-opportunities",
+          "role": "link",
+          "name": "Business Development",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-estimation",
+          "role": "link",
+          "name": "Estimation & Procurement",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-projects",
+          "role": "link",
+          "name": "Project Management",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-documents",
+          "role": "link",
+          "name": "Document & Risk",
+          "expectedChange": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+          "allowlisted": true
+        },
+        {
+          "testid": "nav-link-assistant",
+          "role": "link",
+          "name": "Executive Assistant",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/executive-assistant",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-roi",
+          "role": "link",
+          "name": "Business Analytics (ROI)",
+          "expectedChange": "[drawer:390] Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-selector",
+          "role": "combobox",
+          "name": "Active project: Midtown office renovation (AT-001)",
+          "expectedChange": "Opens listbox; aria-expanded=true; project-option-AT-001..AT-003 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-001",
+          "role": "menuitem",
+          "name": "Midtown office renovation AT-001",
+          "expectedChange": "[requires:project-selector open] Already active at seed: closes listbox only",
+          "allowlisted": true
+        },
+        {
+          "testid": "project-option-AT-002",
+          "role": "menuitem",
+          "name": "Brooklyn brownstone renovation AT-002",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-002; docs-project-note, signed-contract-sum $624,456, kpi-completion 150 days, kpi-damages $1,500/day, kpi-notice 7-day, notice-days-input 7 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-003",
+          "role": "menuitem",
+          "name": "Long Island City showroom refresh AT-003",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-003; docs-project-note, signed-contract-sum $345,000, kpi-completion 90 days, kpi-notice 3-day, notice-days-input 3 update",
+          "allowlisted": false
+        },
+        {
+          "testid": "reset-demo",
+          "role": "button",
+          "name": "Reset demo",
+          "expectedChange": "reset-toast shows 'Demo reset to initial state'; docs back to seed (qa cleared, notice none, riskStatus {}); docs-reanalyze-status cleared",
+          "allowlisted": false
+        },
+        {
+          "testid": "primary-action",
+          "role": "button",
+          "name": "Analyze agreement",
+          "expectedChange": "docs.analyzed=true; analysis-progress steps to 'Analysis complete \u00b7 6 findings with citations'; docs-reanalyze-status 'Re-analyzed \u00b7 3 risks' (sample already analyzed)",
+          "allowlisted": false
+        },
+        {
+          "testid": "doc-upload",
+          "role": "button",
+          "name": "Upload .txt agreement",
+          "expectedChange": "setInputFiles .txt: docs.source=upload, doc-upload-status 'Loaded <name> locally (never uploaded).', risk-register-empty shown; .pdf: doc-upload-status PDF message only",
+          "allowlisted": false
+        },
+        {
+          "testid": "doc-open-sample",
+          "role": "button",
+          "name": "Construction_Agreement.pdf Sample agreement (fictional)",
+          "expectedChange": "Source is already sample at seed (aria-pressed=true): no-op by design; after an upload restores the sample",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=button[aria-label=\"Download Construction_Agreement.txt\"]",
+          "role": "button",
+          "name": "Download Construction_Agreement.txt",
+          "expectedChange": "Triggers blob download of the sample agreement; no DOM/demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=button[aria-label^=\"Remove \"]",
+          "role": "button",
+          "name": "Remove <upload name>",
+          "expectedChange": "[requires:doc-upload .txt] Upload removed; source back to sample; doc-open-sample aria-pressed=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "doc-tab-doc-pane",
+          "role": "button",
+          "name": "Document",
+          "expectedChange": "Active at seed (aria-current=true): click only re-scrolls #doc-pane",
+          "allowlisted": true
+        },
+        {
+          "testid": "doc-tab-doc-analysis",
+          "role": "button",
+          "name": "Summary",
+          "expectedChange": "aria-current moves to Summary; #doc-analysis scrolled into view",
+          "allowlisted": false
+        },
+        {
+          "testid": "doc-tab-doc-review",
+          "role": "button",
+          "name": "Contract Review",
+          "expectedChange": "aria-current moves to Contract Review; #doc-review scrolled into view",
+          "allowlisted": false
+        },
+        {
+          "testid": "doc-tab-doc-qa",
+          "role": "button",
+          "name": "Q&A",
+          "expectedChange": "aria-current moves to Q&A; #doc-qa scrolled into view",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#doc-insights >> role=button[name=\"\u00a78.2\"]",
+          "role": "button",
+          "name": "\u00a78.2",
+          "expectedChange": "docs.activeClauseId=8.2; clause-8-2 gets aria-current=true and mark, focused",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#doc-insights >> role=button[name=\"\u00a78.1\"]",
+          "role": "button",
+          "name": "\u00a78.1",
+          "expectedChange": "activeClauseId=8.1; clause-8-1 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#doc-insights >> role=button[name=\"\u00a712.1\"]",
+          "role": "button",
+          "name": "\u00a712.1",
+          "expectedChange": "activeClauseId=12.1; clause-12-1 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#doc-insights >> role=button[name=\"\u00a710.3\"]",
+          "role": "button",
+          "name": "\u00a710.3",
+          "expectedChange": "activeClauseId=10.3; clause-10-3 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-COMPLETION",
+          "role": "button",
+          "name": "View source \u00a78.1",
+          "expectedChange": "activeClauseId=8.1; clause-8-1 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-COMPLETION-3-1",
+          "role": "button",
+          "name": "View source \u00a73.1",
+          "expectedChange": "activeClauseId=3.1; clause-3-1 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-LD",
+          "role": "button",
+          "name": "View source \u00a78.2",
+          "expectedChange": "activeClauseId=8.2; clause-8-2 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-CHANGE",
+          "role": "button",
+          "name": "View source \u00a712.1",
+          "expectedChange": "activeClauseId=12.1; clause-12-1 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-PAYMENT",
+          "role": "button",
+          "name": "View source \u00a75.1",
+          "expectedChange": "activeClauseId=5.1; clause-5-1 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-PAYMENT-5-2",
+          "role": "button",
+          "name": "View source \u00a75.2",
+          "expectedChange": "activeClauseId=5.2; clause-5-2 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-RETAINAGE",
+          "role": "button",
+          "name": "View source \u00a75.3",
+          "expectedChange": "activeClauseId=5.3; clause-5-3 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "finding-source-F-INSURANCE",
+          "role": "button",
+          "name": "View source \u00a710.3",
+          "expectedChange": "activeClauseId=10.3; clause-10-3 aria-current=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-accept-F-LD",
+          "role": "button",
+          "name": "Accept risk: $2,500/day in potential delay damages",
+          "expectedChange": "riskStatus F-LD=accepted; risk-status-F-LD text/data-status 'accepted'; aria-pressed=true",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-flag-F-LD",
+          "role": "button",
+          "name": "Flag risk: $2,500/day in potential delay damages",
+          "expectedChange": "riskStatus F-LD=flagged; risk-status-F-LD 'flagged'",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-accept-F-CHANGE",
+          "role": "button",
+          "name": "Accept risk: Written change notice within 5 business days",
+          "expectedChange": "riskStatus F-CHANGE=accepted; risk-status-F-CHANGE 'accepted'",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-flag-F-CHANGE",
+          "role": "button",
+          "name": "Flag risk: Written change notice within 5 business days",
+          "expectedChange": "riskStatus F-CHANGE=flagged; risk-status-F-CHANGE 'flagged'",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-accept-F-INSURANCE",
+          "role": "button",
+          "name": "Accept risk: Insurance certificates expire Mar 31, 2027",
+          "expectedChange": "riskStatus F-INSURANCE=accepted; risk-status-F-INSURANCE 'accepted'",
+          "allowlisted": false
+        },
+        {
+          "testid": "risk-flag-F-INSURANCE",
+          "role": "button",
+          "name": "Flag risk: Insurance certificates expire Mar 31, 2027",
+          "expectedChange": "riskStatus F-INSURANCE=flagged; risk-status-F-INSURANCE 'flagged'",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-input",
+          "role": "textbox",
+          "name": "Ask about the agreement",
+          "expectedChange": "Typed question shown (local state); submitted with qa-submit or Enter",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-submit",
+          "role": "button",
+          "name": "Ask",
+          "expectedChange": "Empty input at seed is ignored by design; with a question: docs.qa appended, qa-answer and qa-citation render, qa-input cleared",
+          "allowlisted": true
+        },
+        {
+          "testid": "qa-suggestion-1",
+          "role": "button",
+          "name": "When must the work be completed?",
+          "expectedChange": "docs.qa appended; qa-answer 'Completion within 180 calendar days... May 1, 2027'; qa-citation \u00a78.1, \u00a73.1",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-suggestion-2",
+          "role": "button",
+          "name": "What are the delay damages?",
+          "expectedChange": "docs.qa appended; qa-answer shows \u00a78.2 text; qa-citation \u00a78.2",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-suggestion-3",
+          "role": "button",
+          "name": "How long do we have to give change notice?",
+          "expectedChange": "docs.qa appended; qa-answer cites \u00a712.1 and \u00a712.2",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-suggestion-4",
+          "role": "button",
+          "name": "When do we get paid?",
+          "expectedChange": "docs.qa appended; qa-answer cites \u00a75.1, \u00a75.2, \u00a75.3",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-suggestion-5",
+          "role": "button",
+          "name": "When does insurance expire?",
+          "expectedChange": "docs.qa appended; qa-answer cites \u00a710.3, \u00a710.1",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-suggestion-6",
+          "role": "button",
+          "name": "Is there a warranty period?",
+          "expectedChange": "docs.qa appended; qa-answer 'Not found in the agreement. Exhibit C is referenced in \u00a79.1 but not included.'",
+          "allowlisted": false
+        },
+        {
+          "testid": "qa-suggestion-7",
+          "role": "button",
+          "name": "Who pays for parking?",
+          "expectedChange": "docs.qa appended; qa-answer 'Not found in the agreement.'; no qa-citation",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=#doc-qa details > summary",
+          "role": "button",
+          "name": "Earlier questions (n)",
+          "expectedChange": "[requires:2+ Q&A entries] details opens; earlier Q&A entries visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "notice-draft-button",
+          "role": "button",
+          "name": "Draft change-notice reminder",
+          "expectedChange": "docs.notice={status:draft,days}; notice-draft, notice-approve, notice-discard render; notice-status 'Draft reminder, awaiting approval (demo, not sent)'",
+          "allowlisted": false
+        },
+        {
+          "testid": "notice-days-dec",
+          "role": "button",
+          "name": "Decrease what-if notice days",
+          "expectedChange": "days 5->4; notice-days-label 'What if notice were 4 business days'; notice-deadline 'What-if due ...'",
+          "allowlisted": false
+        },
+        {
+          "testid": "notice-days-input",
+          "role": "spinbutton",
+          "name": "What if notice were N days",
+          "expectedChange": "days set (clamped 1-30); notice-days-label and notice-deadline update",
+          "allowlisted": false
+        },
+        {
+          "testid": "notice-days-inc",
+          "role": "button",
+          "name": "Increase what-if notice days",
+          "expectedChange": "days 5->6; notice-days-label 'What if notice were 6 business days'; notice-deadline 'What-if due Dec 9, 2026'",
+          "allowlisted": false
+        },
+        {
+          "testid": "notice-approve",
+          "role": "button",
+          "name": "Approve reminder (demo, not sent)",
+          "expectedChange": "[requires:notice-draft-button] notice.status=approved; notice-status 'Approved (demo, not sent)'; approve/discard disabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "notice-discard",
+          "role": "button",
+          "name": "Discard",
+          "expectedChange": "[requires:notice-draft-button] notice.status=discarded; notice-status 'Discarded (demo, not sent)'",
+          "allowlisted": false
+        },
+        {
+          "testid": "rfi-draft-button",
+          "role": "button",
+          "name": "Draft RFI for missing Exhibit C",
+          "expectedChange": "rfi-draft, rfi-approve, rfi-discard render; rfi-status 'Draft RFI, awaiting approval (demo, not sent)'",
+          "allowlisted": false
+        },
+        {
+          "testid": "rfi-approve",
+          "role": "button",
+          "name": "Approve RFI (demo, not sent)",
+          "expectedChange": "[requires:rfi-draft-button] rfi-status 'Approved (demo, not sent)'; approve/discard disabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "rfi-discard",
+          "role": "button",
+          "name": "Discard",
+          "expectedChange": "[requires:rfi-draft-button] rfi-status 'Discarded (demo, not sent)'",
+          "allowlisted": false
+        },
+        {
+          "testid": "next-step-link",
+          "role": "link",
+          "name": "Next step: Track construction",
+          "expectedChange": "Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/ai-solutions/executive-assistant",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "mobile-nav-toggle",
+          "role": "button",
+          "name": "Menu",
+          "expectedChange": "[viewport:390] mobile-nav-drawer becomes visible, mobile-nav-backdrop renders, aria-expanded=true; second click closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "mobile-nav-backdrop",
+          "role": "button",
+          "name": "Close navigation (backdrop)",
+          "expectedChange": "[viewport:390][requires:drawer open] Drawer closes, backdrop removed",
+          "allowlisted": false
+        },
+        {
+          "testid": "sidebar-back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-overview",
+          "role": "link",
+          "name": "Overview",
+          "expectedChange": "[drawer:390] Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-applications",
+          "role": "link",
+          "name": "AI Applications",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-opportunities",
+          "role": "link",
+          "name": "Business Development",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/business-development",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-estimation",
+          "role": "link",
+          "name": "Estimation & Procurement",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/estimation",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-projects",
+          "role": "link",
+          "name": "Project Management",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/project-management",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-documents",
+          "role": "link",
+          "name": "Document & Risk",
+          "expectedChange": "[drawer:390] Navigates to /ai-solutions/document-intelligence",
+          "allowlisted": false
+        },
+        {
+          "testid": "nav-link-assistant",
+          "role": "link",
+          "name": "Executive Assistant",
+          "expectedChange": "[drawer:390] Current page (aria-current=page): no navigation; at 390 only closes the drawer",
+          "allowlisted": true
+        },
+        {
+          "testid": "nav-link-roi",
+          "role": "link",
+          "name": "Business Analytics (ROI)",
+          "expectedChange": "[drawer:390] Navigates to /roi-calculator",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-selector",
+          "role": "combobox",
+          "name": "Active project: Midtown office renovation (AT-001)",
+          "expectedChange": "Opens listbox; aria-expanded=true; project-option-AT-001..AT-003 render",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-001",
+          "role": "menuitem",
+          "name": "Midtown office renovation AT-001",
+          "expectedChange": "[requires:project-selector open] Already active at seed: closes listbox only",
+          "allowlisted": true
+        },
+        {
+          "testid": "project-option-AT-002",
+          "role": "menuitem",
+          "name": "Brooklyn brownstone renovation AT-002",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-002; kpi-leads 3, kpi-calls 5, booking-status '1 consultation already booked for AT-002 (mock).'",
+          "allowlisted": false
+        },
+        {
+          "testid": "project-option-AT-003",
+          "role": "menuitem",
+          "name": "Long Island City showroom refresh AT-003",
+          "expectedChange": "[requires:project-selector open] activeProjectId=AT-003; kpi-leads 5, kpi-calls 10, booking-status '2 consultations already booked for AT-003 (mock).'",
+          "allowlisted": false
+        },
+        {
+          "testid": "reset-demo",
+          "role": "button",
+          "name": "Reset demo",
+          "expectedChange": "reset-toast shows 'Demo reset to initial state'; assistant back to seed (call null, leads/calls/bookings/followUps/settings seeded)",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-nav-dashboard",
+          "role": "button",
+          "name": "Dashboard",
+          "expectedChange": "aria-current moves; ea-view-dashboard renders with ea-dash-leads-captured etc.",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-nav-calls",
+          "role": "button",
+          "name": "Calls",
+          "expectedChange": "Default view at seed (aria-current=page): no change; from another view restores call-card and booking-card",
+          "allowlisted": true
+        },
+        {
+          "testid": "ea-nav-calendar",
+          "role": "button",
+          "name": "Calendar",
+          "expectedChange": "aria-current moves; booking-card shown alone (call card hidden)",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-nav-contacts",
+          "role": "button",
+          "name": "Contacts",
+          "expectedChange": "aria-current moves; ea-view-contacts renders with first lead expanded",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-nav-analytics",
+          "role": "button",
+          "name": "Analytics",
+          "expectedChange": "aria-current moves; ea-view-analytics renders",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-nav-settings",
+          "role": "button",
+          "name": "Settings",
+          "expectedChange": "aria-current moves; ea-view-settings renders with ea-setting-* toggles and ea-settings-status '2 of 4 settings on.'",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-start",
+          "role": "button",
+          "name": "Start simulated call",
+          "expectedChange": "assistant.call started (lead L-105); call-pill 'LIVE CALL'; call-timer runs; call-panel renders; booking-status 'Call started...'; call-mute/hold/keypad/end enabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-mute",
+          "role": "button",
+          "name": "Start a call first",
+          "expectedChange": "Disabled before a call (seed). During a call: aria-pressed=true; call-status-line 'Microphone muted (simulated)'",
+          "allowlisted": true
+        },
+        {
+          "testid": "call-keypad-btn",
+          "role": "button",
+          "name": "Start a call first",
+          "expectedChange": "Disabled before a call (seed). During a call: aria-pressed=true; call-keypad renders",
+          "allowlisted": true
+        },
+        {
+          "testid": "call-hold",
+          "role": "button",
+          "name": "Start a call first",
+          "expectedChange": "Disabled before a call (seed). During a call: aria-pressed=true; call-status-line 'Caller on hold (simulated)'",
+          "allowlisted": true
+        },
+        {
+          "testid": "call-end",
+          "role": "button",
+          "name": "Start a call first",
+          "expectedChange": "Disabled before a call (seed). During a call: call=null; booking-status 'Call ended before completion. No lead created (mock).'; call-panel removed",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=0",
+          "role": "button",
+          "name": "1",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '1'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=1",
+          "role": "button",
+          "name": "2",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '2'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=2",
+          "role": "button",
+          "name": "3",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '3'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=3",
+          "role": "button",
+          "name": "4",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '4'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=4",
+          "role": "button",
+          "name": "5",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '5'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=5",
+          "role": "button",
+          "name": "6",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '6'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=6",
+          "role": "button",
+          "name": "7",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '7'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=7",
+          "role": "button",
+          "name": "8",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '8'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=8",
+          "role": "button",
+          "name": "9",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '9'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=9",
+          "role": "button",
+          "name": "*",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '*'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=10",
+          "role": "button",
+          "name": "0",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '0'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-keypad] button >> nth=11",
+          "role": "button",
+          "name": "#",
+          "expectedChange": "[requires:call active and keypad open] call-keypad-display appends '#'",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-1",
+          "role": "button",
+          "name": "Quick reply 1 (varies by call step)",
+          "expectedChange": "[requires:call active] Reply appended to call-transcript; call-status advances 'question n of 7'; at slots step books that slot and completes the call",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-2",
+          "role": "button",
+          "name": "Quick reply 2 (budget 'Not sure yet' or second open slot)",
+          "expectedChange": "[requires:call at budget or slots step] Reply appended; call advances",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-3",
+          "role": "button",
+          "name": "Open slot 3",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes; lead L-105 created",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-4",
+          "role": "button",
+          "name": "Open slot 4",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-5",
+          "role": "button",
+          "name": "Open slot 5",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-6",
+          "role": "button",
+          "name": "Open slot 6",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-7",
+          "role": "button",
+          "name": "Open slot 7",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-8",
+          "role": "button",
+          "name": "Open slot 8",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-9",
+          "role": "button",
+          "name": "Open slot 9",
+          "expectedChange": "[requires:call at slots step] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-10",
+          "role": "button",
+          "name": "Open slot 10",
+          "expectedChange": "[requires:call at slots step, AT-001] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-option-11",
+          "role": "button",
+          "name": "Open slot 11",
+          "expectedChange": "[requires:call at slots step, AT-001] Books that slot; call completes",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-input",
+          "role": "textbox",
+          "name": "Or type the caller's reply",
+          "expectedChange": "[requires:call active] Typed reply shown; submitted with call-send or Enter",
+          "allowlisted": false
+        },
+        {
+          "testid": "call-send",
+          "role": "button",
+          "name": "Send",
+          "expectedChange": "[requires:call active] Empty: call-input-hint 'Type the caller's reply or pick a quick reply first.'; otherwise reply appended and call advances",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-cal-prev",
+          "role": "button",
+          "name": "Previous week (mock calendar)",
+          "expectedChange": "week 0 -> -1; ea-cal-month 'November 2026'; slot ids become slot-S*-w-1",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-cal-next",
+          "role": "button",
+          "name": "Next week (mock calendar)",
+          "expectedChange": "week 0 -> +1; week label 'Dec 14\u201318, 2026'; slot ids become slot-S*-w1",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[role=group][aria-label=\"Choose a day\"] button >> nth=0",
+          "role": "button",
+          "name": "MON 7",
+          "expectedChange": "Selected at seed (aria-pressed=true): no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[role=group][aria-label=\"Choose a day\"] button >> nth=1",
+          "role": "button",
+          "name": "TUE 8",
+          "expectedChange": "aria-pressed moves to TUE 8; Tue day section highlighted",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[role=group][aria-label=\"Choose a day\"] button >> nth=2",
+          "role": "button",
+          "name": "WED 9",
+          "expectedChange": "aria-pressed moves to WED 9; Wed day section highlighted",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[role=group][aria-label=\"Choose a day\"] button >> nth=3",
+          "role": "button",
+          "name": "THU 10",
+          "expectedChange": "aria-pressed moves to THU 10",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[role=group][aria-label=\"Choose a day\"] button >> nth=4",
+          "role": "button",
+          "name": "FRI 11",
+          "expectedChange": "aria-pressed moves to FRI 11",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S1",
+          "role": "button",
+          "name": "10:00 AM Free (Mon Dec 7)",
+          "expectedChange": "No call: bookings += S1; slot-S1 'Booked (mock)' and disabled; booking-status 'Booked (mock): ... for L-104'; lead L-104 nextStep updated",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S2",
+          "role": "button",
+          "name": "Busy slot (Mon Dec 7)",
+          "expectedChange": "Disabled (Busy) on AT-001 seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "slot-S3",
+          "role": "button",
+          "name": "3:30 PM Free (Mon Dec 7)",
+          "expectedChange": "bookings += S3; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S4",
+          "role": "button",
+          "name": "10:00 AM Free (Tue Dec 8)",
+          "expectedChange": "bookings += S4; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S5",
+          "role": "button",
+          "name": "1:00 PM Free (Tue Dec 8)",
+          "expectedChange": "bookings += S5; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S6",
+          "role": "button",
+          "name": "3:30 PM Free (Tue Dec 8)",
+          "expectedChange": "bookings += S6; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S7",
+          "role": "button",
+          "name": "Busy slot (Wed Dec 9)",
+          "expectedChange": "Disabled (Busy) on AT-001 seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "slot-S8",
+          "role": "button",
+          "name": "1:00 PM Free (Wed Dec 9)",
+          "expectedChange": "bookings += S8; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S9",
+          "role": "button",
+          "name": "3:30 PM Free (Wed Dec 9)",
+          "expectedChange": "bookings += S9; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S10",
+          "role": "button",
+          "name": "10:00 AM Free (Thu Dec 10)",
+          "expectedChange": "bookings += S10; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S11",
+          "role": "button",
+          "name": "1:00 PM Free (Thu Dec 10)",
+          "expectedChange": "bookings += S11; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S12",
+          "role": "button",
+          "name": "Busy slot (Thu Dec 10)",
+          "expectedChange": "Disabled (Busy) on AT-001 seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "slot-S13",
+          "role": "button",
+          "name": "10:00 AM Free (Fri Dec 11)",
+          "expectedChange": "bookings += S13; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S14",
+          "role": "button",
+          "name": "Busy slot (Fri Dec 11)",
+          "expectedChange": "Disabled (Busy) on AT-001 seed: no change",
+          "allowlisted": true
+        },
+        {
+          "testid": "slot-S15",
+          "role": "button",
+          "name": "3:30 PM Free (Fri Dec 11)",
+          "expectedChange": "bookings += S15; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S1-w-1",
+          "role": "button",
+          "name": "Past slot (Mon Nov 30)",
+          "expectedChange": "[requires:ea-cal-prev] Disabled (date on or before Dec 1, 2026)",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S2-w-1",
+          "role": "button",
+          "name": "Past slot (Mon Nov 30)",
+          "expectedChange": "[requires:ea-cal-prev] Disabled (past date)",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S3-w-1",
+          "role": "button",
+          "name": "Past slot (Mon Nov 30)",
+          "expectedChange": "[requires:ea-cal-prev] Disabled (past date)",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S4-w-1",
+          "role": "button",
+          "name": "Past slot (Tue Dec 1)",
+          "expectedChange": "[requires:ea-cal-prev] Disabled (past date)",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S5-w-1",
+          "role": "button",
+          "name": "Past slot (Tue Dec 1)",
+          "expectedChange": "[requires:ea-cal-prev] Disabled (past date)",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S6-w-1",
+          "role": "button",
+          "name": "Past slot (Tue Dec 1)",
+          "expectedChange": "[requires:ea-cal-prev] Disabled (past date)",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S7-w-1",
+          "role": "button",
+          "name": "Slot (Wed Dec 2)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S7-w-1; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S8-w-1",
+          "role": "button",
+          "name": "Slot (Wed Dec 2)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S8-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S9-w-1",
+          "role": "button",
+          "name": "Slot (Wed Dec 2)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S9-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S10-w-1",
+          "role": "button",
+          "name": "Slot (Thu Dec 3)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S10-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S11-w-1",
+          "role": "button",
+          "name": "Slot (Thu Dec 3)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S11-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S12-w-1",
+          "role": "button",
+          "name": "Slot (Thu Dec 3)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S12-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S13-w-1",
+          "role": "button",
+          "name": "Slot (Fri Dec 4)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S13-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S14-w-1",
+          "role": "button",
+          "name": "Slot (Fri Dec 4)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S14-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S15-w-1",
+          "role": "button",
+          "name": "Slot (Fri Dec 4)",
+          "expectedChange": "[requires:ea-cal-prev] bookings += S15-w-1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S1-w1",
+          "role": "button",
+          "name": "Slot (Mon Dec 14)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S1-w1; slot 'Booked (mock)'; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S2-w1",
+          "role": "button",
+          "name": "Slot (Mon Dec 14)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S2-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S3-w1",
+          "role": "button",
+          "name": "Slot (Mon Dec 14)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S3-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S4-w1",
+          "role": "button",
+          "name": "Slot (Tue Dec 15)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S4-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S5-w1",
+          "role": "button",
+          "name": "Slot (Tue Dec 15)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S5-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S6-w1",
+          "role": "button",
+          "name": "Slot (Tue Dec 15)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S6-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S7-w1",
+          "role": "button",
+          "name": "Slot (Wed Dec 16)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S7-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S8-w1",
+          "role": "button",
+          "name": "Slot (Wed Dec 16)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S8-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S9-w1",
+          "role": "button",
+          "name": "Slot (Wed Dec 16)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S9-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S10-w1",
+          "role": "button",
+          "name": "Slot (Thu Dec 17)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S10-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S11-w1",
+          "role": "button",
+          "name": "Slot (Thu Dec 17)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S11-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S12-w1",
+          "role": "button",
+          "name": "Slot (Thu Dec 17)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S12-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S13-w1",
+          "role": "button",
+          "name": "Slot (Fri Dec 18)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S13-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S14-w1",
+          "role": "button",
+          "name": "Slot (Fri Dec 18)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S14-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "slot-S15-w1",
+          "role": "button",
+          "name": "Slot (Fri Dec 18)",
+          "expectedChange": "[requires:ea-cal-next] bookings += S15-w1; booking-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=ea-view-contacts] li > button >> nth=0",
+          "role": "button",
+          "name": "Contact L-101",
+          "expectedChange": "[requires:ea-nav-contacts] Open at mount: click collapses it (aria-expanded=false, details hidden)",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=ea-view-contacts] li > button >> nth=1",
+          "role": "button",
+          "name": "Contact L-102",
+          "expectedChange": "[requires:ea-nav-contacts] aria-expanded=true; scope/location/contact/nextStep line renders; other contact closes",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=ea-view-contacts] li > button >> nth=2",
+          "role": "button",
+          "name": "Contact L-103",
+          "expectedChange": "[requires:ea-nav-contacts] aria-expanded=true; details render",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=ea-view-contacts] li > button >> nth=3",
+          "role": "button",
+          "name": "Contact L-104",
+          "expectedChange": "[requires:ea-nav-contacts] aria-expanded=true; details render",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=ea-view-contacts] li > button >> nth=4",
+          "role": "button",
+          "name": "Contact L-105 (after a completed call) or L-305 on AT-003",
+          "expectedChange": "[requires:ea-nav-contacts and a fifth lead] aria-expanded=true; details render",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-setting-greeting",
+          "role": "button",
+          "name": "On",
+          "expectedChange": "[requires:ea-nav-settings] settings.greeting false; label 'Off'; ea-setting-greeting-state 'Off: after-hours greeting is paused'; ea-settings-status '... 1 of 4 settings on.'",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-setting-draft",
+          "role": "button",
+          "name": "On",
+          "expectedChange": "[requires:ea-nav-settings] settings.draft false; ea-setting-draft-state Off; ea-settings-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-setting-voicemail",
+          "role": "button",
+          "name": "Off",
+          "expectedChange": "[requires:ea-nav-settings] settings.voicemail true; ea-setting-voicemail-state On; ea-settings-status '3 of 4 settings on.'",
+          "allowlisted": false
+        },
+        {
+          "testid": "ea-setting-sms",
+          "role": "button",
+          "name": "Off",
+          "expectedChange": "[requires:ea-nav-settings] settings.sms true; ea-setting-sms-state On; ea-settings-status updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "primary-action",
+          "role": "button",
+          "name": "Start simulated call",
+          "expectedChange": "View switches to Calls; call started (call-pill 'LIVE CALL', call-panel); during a call booking-status 'Call restarted...'",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-001] summary",
+          "role": "button",
+          "name": "View transcript for C-001",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-002] summary",
+          "role": "button",
+          "name": "View transcript for C-002",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-003] summary",
+          "role": "button",
+          "name": "View transcript for C-003",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-004] summary",
+          "role": "button",
+          "name": "View transcript for C-004",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-005] summary",
+          "role": "button",
+          "name": "View transcript for C-005",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-006] summary",
+          "role": "button",
+          "name": "View transcript for C-006",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-007] summary",
+          "role": "button",
+          "name": "View transcript for C-007",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-008] summary",
+          "role": "button",
+          "name": "View transcript for C-008",
+          "expectedChange": "details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-009] summary",
+          "role": "button",
+          "name": "View transcript for C-009",
+          "expectedChange": "[requires:completed simulated call on AT-001] details opens; transcript visible",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-201] summary",
+          "role": "button",
+          "name": "View transcript for C-201",
+          "expectedChange": "[project:AT-002] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-202] summary",
+          "role": "button",
+          "name": "View transcript for C-202",
+          "expectedChange": "[project:AT-002] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-203] summary",
+          "role": "button",
+          "name": "View transcript for C-203",
+          "expectedChange": "[project:AT-002] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-204] summary",
+          "role": "button",
+          "name": "View transcript for C-204",
+          "expectedChange": "[project:AT-002] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-205] summary",
+          "role": "button",
+          "name": "View transcript for C-205",
+          "expectedChange": "[project:AT-002] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-301] summary",
+          "role": "button",
+          "name": "View transcript for C-301",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-302] summary",
+          "role": "button",
+          "name": "View transcript for C-302",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-303] summary",
+          "role": "button",
+          "name": "View transcript for C-303",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-304] summary",
+          "role": "button",
+          "name": "View transcript for C-304",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-305] summary",
+          "role": "button",
+          "name": "View transcript for C-305",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-306] summary",
+          "role": "button",
+          "name": "View transcript for C-306",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-307] summary",
+          "role": "button",
+          "name": "View transcript for C-307",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-308] summary",
+          "role": "button",
+          "name": "View transcript for C-308",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-309] summary",
+          "role": "button",
+          "name": "View transcript for C-309",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "css=[data-testid=call-history-row-C-310] summary",
+          "role": "button",
+          "name": "View transcript for C-310",
+          "expectedChange": "[project:AT-003] details opens",
+          "allowlisted": false
+        },
+        {
+          "testid": "followup-approve-FU-1",
+          "role": "button",
+          "name": "Approve draft follow-up (demo, not sent)",
+          "expectedChange": "followUps FU-1 status=approved; pill in followup-FU-1 changes; kpi-followups 3->2; button disabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "followup-approve-FU-2",
+          "role": "button",
+          "name": "Approve draft follow-up (demo, not sent)",
+          "expectedChange": "followUps FU-2 status=approved; kpi-followups decrements; button disabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "followup-approve-FU-3",
+          "role": "button",
+          "name": "Approve draft follow-up (demo, not sent)",
+          "expectedChange": "followUps FU-3 status=approved; kpi-followups decrements; button disabled",
+          "allowlisted": false
+        },
+        {
+          "testid": "followup-approve-FU-4",
+          "role": "button",
+          "name": "Approve draft follow-up (demo, not sent)",
+          "expectedChange": "[requires:completed call with draft setting on, or project AT-003] FU-4 status=approved; kpi-followups decrements",
+          "allowlisted": false
+        },
+        {
+          "testid": "next-step-link",
+          "role": "link",
+          "name": "Next step: Back to AI Applications",
+          "expectedChange": "Navigates to /ai-solutions",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/roi-calculator",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=showcase-top-bar] > a:not([data-testid])",
+          "role": "link",
+          "name": "Showcase home (brand link)",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-staff-slider",
+          "role": "slider",
+          "name": "Staff using AI slider",
+          "expectedChange": "staff set; roi-staff number updates; acd:v1:roi-inputs saved; after Calculate kpi-hours, kpi-value, kpi-net, roi-hours-year update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-staff-dec",
+          "role": "button",
+          "name": "Decrease Staff using AI",
+          "expectedChange": "staff 10->9; roi-staff, roi-staff-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-staff",
+          "role": "spinbutton",
+          "name": "Staff using AI",
+          "expectedChange": "staff set (0-100); roi-staff-slider updates; >100 shows roi-staff-hint 'Maximum is 100'",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-staff-inc",
+          "role": "button",
+          "name": "Increase Staff using AI",
+          "expectedChange": "staff 10->11; roi-staff, roi-staff-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-hours-slider",
+          "role": "slider",
+          "name": "Hours saved per person per week slider",
+          "expectedChange": "hours set; roi-hours number updates; after Calculate kpi-hours, kpi-value, kpi-net update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-hours-dec",
+          "role": "button",
+          "name": "Decrease Hours saved per person per week",
+          "expectedChange": "hours 5->4.5; roi-hours, roi-hours-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-hours",
+          "role": "spinbutton",
+          "name": "Hours saved per person per week",
+          "expectedChange": "hours set (0-40); roi-hours-slider updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-hours-inc",
+          "role": "button",
+          "name": "Increase Hours saved per person per week",
+          "expectedChange": "hours 5->5.5; roi-hours, roi-hours-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-rate-slider",
+          "role": "slider",
+          "name": "Hourly labor cost slider",
+          "expectedChange": "rate set; roi-rate number updates; after Calculate kpi-value, kpi-net, roi-annual-value update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-rate-dec",
+          "role": "button",
+          "name": "Decrease Hourly labor cost",
+          "expectedChange": "rate 45->44; roi-rate, roi-rate-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-rate",
+          "role": "spinbutton",
+          "name": "Hourly labor cost ($)",
+          "expectedChange": "rate set (0-250); roi-rate-slider updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-rate-inc",
+          "role": "button",
+          "name": "Increase Hourly labor cost",
+          "expectedChange": "rate 45->46; roi-rate, roi-rate-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-fee-slider",
+          "role": "slider",
+          "name": "Monthly fee slider",
+          "expectedChange": "fee set; roi-fee number updates; after Calculate roi-annual-fee, kpi-net, roi-annual-net update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-fee-dec",
+          "role": "button",
+          "name": "Decrease Monthly fee",
+          "expectedChange": "fee 1500->1450; roi-fee, roi-fee-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-fee",
+          "role": "spinbutton",
+          "name": "Monthly fee ($)",
+          "expectedChange": "fee set (0-20000); roi-fee-slider updates",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-fee-inc",
+          "role": "button",
+          "name": "Increase Monthly fee",
+          "expectedChange": "fee 1500->1550; roi-fee, roi-fee-slider update",
+          "allowlisted": false
+        },
+        {
+          "testid": "primary-action",
+          "role": "button",
+          "name": "Calculate ROI",
+          "expectedChange": "calculated=true; kpi-hours '2,400', kpi-value '$108,000', kpi-net '$90,000' replace '\u2014'; roi-results renders; roi-findings-empty removed",
+          "allowlisted": false
+        },
+        {
+          "testid": "roi-reset",
+          "role": "button",
+          "name": "Reset inputs",
+          "expectedChange": "Inputs back to defaults (10, 5, 45, 1500); calculated=false (roi-results hidden, KPIs '\u2014'); acd:v1:roi-inputs removed; any blank number box shows its default and hints clear",
+          "allowlisted": false
+        },
+        {
+          "testid": "next-step-link",
+          "role": "link",
+          "name": "Next step: Back to Overview",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        }
+      ]
+    },
+    {
+      "path": "/status",
+      "controls": [
+        {
+          "testid": "css=a[href=\"#main\"]",
+          "role": "link",
+          "name": "Skip to main content",
+          "expectedChange": "[requires:keyboard focus] Focus moves to main#main; no demoStore change by design",
+          "allowlisted": true
+        },
+        {
+          "testid": "css=[data-testid=showcase-top-bar] > a:not([data-testid])",
+          "role": "link",
+          "name": "Showcase home (brand link)",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        },
+        {
+          "testid": "back-to-showcase",
+          "role": "link",
+          "name": "Back to showcase",
+          "expectedChange": "Navigates to /",
+          "allowlisted": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+diff --git a/src/components/shell/ProjectSelector.tsx b/src/components/shell/ProjectSelector.tsx
+--- a/src/components/shell/ProjectSelector.tsx
++++ b/src/components/shell/ProjectSelector.tsx
+@@ -32,7 +32,7 @@
+       <Select.Root
+         value={state.activeProjectId}
+         disabled={!scoped}
+-        onValueChange={(v) => dispatch({ type: "SET_ACTIVE_PROJECT", id: v as ProjectId })}
++        onValueChange={() => {}}
+       >
+         <Select.Trigger
+           id="project-selector"

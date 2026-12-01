@@ -1,0 +1,1 @@
+Seeded bugs for the Phase 1 gate: 01-ea-project-switch-noop.patch, 02-est-qty-readonly.patch, 03-generate-proposal-scroll-only.patch, 04-reset-skips-module.patch, 05-landing-markup-typo.patch, 06-commencement-date-order.patch, 07-hub-bid-hardcoded.patch, 08-390-overflow-contact.patch, 09-pm-noop-tab.patch, 10-caller-name-regex-case.patch

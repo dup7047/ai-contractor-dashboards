@@ -1,0 +1,12 @@
+diff --git a/src/components/showcase/AiApplications.tsx b/src/components/showcase/AiApplications.tsx
+--- a/src/components/showcase/AiApplications.tsx
++++ b/src/components/showcase/AiApplications.tsx
+@@ -27,7 +27,7 @@
+   const est = estimateFor(state, pid);
+   const kpis = [
+     `Firm-wide: ${opportunities.length} found · ${firmWideQualified(state)} qualified`,
+-    `${formatCurrency(est.bid)} bid · ${state.projects[pid].estimate.markupPct}% markup`,
++    `${formatCurrency(est.bid)} bid · ${state.projects[pid].estimate.markupPct}% margin`,
+     `${projects.length} projects in portfolio`,
+     `${risks.length} portfolio risks identified`,
+     `${newLeadCount(state)} new customer leads for ${state.activeProjectId}`,
