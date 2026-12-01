@@ -38,7 +38,7 @@ export function CommandCenterHero() {
       </dl>
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         {modules.map((m) => (
-          <LaunchTile key={m.key} id={m.key} name={m.key === "roi" ? "Business Analytics" : m.name} metric={metrics[m.key]} href={m.route} style={STYLES[m.key]} />
+          <LaunchTile key={m.key} id={m.key} name={m.key === "roi" ? "Business Analytics" : m.name} tagline={m.tagline} metric={metrics[m.key]} href={m.route} style={STYLES[m.key]} />
         ))}
       </div>
     </section>

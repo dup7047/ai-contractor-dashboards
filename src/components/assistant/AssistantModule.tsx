@@ -122,6 +122,7 @@ export function AssistantModule() {
         <KpiCard testId="kpi-calls" value={a.calls.length} label="sample calls" />
         <KpiCard testId="kpi-followups" value={followUpsAwaiting(state)} label="follow-ups" />
       </div>
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
       <section data-testid="panel-workspace" aria-label="Workspace" className={`ea-hero rounded-2xl p-3 sm:p-6 lg:p-8`}>
         <div className={`ea-app grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[150px_minmax(0,1.15fr)_minmax(0,1fr)]`}>
           <AppNav />
@@ -134,11 +135,16 @@ export function AssistantModule() {
           </div>
         </div>
       </section>
+        <Panel title="AI findings" testId="panel-findings" live>
+          <div className="mb-2"><SimulatedBadge /></div>
+          <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
+            <li>Capture contact details and project timing on every call.</li>
+            <li>Confirm a mock site-consultation appointment before ending.</li>
+            <li>{a.leads.length} lead{a.leads.length === 1 ? "" : "s"} captured; {followUpsAwaiting(state)} follow-up{followUpsAwaiting(state) === 1 ? "" : "s"} awaiting approval.</li>
+          </ul>
+        </Panel>
+      </div>
       <PrimaryAction onClick={start}>Start simulated call</PrimaryAction>
-      <Panel title="AI findings" testId="panel-findings" live>
-        <div className="mb-2"><SimulatedBadge /></div>
-        <p className="text-sm">Capture contact and timing; confirm mock appointment.</p>
-      </Panel>
       <Panel title="Call history">
         <CallHistory calls={a.calls} />
       </Panel>
