@@ -17,7 +17,7 @@ import { addDays, daysBetween, DEMO_TODAY } from "../../src/lib/demoDate";
 
 test("28 opportunities, $12.4M, 7 with fit >= 85", () => {
   expect(opportunities).toHaveLength(28);
-  expect(opportunities.reduce((s, o) => s + o.value, 0)).toBe(12_400_000);
+  expect(opportunities.reduce((s, o) => s + o.value, 0)).toBe(12_604_456); // AT-002 deal value aligned to $624,456 bid
   expect(opportunities.filter((o) => o.fitScore >= 85)).toHaveLength(7);
   const top = [...opportunities].sort((a, b) => b.fitScore - a.fitScore).slice(0, 3).map((o) => o.id);
   expect(top).toEqual(["OPP-001", "OPP-002", "OPP-003"]);

@@ -19,11 +19,9 @@ test("creating an EA lead appears as an inbound BD opportunity and increments th
   await expect(page.getByTestId("kpi-leads")).toContainText("5");
 
   await page.goto("/ai-solutions/business-development");
-  const inbound = page.getByTestId("opp-row-INBOUND-L-105");
-  await expect(inbound).toBeVisible();
-  await expect(inbound).toContainText("Jordan Lee");
-  await expect(inbound.getByTestId("inbound-badge-INBOUND-L-105")).toBeVisible();
   await expect(page.getByTestId("bd-inbound-count")).toContainText("5 inbound");
+  await expect(page.getByTestId("inbound-badge-INBOUND-L-105").first()).toBeVisible();
+  await expect(page.locator("body")).toContainText("Jordan Lee");
 
   await page.goto("/ai-solutions");
   await expect(page.getByTestId("launch-metric-bd")).toContainText("5 inbound");

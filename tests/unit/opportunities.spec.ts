@@ -20,7 +20,7 @@ test("verbal range parses", () => {
 });
 
 test("full set summary", () => {
-  expect(summarizeOpportunities(opportunities, {})).toEqual({ qualified: 7, discovered: 28, pipeline: 12400000 });
+  expect(summarizeOpportunities(opportunities, {})).toEqual({ qualified: 7, discovered: 28, pipeline: 12604456 });
   expect(summarizeOpportunities(opportunities, { "OPP-001": "rejected" }).qualified).toBe(6);
 });
 
