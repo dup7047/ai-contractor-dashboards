@@ -103,7 +103,13 @@ export function AssistantModule() {
     setBookingMsg("Call ended before completion. No lead created (mock).");
   };
   const meta = moduleByKey("assistant");
-  const lastText = call && call.turns.length ? call.turns[call.turns.length - 1].text : "Start a simulated call to see the live transcript.";
+  const sample = a.calls.find((c) => c.id === "C-001");
+  const sampleLine = sample ? sample.transcript[sample.transcript.length - 1] : undefined;
+  const lastText = call && call.turns.length
+    ? call.turns[call.turns.length - 1].text
+    : sampleLine
+      ? `Sample past call ${sample!.id} (simulated transcript): ${sampleLine.speaker === "AI" ? "AI receptionist" : "Caller"}: "${sampleLine.text}"`
+      : "Start a simulated call to see the live transcript.";
 
   return (
     <div className="flex flex-col gap-4">
