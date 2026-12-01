@@ -35,7 +35,7 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
   await page.goto("/ai-solutions/document-intelligence");
   await expect(page.getByTestId("finding-F-LD")).toBeVisible();
-  await page.goto("/");
+  await page.goto("/ai-solutions");
   await expect(page.getByTestId("story-panel")).toContainText("0/5");
   expect(info.project.name).toBeTruthy();
 });
@@ -115,7 +115,7 @@ test("reset after persisted edits in several modules restores seeds, also after 
     await expect(page.getByTestId("kpi-calls")).toContainText("8");
     await expect(page.getByTestId("kpi-followups")).toContainText("3");
     await expect(page.getByTestId("followup-FU-1")).toContainText("Draft, awaiting approval");
-    await page.goto("/");
+    await page.goto("/ai-solutions");
     await expect(page.getByTestId("story-panel")).toContainText("0/5");
   };
   await checks();

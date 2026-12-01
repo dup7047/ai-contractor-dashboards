@@ -8,7 +8,7 @@ import { useDemo } from "@/state/DemoStateProvider";
 import { SiteCamera } from "@/components/media/SiteCamera";
 import type { ProjectId } from "@/state/types";
 import { Gantt, effectiveDates, groupOf } from "./Gantt";
-import { BarChartIcon, CalendarIcon, CameraIcon, ExternalIcon, FileTextIcon, PauseIcon, PlayIcon, SettingsIcon } from "./icons";
+import { BarChartIcon, CalendarIcon, CameraIcon, ExternalIcon, FileTextIcon, SettingsIcon } from "./icons";
 
 const NAV: { label: string; href: string; Icon: typeof CameraIcon }[] = [
   { label: "Site cameras", href: "#site-photos", Icon: CameraIcon },
@@ -23,22 +23,6 @@ const TABS = [
   { key: "pm", label: "12:30 – 16:30", breaks: ["1. 14:00 – 14:15 (00:15h)"], hours: "3.75 hours" },
 ];
 
-function CameraView({ playing, speed }: { playing: boolean; speed: number }) {
-  return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Simulated site camera frame: aerial view of a concrete deck with crew and formwork" className="h-auto w-full">
-      <rect width="320" height="180" fill="#1f2a1f" />
-      <polygon points="0,0 110,0 70,180 0,180" fill="#2f4a2a" />
-      <polygon points="200,0 320,0 320,180 250,180" fill="#3a5a30" />
-      <polygon points="70,40 250,24 280,150 40,160" fill="#a8adb3" />
-      <polygon points="70,40 250,24 280,150 40,160" fill="none" stroke="#e11d48" strokeWidth="1.5" />
-      <g stroke="#6b7280" strokeWidth="2"><path d="M100 38 L88 158" /><path d="M150 34 L140 156" /><path d="M200 30 L196 154" /></g>
-      <rect x="120" y="70" width="22" height="14" fill="#f59e0b" /><rect x="190" y="96" width="26" height="12" fill="#f59e0b" />
-      <circle cx="168" cy="110" r="4" fill="#0f766e" /><circle cx="96" cy="120" r="4" fill="#0f766e" />
-      <text x="8" y="14" fontSize="9" fill="#e5e7eb" fontFamily="monospace">CAM 2 · {playing ? "LIVE REPLAY" : "PAUSED"} · {speed}x</text>
-    </svg>
-  );
-}
-
 export function ScheduleApp() {
   const { state, dispatch } = useDemo();
   const pid = state.activeProjectId;
@@ -46,9 +30,6 @@ export function ScheduleApp() {
   const [sel, setSel] = useState("drywall");
   const [tab, setTab] = useState("am");
   const [navKey, setNavKey] = useState("Schedule");
-  const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
-  const [pos, setPos] = useState(35);
   const task = tasks.find((t) => t.id === sel) ?? tasks[0];
   const { start, end } = effectiveDates(task);
   const proj = projects.find((p) => p.id === pid);

@@ -17,6 +17,8 @@ A fictional, front-end-only demo for **Atlas Construction** (a made-up company).
 - The demo date is fixed at **Dec 1, 2026** so output is repeatable.
 - The in-app `/status` page lists every feature as Live, Simulated or Future.
 
+Photo credits for the self-hosted hero, site, and avatar images are in [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md).
+
 ## Setup
 
 Requires Node 22.

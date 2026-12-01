@@ -17,7 +17,7 @@ const MODULE_ROUTES = [
 ];
 
 export function isModuleRoute(pathname: string | null | undefined): boolean {
-  const p = (pathname ?? "/").replace(/\/+$/, "");
+  const p = (pathname ?? "/").replace(/\/+$/, "") || "/";
   return MODULE_ROUTES.includes(p);
 }
 
@@ -25,16 +25,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   if (!isModuleRoute(pathname)) {
-    const landing = (pathname ?? "/").replace(/\/+$/, "") === "";
+    const path = (pathname ?? "/").replace(/\/+$/, "") || "/";
+    const landing = path === "/";
     return (
       <div data-testid="app-shell" className="min-h-screen">
-        <ShowcaseTopBar back={!landing} />
-        <div className="mx-auto max-w-[1280px] px-4 pb-10 pt-3 lg:px-8">
+        <ShowcaseTopBar back={!landing} landingLinks={landing} />
+        <div className={landing ? "px-4 lg:px-8" : "mx-auto max-w-[1280px] px-4 lg:px-8"}>
           <DemoBanner />
-          <main id="main" tabIndex={-1} className="mt-4 outline-none">
-            {children}
-          </main>
         </div>
+        <main id="main" tabIndex={-1} className={landing ? "outline-none" : "mx-auto max-w-[1280px] px-4 pb-10 pt-3 lg:px-8 outline-none"}>
+          {children}
+        </main>
       </div>
     );
   }

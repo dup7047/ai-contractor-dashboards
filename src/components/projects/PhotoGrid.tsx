@@ -10,7 +10,7 @@ export function PhotoGrid() {
   const list = photosByProject[state.activeProjectId];
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold text-muted">Sample photos for the active project · credits in README</p>
+      <p className="mb-2 text-xs font-semibold text-muted">Sample photos for the active project · credits in PHOTO-CREDITS.md</p>
       <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
         {list.map((p) => (
           <li key={p.id}>
