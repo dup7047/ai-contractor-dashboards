@@ -80,6 +80,10 @@ export interface PmState {
   reviewedRiskIds: string[];
   inspectedRiskId: string | null;
   tasks: Task[];
+  /** Presenter edits: progress percent by progress item key. Absent = seed value. */
+  progressEdits?: Record<string, number>;
+  /** Presenter edits: delay days by Gantt task id. Absent = seed value. */
+  delayEdits?: Record<string, number>;
 }
 
 export interface ProjectState {
