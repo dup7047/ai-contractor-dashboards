@@ -97,8 +97,8 @@ test("Docs: risk register, missing facts, obligation calendar", async ({ page })
   await expect(page.getByTestId("obligation-completion")).toContainText("May 1, 2027");
   await expect(page.getByTestId("obligation-change-notice")).toContainText("5 business days");
   await expect(page.getByTestId("obligation-calendar").locator('[data-testid^="obligation-pay-"]')).toHaveCount(6);
-  await expect(page.getByTestId("obligation-pay-2027-01")).toContainText("Jan 25, 2027");
-  await expect(page.getByTestId("obligation-pay-2027-06")).toContainText("Jun 25, 2027");
+  await expect(page.getByTestId("obligation-pay-2026-11")).toContainText("Nov 25, 2026");
+  await expect(page.getByTestId("obligation-pay-2027-04")).toContainText("Apr 25, 2027");
 });
 
 test("Docs: Q&A cites a clause, unknown questions are not found", async ({ page }) => {
