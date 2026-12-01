@@ -8,9 +8,8 @@ import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { CalcIcon, ChartIcon, ListIcon } from "./icons";
 import "./estimation.css";
-import { PROJECT_TYPES } from "@/data/rates";
 import { sampleScopes } from "@/data/sampleScope";
-import { projectById } from "@/data/projects";
+import { projectById, projectTypeById } from "@/data/projects";
 import { quotesByProject, quotePackageByProject } from "@/data/quotes";
 import type { CostLine, Finish } from "@/data/types";
 import { downloadText } from "@/lib/download";
@@ -19,7 +18,7 @@ import { formatCurrency } from "@/lib/format";
 import { buildProposal } from "@/lib/proposal";
 import { compareQuotes } from "@/lib/quotes";
 import { MAX_SQFT, MIN_SQFT } from "./ScopeForm";
-import { useDemo } from "@/state/DemoStateProvider";
+import { useDemoStore } from "@/lib/demoStore";
 import type { EstimateState } from "@/state/types";
 import { CostChart } from "./CostChart";
 import { CostTable } from "./CostTable";
@@ -32,16 +31,24 @@ import { Stepper } from "./Stepper";
 
 
 export function EstimationModule() {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch, draftEstimate, approveEstimate } = useDemoStore();
   const id = state.activeProjectId;
   const project = projectById(id);
   const e = state.projects[id].estimate;
-  const [projectType, setProjectType] = useState<string>(PROJECT_TYPES[0]);
+  const [typeOverride, setTypeOverride] = useState<Record<string, string>>({});
+  const projectType = typeOverride[id] ?? projectTypeById[id];
+  const setProjectType = (t: string) => setTypeOverride((m) => ({ ...m, [id]: t }));
   const [note, setNote] = useState("");
   const est = useMemo(() => computeEstimate(e.sqft, e.finish, e.markupPct, e.overrides), [e.sqft, e.finish, e.markupPct, e.overrides]);
   const cmp = useMemo(() => compareQuotes(quotesByProject[id]), [id]);
   const chosen = cmp.ranked.find((q) => q.id === e.selectedQuoteId) ?? null;
-  const patch = (p: Partial<EstimateState>) => dispatch({ type: "EST_PATCH", projectId: id, patch: p });
+  const FIGURE_KEYS = ["sqft", "finish", "markupPct", "overrides", "selectedQuoteId"] as const;
+  const patch = (p: Partial<EstimateState>) => {
+    // An approval only covers the figures it was given on: changing them drops it back to draft.
+    const changed = FIGURE_KEYS.some((k) => k in p && JSON.stringify(p[k]) !== JSON.stringify(e[k]));
+    dispatch({ type: "EST_PATCH", projectId: id, patch: p });
+    if (changed && e.proposal === "approved") draftEstimate(id);
+  };
 
   const scopeChange = (p: Partial<EstimateState>) => {
     const hadOverrides = Object.keys(e.overrides).length > 0;
@@ -145,13 +152,17 @@ export function EstimationModule() {
       </div>
       <PrimaryAction onClick={() => patch({ proposal: e.proposal === "approved" ? "approved" : "draft" })}>Generate proposal</PrimaryAction>
       <MarginCallout markupPct={e.markupPct} margin={est.margin} />
-      <ProposalPreview
-        proposal={proposal}
-        projectId={id}
-        approved={e.proposal === "approved"}
-        onDownload={() => downloadText(`atlas-${id}-proposal-draft.txt`, proposal.text)}
-        onApprove={() => patch({ proposal: "approved" })}
-      />
+      {e.proposal === "none" ? (
+        <p data-testid="proposal-empty" className="rounded-xl border border-dashed border-border bg-card px-4 py-3 text-sm text-muted">Use “Generate proposal” to draft a proposal from the figures above.</p>
+      ) : (
+        <ProposalPreview
+          proposal={proposal}
+          projectId={id}
+          approved={e.proposal === "approved"}
+          onDownload={() => downloadText(`atlas-${id}-proposal-draft.txt`, proposal.text)}
+          onApprove={() => approveEstimate(id)}
+        />
+      )}
       <CostTable
        est={est}
        finish={e.finish}

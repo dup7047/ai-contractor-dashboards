@@ -19,6 +19,13 @@ export const estimateSeeds: Record<ProjectId, { sqft: number; finish: "standard"
   "AT-003": { sqft: 3000, finish: "standard", markupPct: 15 },
 };
 
+/** Per-project estimate type (proposal wording). */
+export const projectTypeById: Record<ProjectId, string> = {
+  "AT-001": "Commercial office renovation",
+  "AT-002": "Residential renovation",
+  "AT-003": "Retail fit-out",
+};
+
 export function projectById(id: string): Project {
   return projects.find((p) => p.id === id) ?? projects[0];
 }

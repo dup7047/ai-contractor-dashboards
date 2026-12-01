@@ -10,6 +10,9 @@ test("Estimation: workspace lines and markup are editable and reset restores", a
   const proposal = () => t("proposal-preview").innerText();
 
   await expect(t("est-summary-materials-input")).toBeVisible();
+  await expect(t("proposal-preview")).toHaveCount(0);
+  await page.getByTestId("primary-action").click();
+  await expect(t("proposal-preview")).toBeVisible();
   const vp = page.viewportSize()!;
   for (const id of ["est-summary-materials-inc", "est-summary-markup-inc"]) {
     const box = (await t(id).boundingBox())!;
@@ -45,6 +48,8 @@ test("Estimation: workspace lines and markup are editable and reset restores", a
   await t("reset-demo").click();
   await expect.poll(bid).toBe(bid0);
   expect(await cost()).toBe(cost0);
+  await expect(t("proposal-preview")).toHaveCount(0);
+  await t("primary-action").click();
   expect(await proposal()).toBe(prop0);
   await expect(t("est-summary-materials-input")).toHaveValue(String(mat0));
   await expect(t("kpi-markup")).toHaveText(mk0);
