@@ -14,7 +14,7 @@ test("PM: KPIs, progress, schedule, subcontractors, photos", async ({ page }) =>
   await expect(page.getByTestId("progress-electrical")).toContainText("Floor 2 complete");
   await expect(page.getByTestId("progress-plumbing")).toContainText("80%");
   await expect(page.getByTestId("progress-drywall")).toContainText("Delayed 3 days");
-  await expect(page.getByTestId("report-field-workforce")).toHaveCount(0);
+  await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
   // portfolio
   const rows = page.getByTestId("portfolio-table").locator("tbody tr");
   await expect(rows).toHaveCount(8);
@@ -46,7 +46,7 @@ test("PM: KPIs, progress, schedule, subcontractors, photos", async ({ page }) =>
 test("PM: default note produces the report, recommended action, download and print", async ({ page }) => {
   await page.goto(PM);
   await expect(page.getByTestId("site-note-input")).toHaveValue(/12 workers on site/);
-  await expect(page.getByTestId("report-download")).toHaveCount(0);
+  await expect(page.getByTestId("report-download")).toBeVisible();
   await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("report-field-workforce")).toContainText("12 workers");
   await expect(page.getByTestId("report-field-electrical")).toContainText("Second floor complete");
@@ -160,9 +160,9 @@ test("PM: assigning a draft follow-up adds it to the task queue until approved",
   await expect(page.getByTestId("task-T-3")).toContainText("Assigned (demo)");
 });
 
-test("PM: follow-up without a report uses the generic task title", async ({ page }) => {
+test("PM: follow-up on first load uses the pre-populated report action", async ({ page }) => {
   await page.goto(PM);
   await page.getByTestId("followup-assign").click();
-  await expect(page.getByTestId("task-T-3")).toContainText("Review today's site report and confirm follow-ups");
+  await expect(page.getByTestId("task-T-3")).toContainText(REC);
   await expect(page.getByTestId("task-T-3")).toContainText("Project manager");
 });

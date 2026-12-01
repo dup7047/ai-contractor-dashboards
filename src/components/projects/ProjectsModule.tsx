@@ -50,13 +50,19 @@ export function ProjectsModule() {
     }
   }, [pm.report]);
 
+  useEffect(() => {
+    if (!pm.report) patch({ report: parseSiteNote(pm.siteNote) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, pm.report]);
+  const report = pm.report ?? parseSiteNote(pm.siteNote);
+
   const generate = () => {
     generated.current = true;
     patch({ report: parseSiteNote(pm.siteNote) });
   };
   const label = `${project.id} · ${project.name}`;
   const assign = (assignee: string) => {
-    const action = pm.report?.fields.recommendedAction.value;
+    const action = report.fields.recommendedAction.value;
     const title = action && action !== "Unknown" ? action : "Review today's site report and confirm follow-ups";
     const n = pm.tasks.length + 1;
     patch({ tasks: [...pm.tasks, { id: `T-${n}`, title, assignee, due: addDays(DEMO_TODAY, 2), status: "draft" }] });
@@ -64,9 +70,9 @@ export function ProjectsModule() {
 
   const meta = moduleByKey("pm");
   const kpis = [
-    { key: "active-jobs", value: projects.length, label: "active jobs", sub: "across the portfolio" },
+    { key: "active-jobs", value: projects.length, label: "active jobs", sub: "" },
     { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review` },
-    { key: "deadlines", value: deadlines, label: "deadlines", sub: "within 14 days" },
+    { key: "deadlines", value: deadlines, label: "deadlines", sub: "" },
   ];
   return (
     <div className="flex flex-col gap-5">
@@ -76,15 +82,13 @@ export function ProjectsModule() {
       </header>
       <div className="grid gap-3 sm:grid-cols-3">
         {kpis.map((k, i) => (
-          <div key={k.key} data-testid={`kpi-${k.key}`} style={{ animationDelay: `${i * 60}ms` }} className="pm-card pm-rise rounded-2xl border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,.04),0_6px_20px_-12px_rgba(15,23,42,.14)]">
-            <div className="text-[28px] font-bold leading-none tabular-nums text-teal-700">{k.value}</div>
-            <div className="mt-1.5 text-sm font-medium text-slate-800">{k.label}</div>
-            <div className="text-xs text-muted">{k.sub}</div>
+          <div key={k.key} data-testid={`kpi-${k.key}`} style={{ animationDelay: `${i * 60}ms` }} className="pm-card pm-rise flex flex-wrap items-baseline gap-x-2 rounded-2xl border border-teal-700/30 bg-teal-50 px-5 py-3.5 shadow-sm">
+            <span className="text-[26px] font-bold leading-none tabular-nums text-teal-800">{k.value}</span>
+            <span className="text-base font-semibold text-slate-900">{k.label}</span>
+            {k.sub && <span className="text-xs text-slate-700">· {k.sub}</span>}
           </div>
         ))}
       </div>
-
-      <ScheduleApp />
 
       <div className="grid gap-5 lg:grid-cols-3">
         <Card title="Workspace" testId="panel-workspace" className="lg:col-span-2"><ProgressList projectId={id} /></Card>
@@ -92,7 +96,7 @@ export function ProjectsModule() {
           <div className="mb-2"><SimulatedBadge /></div>
           <div className="space-y-2 text-sm text-slate-800">
             <p>Confirm revised drywall delivery; review finishing dependency.</p>
-            {pm.report && pm.report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {pm.report.fields.recommendedAction.value}</p>}
+            {report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {report.fields.recommendedAction.value}</p>}
           </div>
         </Card>
       </div>
@@ -100,16 +104,18 @@ export function ProjectsModule() {
       <Card title="Daily Site Reporting Assistant" id="daily-report" icon={<span className="grid h-8 w-8 place-items-center rounded-full bg-teal-50 text-teal-700"><MicIcon width={18} height={18} /></span>}>
         <div className="flex flex-col gap-4">
           <SiteNoteForm value={pm.siteNote} onChange={(v) => patch({ siteNote: v })} />
-          <PrimaryAction onClick={generate} className="shadow-[0_6px_16px_-8px_rgba(15,118,110,.7)] transition hover:-translate-y-px">Generate construction report</PrimaryAction>
+          <PrimaryAction onClick={generate} className="shadow-[0_6px_16px_-8px_rgba(15,118,110,.7)] transition hover:-translate-y-px">Generate daily report</PrimaryAction>
           <div ref={reportRef}>
             <DailyReport
-              report={pm.report}
+              report={report}
               projectLabel={label}
-              onDownload={() => pm.report && downloadText(`atlas-${id}-daily-report-${DEMO_TODAY}.txt`, reportToText(pm.report, id, project.name))}
+              onDownload={() => downloadText(`atlas-${id}-daily-report-${DEMO_TODAY}.txt`, reportToText(report, id, project.name))}
             />
           </div>
         </div>
       </Card>
+
+      <ScheduleApp />
 
       <Card title="Portfolio"><PortfolioTable activeId={id} /></Card>
       <Card title="Subcontractor assignments"><SubcontractorTable /></Card>
