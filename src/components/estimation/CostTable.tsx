@@ -135,7 +135,9 @@ export function CostTable({
           </tfoot>
         </table>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <details data-testid="est-figures-details" className="group">
+        <summary className="cursor-pointer rounded-md py-1 text-xs font-bold text-ink">Overhead, profit, cost and price figures</summary>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Group title="Overhead Figures" delay={"est-d1"}>
           <Figure label="Overhead (% of direct cost)" value={`${f.overheadPct.toFixed(2)}%`} ok />
           <Figure label="Overhead ($)" value={formatCurrency(f.overhead)} ok />
@@ -153,6 +155,7 @@ export function CostTable({
           <Figure label="Total price ($)" value={formatCurrency(est.bid)} ok />
         </Group>
       </div>
+      </details>
     </section>
   );
 }

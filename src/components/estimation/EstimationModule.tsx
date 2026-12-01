@@ -82,6 +82,14 @@ export function EstimationModule() {
         <Panel title="Workspace" testId="panel-workspace" titleClassName="text-navy-900" className="lg:col-span-2">
         <div className="flex flex-col gap-4">
           <p className="text-xs text-muted">Project {project.id} · {project.name}</p>
+          <dl data-testid="est-summary-rows" className="border-t border-border">
+            {([["Materials", est.lines.materials], ["Labor", est.lines.labor], ["Subcontractors", est.lines.subcontractors], ["Other", est.lines.other]] as const).map(([k, v]) => (
+              <div key={k} data-testid={`est-summary-${k.toLowerCase()}`} className="flex items-center justify-between border-b border-border py-2 text-sm">
+                <dt className="text-muted">{k}</dt>
+                <dd className="font-semibold tabular-nums text-ink">{formatCurrency(v)}</dd>
+              </div>
+            ))}
+          </dl>
           <CostChart est={est} />
           <ScopeForm
             projectType={projectType}
@@ -94,19 +102,6 @@ export function EstimationModule() {
             onSqft={(n) => scopeChange({ sqft: n })}
             onFinish={(f: Finish) => scopeChange({ finish: f })}
             onMarkup={(n) => patch({ markupPct: n })}
-          />
-          <CostTable
-            est={est}
-            finish={e.finish}
-            sqft={e.sqft}
-            markupPct={e.markupPct}
-            overrides={e.overrides}
-            onOverride={(l: CostLine, v) => patch({ overrides: { ...e.overrides, [l]: v } })}
-            onReset={(l: CostLine) => {
-              const next = { ...e.overrides };
-              delete next[l];
-              patch({ overrides: next });
-            }}
           />
         </div>
         </Panel>
@@ -139,16 +134,27 @@ export function EstimationModule() {
       </div>
       <PrimaryAction onClick={() => patch({ proposal: e.proposal === "approved" ? "approved" : "draft" })}>Generate proposal</PrimaryAction>
       <MarginCallout markupPct={e.markupPct} margin={est.margin} />
+      <ProposalPreview
+        proposal={proposal}
+        projectId={id}
+        approved={e.proposal === "approved"}
+        onDownload={() => downloadText(`atlas-${id}-proposal-draft.txt`, proposal.text)}
+        onApprove={() => patch({ proposal: "approved" })}
+      />
+      <CostTable
+       est={est}
+       finish={e.finish}
+       sqft={e.sqft}
+       markupPct={e.markupPct}
+       overrides={e.overrides}
+       onOverride={(l: CostLine, v) => patch({ overrides: { ...e.overrides, [l]: v } })}
+       onReset={(l: CostLine) => {
+         const next = { ...e.overrides };
+         delete next[l];
+         patch({ overrides: next });
+       }}
+     />
       <QuoteComparison cmp={cmp} selectedId={e.selectedQuoteId} onSelect={(q) => patch({ selectedQuoteId: q })} />
-      {e.proposal !== "none" && (
-        <ProposalPreview
-          proposal={proposal}
-          projectId={id}
-          approved={e.proposal === "approved"}
-          onDownload={() => downloadText(`atlas-${id}-proposal-draft.txt`, proposal.text)}
-          onApprove={() => patch({ proposal: "approved" })}
-        />
-      )}
       <ScopeExtractor
         onApply={(s) => {
           const p: Partial<EstimateState> = {};
