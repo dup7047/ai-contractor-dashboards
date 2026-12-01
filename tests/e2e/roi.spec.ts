@@ -41,6 +41,7 @@ async function expectOutputs(page: Page, i: Inputs) {
 
 test("ROI: defaults", async ({ page }) => {
   await page.goto("/roi-calculator");
+  await page.getByTestId("primary-action").click();
   await expect(page.getByTestId("roi-staff")).toHaveValue("10");
   await expect(page.getByTestId("roi-hours")).toHaveValue("5");
   await expect(page.getByTestId("roi-rate")).toHaveValue("45");
@@ -54,6 +55,7 @@ test("ROI: defaults", async ({ page }) => {
 
 test("ROI: each input changes the outputs exactly", async ({ page }) => {
   await page.goto("/roi-calculator");
+  await page.getByTestId("primary-action").click();
   const cur: Inputs = { staff: 10, hours: 5, rate: 45, fee: 1500 };
   for (const [k, v] of [["staff", 25], ["hours", 8], ["rate", 80], ["fee", 4000]] as const) {
     await setInputs(page, { [k]: v });
@@ -67,6 +69,7 @@ test("ROI: each input changes the outputs exactly", async ({ page }) => {
 
 test("ROI: two more input sets, including a fractional one and a negative net", async ({ page }) => {
   await page.goto("/roi-calculator");
+  await page.getByTestId("primary-action").click();
   const a: Inputs = { staff: 20, hours: 2, rate: 50, fee: 2000 };
   await setInputs(page, a);
   await expectOutputs(page, a);
@@ -96,6 +99,7 @@ test("ROI: two more input sets, including a fractional one and a negative net", 
 
 test("ROI: sliders mirror the number fields and drive the outputs", async ({ page }) => {
   await page.goto("/roi-calculator");
+  await page.getByTestId("primary-action").click();
   await page.getByTestId("roi-staff-slider").fill("40");
   await expect(page.getByTestId("roi-staff")).toHaveValue("40");
   await page.getByTestId("roi-hours-slider").fill("2");
@@ -113,6 +117,7 @@ test("ROI: sliders mirror the number fields and drive the outputs", async ({ pag
 
 test("ROI: disclaimer", async ({ page }) => {
   await page.goto("/roi-calculator");
+  await page.getByTestId("primary-action").click();
   const d = page.getByTestId("roi-disclaimer");
   await expect(d).toBeVisible();
   await expect(d).toContainText(/excludes setup/i);
