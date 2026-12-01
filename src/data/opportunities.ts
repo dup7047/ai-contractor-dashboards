@@ -1,6 +1,6 @@
 import type { FitFactors, ProjectId, OppStage, OppType, Opportunity } from "./types";
 
-/** Deterministic split of a fit score into the four weighted factors (max 40/25/20/15). */
+/** Fixed split of a fit score into the four weighted factors (max 40/25/20/15). */
 export function splitFit(fit: number): FitFactors {
   const sector = Math.round(fit * 0.4);
   const location = Math.round(fit * 0.25);

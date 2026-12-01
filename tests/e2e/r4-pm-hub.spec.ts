@@ -80,3 +80,33 @@ test("landing is firm-wide; hub and BD qualified are project-scoped", async ({ p
   await page.goto("/ai-solutions/business-development");
   await expect(page.getByTestId("kpi-qualified")).toContainText("1");
 });
+
+test("R4 A/D/E/H/I: labeled counts, no 'deterministic', hub names, no tagline, PM panels", async ({ page }) => {
+  // A: landing figures are labeled firm-wide
+  await page.goto("/");
+  await expect(page.getByTestId("solution-kpi-bd")).toContainText("28 opportunities found firm-wide");
+  await expect(page.getByTestId("solution-kpi-bd")).toContainText("7 qualified firm-wide");
+
+  // A + H: hub risk/qualified labels name their scope; no colored tagline line
+  await page.goto(HUB);
+  await waitHydrated(page);
+  await expect(page.getByTestId("hero-command-center")).toContainText("Site risks on AT-001");
+  await expect(page.getByTestId("launch-metric-documents")).toContainText("3 portfolio risks · 1 on AT-001");
+  await expect(page.getByTestId("hero-command-center")).toContainText("Qualified on AT-001");
+  await expect(page.locator("[data-testid^='launch-tagline-']")).toHaveCount(0);
+  await expect(page.getByTestId("launch-tile-bd")).not.toContainText("Win more contracts");
+  await expect(page.getByTestId("launch-tile-estimation")).not.toContainText("Protect profit margins");
+  // D: no "deterministic" on module pages
+  await expect(page.locator("body")).not.toContainText(/deterministic/i);
+
+  // E: sidebar and h1 use hub card names
+  await page.goto(PM);
+  await waitHydrated(page);
+  await expect(page.getByTestId("module-title")).toHaveText("Project Management");
+  await expect(page.getByTestId("nav-link-projects")).toHaveText("Project Management");
+  await expect(page.locator("body")).not.toContainText(/deterministic/i);
+
+  // I: findings panel lists the project's risk alerts; KPI cards are white
+  await expect(page.getByTestId("pm-finding-risks").locator("li").first()).toBeVisible();
+  await expect(page.getByTestId("kpi-risks")).toHaveClass(/bg-white/);
+});

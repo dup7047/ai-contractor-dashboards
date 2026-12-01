@@ -16,7 +16,7 @@ import { useDemo } from "@/state/DemoStateProvider";
 import type { PmState } from "@/state/types";
 import "./pm.css";
 import { Card } from "./Card";
-import { MicIcon } from "./icons";
+import { BarChartIcon, CalendarIcon, MicIcon, SparklesIcon } from "./icons";
 import { ScheduleApp } from "./ScheduleApp";
 import { DailyReport } from "./DailyReport";
 import { PhotoGrid } from "./PhotoGrid";
@@ -82,9 +82,9 @@ export function ProjectsModule() {
 
   const meta = moduleByKey("pm");
   const kpis = [
-    { key: "active-jobs", value: projects.length, label: "jobs in portfolio", sub: "" },
-    { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review · ${risks.filter((r) => r.projectId === id).length} on ${id}, ${risks.length - risks.filter((r) => r.projectId === id).length} portfolio-wide` },
-    { key: "deadlines", value: deadlines, label: "deadlines", sub: "" },
+    { key: "active-jobs", value: projects.length, label: "jobs in portfolio", sub: "", icon: <BarChartIcon width={20} height={20} />, tint: "bg-teal-100 text-teal-800" },
+    { key: "risks", value: risks.length, label: "risks", sub: `${awaiting} awaiting review · ${risks.filter((r) => r.projectId === id).length} on ${id}, ${risks.length - risks.filter((r) => r.projectId === id).length} portfolio-wide`, icon: <SparklesIcon width={20} height={20} />, tint: "bg-orange-100 text-orange-800" },
+    { key: "deadlines", value: deadlines, label: "deadlines", sub: "", icon: <CalendarIcon width={20} height={20} />, tint: "bg-blue-100 text-blue-800" },
   ];
   return (
     <div className="flex flex-col gap-5">
@@ -94,10 +94,15 @@ export function ProjectsModule() {
       </header>
       <div className="grid gap-3 sm:grid-cols-3">
         {kpis.map((k, i) => (
-          <div key={k.key} data-testid={`kpi-${k.key}`} style={{ animationDelay: `${i * 60}ms` }} className="pm-card pm-rise flex flex-wrap items-baseline gap-x-2 rounded-2xl border border-teal-700/30 bg-teal-50 px-5 py-3.5 shadow-sm">
-            <span className="text-[26px] font-bold leading-none tabular-nums text-teal-800">{k.value}</span>
-            <span className="text-base font-semibold text-slate-900">{k.label}</span>
-            {k.sub && <span className="text-xs text-slate-700">· {k.sub}</span>}
+          <div key={k.key} data-testid={`kpi-${k.key}`} style={{ animationDelay: `${i * 60}ms` }} className="pm-card pm-rise flex items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-5 py-3.5 shadow-sm">
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${k.tint}`}>{k.icon}</span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-2">
+                <span className="text-[26px] font-bold leading-none tabular-nums text-slate-900">{k.value}</span>
+                <span className="text-base font-semibold text-slate-900">{k.label}</span>
+              </div>
+              {k.sub && <div className="text-xs text-slate-700">{k.sub}</div>}
+            </div>
           </div>
         ))}
       </div>
@@ -108,6 +113,14 @@ export function ProjectsModule() {
           <div className="mb-2"><SimulatedBadge /></div>
           <div className="space-y-2 text-sm text-slate-800">
             <p data-testid="pm-finding">{finding}</p>
+            <ul data-testid="pm-finding-risks" className="space-y-1.5">
+              {risks.map((r) => (
+                <li key={r.id} className="rounded-lg border border-[#e5e7eb] bg-slate-50 px-2.5 py-1.5">
+                  <span className="font-semibold text-ink">{r.title}</span> <span className="text-xs text-muted">· {r.projectId} · {r.severity}</span>
+                  <p className="text-xs text-slate-700">{r.suggestedAction}</p>
+                </li>
+              ))}
+            </ul>
             {report && report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {report.fields.recommendedAction.value}</p>}
           </div>
         </Card>

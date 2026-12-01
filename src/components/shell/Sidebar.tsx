@@ -32,7 +32,6 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           <nav aria-label="Main navigation" className="flex-1">
             <NavLinks onNavigate={onClose} />
           </nav>
-          <p className="mx-3 border-t border-white/10 pt-3 text-xs text-slate-300">Simulated AI · fictional data</p>
         </aside>
       </div>
     </>

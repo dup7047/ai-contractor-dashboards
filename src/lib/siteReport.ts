@@ -110,7 +110,7 @@ export function reportToText(report: SiteReport, projectId: string, projectName:
   const lines = [
     `DAILY SITE REPORT: ${projectId} ${projectName}`,
     `Date: ${formatDate(DEMO_TODAY, "weekday")}`,
-    "Simulated AI · deterministic demo output",
+    "Simulated AI",
     "",
   ];
   for (const k of REPORT_FIELD_KEYS) lines.push(`${REPORT_FIELD_LABELS[k]}: ${report.fields[k]?.value ?? "Unknown"}`);

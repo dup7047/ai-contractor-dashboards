@@ -23,12 +23,12 @@ export function ScheduleList({ tasks }: { tasks: GanttTask[] }) {
             const { start, end } = effectiveDates(t);
             const status = t.delayedDays ? `Delayed ${t.delayedDays} days` : end < DEMO_TODAY ? "Complete" : start <= DEMO_TODAY ? "In progress" : "Scheduled";
             return (
-              <tr key={t.id} className="border-b border-[#eef0f3]">
-                <th scope="row" className="px-3 py-2 font-medium text-ink">{t.name}</th>
+              <tr key={t.id} className={`border-b border-[#eef0f3] ${t.delayedDays ? "text-orange-800" : ""}`}>
+                <th scope="row" className={`px-3 py-2 font-medium ${t.delayedDays ? "text-orange-800" : "text-ink"}`}>{t.name}</th>
                 <td className="px-3 py-2">{formatDate(start)}</td>
                 <td className="px-3 py-2">{formatDate(end)}</td>
                 <td className="px-3 py-2">{t.dependsOn ? tasks.find((x) => x.id === t.dependsOn)?.name : "None"}</td>
-                <td className="px-3 py-2"><StatusPill tone={t.delayedDays ? "warn" : status === "Complete" ? "ok" : "neutral"}>{status}</StatusPill></td>
+                <td className="px-3 py-2"><StatusPill tone={t.delayedDays ? "orange" : status === "Complete" ? "ok" : "neutral"}>{status}</StatusPill></td>
               </tr>
             );
           })}

@@ -1,12 +1,12 @@
 import { test, expect } from "./helpers";
 
 const TILES: [string, string, string, string, string][] = [
-  ["bd", "Find new construction contracts", "4 qualified · 4 inbound", "/ai-solutions/business-development", "Opportunity pipeline"],
-  ["estimation", "Build accurate bid prices", "$575,000 draft bid", "/ai-solutions/estimation", "Estimate workspace"],
-  ["pm", "Monitor construction activities", "8 in portfolio", "/ai-solutions/project-management", "Project command center"],
-  ["documents", "Protect your business", "3 risks identified", "/ai-solutions/document-intelligence", "Contract intelligence"],
-  ["assistant", "Automate communications", "4 new customer leads", "/ai-solutions/executive-assistant", "Receptionist workspace"],
-  ["roi", "Measure your business performance", "View AI impact & ROI", "/roi-calculator", "Business ROI calculator"],
+  ["bd", "Find new construction contracts", "4 qualified · 4 inbound", "/ai-solutions/business-development", "Business Development"],
+  ["estimation", "Build accurate bid prices", "$575,000 draft bid", "/ai-solutions/estimation", "Estimation & Procurement"],
+  ["pm", "Monitor construction activities", "8 in portfolio", "/ai-solutions/project-management", "Project Management"],
+  ["documents", "Protect your business", "3 portfolio risks · 1 on AT-001", "/ai-solutions/document-intelligence", "Document & Risk"],
+  ["assistant", "Automate communications", "4 new customer leads", "/ai-solutions/executive-assistant", "Executive Assistant"],
+  ["roi", "Measure your business performance", "View AI impact & ROI", "/roi-calculator", "Business Analytics (ROI)"],
 ];
 
 const TAGLINES: Record<string, string> = {
@@ -50,7 +50,7 @@ test("p10 landing: title, websites with thumbnails, AI solutions, ROI CTA", asyn
   await expect(page.getByTestId("roi-cta")).toContainText("Demonstrate the financial value of AI adoption");
   await expect(page.getByTestId("roi-cta")).toHaveAttribute("href", /roi-calculator/);
   await page.getByTestId("roi-cta").click();
-  await expect(page.getByTestId("module-title")).toContainText("Business ROI calculator");
+  await expect(page.getByTestId("module-title")).toContainText("Business Analytics (ROI)");
 });
 
 test("landing top bar links and hero tag", async ({ page }) => {
@@ -94,10 +94,12 @@ test("ai-solutions hub: hero, tiles, story stepper", async ({ page }) => {
   const hero = page.getByTestId("hero-command-center");
   await expect(hero).toContainText("Construction AI Command Center");
   await expect(hero).toContainText("ATLAS CONSTRUCTION / DEMO MODE");
-  for (const [key, tagline, metric, route] of TILES) {
+  for (const [key, subtitle, metric, route] of TILES) {
     const tile = page.getByTestId(`launch-tile-${key}`);
-    await expect(tile).toContainText(tagline);
-    await expect(page.getByTestId(`launch-tagline-${key}`)).toHaveText(TAGLINES[key]);
+    await expect(tile).toContainText(subtitle);
+    // H: no second colored tagline line above the metric
+    await expect(page.getByTestId(`launch-tagline-${key}`)).toHaveCount(0);
+    await expect(tile).not.toContainText(TAGLINES[key]);
     await expect(page.getByTestId(`launch-metric-${key}`)).toContainText(metric);
     await expect(tile.getByRole("link", { name: /Launch application/ })).toHaveAttribute("href", new RegExp(route.replace(/\//g, "\\/") + "\\/?$"));
   }

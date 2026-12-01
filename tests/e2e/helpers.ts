@@ -3,12 +3,12 @@ import { test as base, expect, type Page } from "@playwright/test";
 export const ROUTES = [
   { path: "/", title: "BMTech Client Showcase", nav: "overview" },
   { path: "/ai-solutions", title: "Construction AI Command Center", nav: "applications" },
-  { path: "/ai-solutions/business-development", title: "Opportunity pipeline", nav: "opportunities" },
-  { path: "/ai-solutions/estimation", title: "Estimate workspace", nav: "estimation" },
-  { path: "/ai-solutions/project-management", title: "Project command center", nav: "projects" },
-  { path: "/ai-solutions/document-intelligence", title: "Contract intelligence", nav: "documents" },
-  { path: "/ai-solutions/executive-assistant", title: "Receptionist workspace", nav: "assistant" },
-  { path: "/roi-calculator", title: "Business ROI calculator", nav: "roi" },
+  { path: "/ai-solutions/business-development", title: "Business Development", nav: "opportunities" },
+  { path: "/ai-solutions/estimation", title: "Estimation & Procurement", nav: "estimation" },
+  { path: "/ai-solutions/project-management", title: "Project Management", nav: "projects" },
+  { path: "/ai-solutions/document-intelligence", title: "Document & Risk", nav: "documents" },
+  { path: "/ai-solutions/executive-assistant", title: "Executive Assistant", nav: "assistant" },
+  { path: "/roi-calculator", title: "Business Analytics (ROI)", nav: "roi" },
   { path: "/status", title: "Feature status", nav: "status" },
 ];
 
