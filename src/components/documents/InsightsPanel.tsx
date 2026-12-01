@@ -7,10 +7,7 @@ import { riskScore } from "./insights";
 const card = "rounded-xl border border-[#e5e7eb] bg-white p-3 shadow-[0_1px_2px_rgba(16,24,40,.05)]";
 const eyebrow = "text-[10px] font-bold uppercase tracking-wider text-slate-600";
 
-export function InsightsPanel({ analyzed, findings, counts, facts, onSource }: { analyzed: boolean; findings: Finding[]; counts: { high: number; med: number; low: number }; facts: string[]; onSource: (id: string) => void }) {
-  if (!analyzed) {
-    return <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-700">Run “Analyze agreement” to see the risk score, clause distribution and top issues.</p>;
-  }
+export function InsightsPanel({ findings, counts, facts, onSource }: { findings: Finding[]; counts: { high: number; med: number; low: number }; facts: string[]; onSource: (id: string) => void }) {
   const { score, label, favor } = riskScore(findings);
   const total = counts.high + counts.med + counts.low || 1;
   const R = 34, C = 2 * Math.PI * R;
@@ -18,7 +15,7 @@ export function InsightsPanel({ analyzed, findings, counts, facts, onSource }: {
   const top = [...findings].sort((a, b) => ["high", "deadline", "medium", "info"].indexOf(a.severity) - ["high", "deadline", "medium", "info"].indexOf(b.severity)).slice(0, 4);
   const pos = 50 + favor / 2;
   return (
-    <div className={`flex flex-col gap-3 doc-rise`}>
+    <div className={`flex flex-col gap-3`}>
       <div className={card}>
         <div className="flex items-center gap-4">
           <div className="relative h-[84px] w-[84px] shrink-0" role="img" aria-label={`Overall risk ${score} out of 100, ${label}`}>
@@ -70,8 +67,8 @@ export function InsightsPanel({ analyzed, findings, counts, facts, onSource }: {
         </ol>
       </div>
       <div className={card}>
-        <h3 className="mb-2 flex justify-between text-xs font-bold text-ink"><span>Missing</span><span className="font-normal text-slate-600">{facts.length} expected</span></h3>
-        <MissingFacts facts={facts} />
+        <h3 className="mb-2 flex justify-between text-xs font-bold text-ink"><span>Missing clauses</span><span className="font-normal text-slate-600">{facts.length} expected</span></h3>
+        <MissingFacts facts={facts} testId="insights-missing" />
       </div>
     </div>
   );
