@@ -29,7 +29,7 @@ export function AiApplications() {
     `${formatCurrency(est.bid)} bid · ${state.projects["AT-001"].estimate.markupPct}% markup`,
     `${projects.length} projects in portfolio`,
     `${risks.length} portfolio risks identified`,
-    `${newLeadCount(state)} new customer leads`,
+    `${newLeadCount(state)} new customer leads for ${state.activeProjectId}`,
   ];
   return (
     <ShowcaseCard icon="brain" iconClass="bg-emerald-50 text-emerald-700" title="AI Applications" subtitle="Business automation">

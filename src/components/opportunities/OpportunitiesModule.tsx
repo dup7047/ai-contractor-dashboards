@@ -7,7 +7,7 @@ import { moduleByKey } from "@/data/modules";
 import { opportunities } from "@/data/opportunities";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
-import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankInsights, rankOpportunities, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
+import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankInsights, rankOpportunities, typeAffinity, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
 import { select as demoSelect } from "@/lib/demoStore";
 import { inboundToOpportunity } from "@/lib/inboundOpportunity";
 import { useDemo } from "@/state/DemoStateProvider";
@@ -47,9 +47,11 @@ export function OpportunitiesModule() {
   const qualifiedRows = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] !== "rejected");
   const qualifiedValue = qualifiedRows.reduce((s, o) => s + o.value, 0);
   const rejectedHigh = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] === "rejected").length;
-  const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? results[0] ?? scoped[0] ?? opportunities[0];
+  const projectKind = projectTypeById[state.activeProjectId] ?? project.name;
+  const top = rankInsights(results, projectKind)[0] ?? null;
+  const rankedFallback = results[0] && typeAffinity(projectKind, results[0].type) === 0 && top ? top : results[0];
+  const selected = scoped.find((o) => o.id === bd.selectedOppId) ?? rankedFallback ?? top ?? scoped[0] ?? opportunities[0];
   const rec = recommendBid(selected);
-  const top = rankInsights(results, projectTypeById[state.activeProjectId] ?? project.name)[0] ?? null;
   const viewRows = results.length > 0 ? results : scoped;
   const patch = (p: Partial<typeof bd>) => dispatch({ type: "BD_PATCH", patch: p });
   const setFilters = (f: Partial<OppFilters>) => patch({ filters: { ...bd.filters, ...f } });
@@ -140,14 +142,14 @@ export function OpportunitiesModule() {
               items={[
                 { key: "qualified", value: summary.qualified, label: "qualified", sub: rejectedHigh > 0 ? `fit score 85% or higher, excluding ${rejectedHigh} rejected` : "fit score 85% or higher" },
                 { key: "discovered", value: summary.discovered, label: "discovered", sub: "opportunities in the current view" },
-                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: inboundCount > 0 ? `sum of listed bids, incl. ${inboundCount} inbound from EA` : "sum of listed bids" },
+                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: inboundCount > 0 ? `sum of listed bids, incl. ${inboundCount} inbound from EA for ${state.activeProjectId}` : "sum of listed bids" },
                 { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "avg to bid", sub: "until the bid deadline" },
               ]}
             />
 
             <p data-testid="bd-results-count" aria-live="polite" className="text-sm font-medium text-slate-300">
               Showing {results.length} of {scoped.length} opportunities linked to {project.id} {project.name}
-              {inboundCount > 0 ? <span data-testid="bd-inbound-count"> · {inboundCount} inbound from EA</span> : null}
+              {inboundCount > 0 ? <span data-testid="bd-inbound-count"> · {inboundCount} inbound from EA for {state.activeProjectId}</span> : null}
             </p>
 
             {results.length === 0 ? (
@@ -159,7 +161,7 @@ export function OpportunitiesModule() {
             {results.length === 0 && (tab === "Pipeline" || tab === "Insights") && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <Forecast rows={viewRows} />
-                <Intelligence opp={selected} top={null} rec={rec} pipeline={0} qualified={0} />
+                <Intelligence opp={selected} top={null} rec={rec} pipeline={0} qualified={0} projectKind={projectKind} />
               </div>
             )}
             {results.length > 0 && tab === "Pipeline" && (
@@ -176,13 +178,13 @@ export function OpportunitiesModule() {
                     />
                   </div>
                 </div>
-                <Intelligence opp={selected} top={top} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
+                <Intelligence opp={selected} top={top} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} projectKind={projectKind} />
               </div>
             )}
             {results.length > 0 && tab === "Insights" && (
               <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
                 <Forecast rows={results} />
-                <Intelligence opp={selected} top={top} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} />
+                <Intelligence opp={selected} top={top} rec={rec} pipeline={qualifiedValue} qualified={summary.qualified} projectKind={projectKind} />
               </div>
             )}
             {results.length > 0 && tab === "Pipeline" && <Forecast rows={results} />}

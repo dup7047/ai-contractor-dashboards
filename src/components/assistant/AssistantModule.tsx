@@ -136,8 +136,8 @@ export function AssistantModule() {
         <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
       </header>
       <div className="grid gap-3 sm:grid-cols-3">
-        <EaKpi testId="kpi-leads" value={a.leads.length} label="new leads" tone="bg-violet-100 text-violet-700" icon={<IconUsers size={20} />} />
-        <EaKpi testId="kpi-calls" value={a.calls.length} label="sample calls" tone="bg-sky-100 text-sky-700" icon={<IconPhone size={20} />} />
+        <EaKpi testId="kpi-leads" value={a.leads.length} label={`new leads for ${pid}`} tone="bg-violet-100 text-violet-700" icon={<IconUsers size={20} />} />
+        <EaKpi testId="kpi-calls" value={a.calls.length} label={`sample calls for ${pid}`} tone="bg-sky-100 text-sky-700" icon={<IconPhone size={20} />} />
         <EaKpi testId="kpi-followups" value={followUpsAwaiting(state)} label="follow-ups" tone="bg-amber-100 text-amber-800" icon={<IconCheck size={20} />} />
       </div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">

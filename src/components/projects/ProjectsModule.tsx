@@ -71,6 +71,7 @@ export function ProjectsModule() {
     generated.current = true;
     patch({ report: parseSiteNote(pm.siteNote) });
   };
+
   const label = `${project.id} · ${project.name}`;
   const assign = (assignee: string) => {
     const action = report?.fields.recommendedAction.value;
@@ -128,7 +129,7 @@ export function ProjectsModule() {
 
       <Card title="Daily Site Reporting Assistant" id="daily-report" icon={<span className="grid h-8 w-8 place-items-center rounded-full bg-teal-50 text-teal-700"><MicIcon width={18} height={18} /></span>}>
         <div className="flex flex-col gap-4">
-          <SiteNoteForm value={pm.siteNote} onChange={(v) => patch({ siteNote: v })} />
+          <SiteNoteForm value={pm.siteNote} onChange={(v) => patch({ siteNote: v, ...(pm.report ? { report: parseSiteNote(v) } : {}) })} />
           <PrimaryAction onClick={generate} className="shadow-[0_6px_16px_-8px_rgba(15,118,110,.7)] transition hover:-translate-y-px">Generate daily report</PrimaryAction>
           <div ref={reportRef}>
             <DailyReport

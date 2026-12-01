@@ -78,10 +78,19 @@ export function DocumentsModule() {
   const chg = by("F-CHANGE");
   const sectionOf = (id: string | undefined) => (id ? `Section ${id.split(".")[0]}` : "Section ?");
 
+  const [reanalyzeMsg, setReanalyzeMsg] = useState<string | null>(null);
+  const [reanalyzeFlash, setReanalyzeFlash] = useState(false);
+
   const analyze = () => {
     timers.current.forEach(clearTimeout);
     // Set the story flag immediately so a quick navigation still counts as a completed review.
     // The stage animation is cosmetic; results are already visible for the sample agreement.
+    if (docs.analyzed) {
+      const n = buildRiskRegister(findings).length;
+      setReanalyzeMsg(`Re-analyzed · ${n} risks`);
+      setReanalyzeFlash(true);
+      window.setTimeout(() => setReanalyzeFlash(false), 1800);
+    }
     patch({ analyzed: true });
     const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
@@ -149,7 +158,18 @@ export function DocumentsModule() {
           </div>
         ))}
       </div>
-      <PrimaryAction onClick={analyze} disabled={stage !== null} className="!w-auto self-start !px-5 !py-2.5 !text-sm">Analyze agreement</PrimaryAction>
+      <div className="flex flex-wrap items-center gap-3">
+        <PrimaryAction onClick={analyze} disabled={stage !== null} className="!w-auto self-start !px-5 !py-2.5 !text-sm">Analyze agreement</PrimaryAction>
+        {reanalyzeMsg && (
+          <p
+            data-testid="docs-reanalyze-status"
+            role="status"
+            className={`text-sm font-semibold text-teal-800 transition ${reanalyzeFlash ? "rounded-md bg-teal-100 px-2.5 py-1 ring-2 ring-teal-300" : ""}`}
+          >
+            {reanalyzeMsg}
+          </p>
+        )}
+      </div>
       <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_320px]">
         <Card title="Documents" className="lg:row-span-1">
           <SourcePicker

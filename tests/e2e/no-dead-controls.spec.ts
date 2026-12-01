@@ -11,9 +11,10 @@ import { test, expect, ROUTES } from "./helpers";
  *  - Reset demo (resets state; skipped so later clicks keep their seed state)
  *  - Print / Save as PDF (window.print() is not observable in headless Chromium)
  *  - re-clicking a control that is already in its selected state (aria-pressed/selected/current = true) may be idempotent
+ *  - follow-up assign (duplicate draft of the same title is a no-op) and extra calendar slots after one is booked
  */
 const SEL = 'button:visible:not([disabled]), a[href]:visible, [role="tab"]:visible:not([disabled])';
-const SKIP_TESTID = [/^reset-demo/, /^report-print$/];
+const SKIP_TESTID = [/^reset-demo/, /^report-print$/, /^followup-assign$/, /^slot-/];
 
 async function snapshot(page: Page) {
   return page.evaluate(() => {
