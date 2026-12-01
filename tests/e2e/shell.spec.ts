@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { test, expect, ROUTES } from "./helpers";
 import { selectProject } from "./selectProject";
 
-const NAV_LABELS = ["Overview", "Opportunities", "Estimation", "Projects", "Documents", "Assistant", "ROI calculator", "Status"];
+const NAV_LABELS = ["Overview", "AI Applications", "Opportunities", "Estimation", "Projects", "Documents", "Assistant", "ROI calculator", "Status"];
 
 /** The hub page lands from another worker; hub-dependent checks skip until it exists. */
 async function hubUp(page: Page): Promise<boolean> {
