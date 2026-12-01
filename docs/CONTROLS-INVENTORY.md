@@ -16,7 +16,7 @@ Legend: **view** switches a populated panel, **toggle** flips `aria-pressed`/`ar
 | Mute / Hold | **toggle** (`aria-pressed`) and the status line reads "Microphone muted" / "Caller on hold (simulated)". |
 | Keypad | **toggle** opens a populated 12-key pad; keys append to a display. |
 | End Call | Existing end-call path. Disabled when no call is live. |
-| Start simulated call | Starts (or restarts) a call and switches to the Calls view. |
+| Start simulated call | Large primary button in the call card. Starts (or restarts) a call. Idle status pill reads Ready; one past transcript is preloaded in Call history. |
 | Quick replies, Send | Advance the call. Empty Send shows a hint (`call-input-hint`). |
 | Follow-up Approve, transcript disclosures | Existing state changes / disclosures. |
 
@@ -29,7 +29,8 @@ Legend: **view** switches a populated panel, **toggle** flips `aria-pressed`/`ar
 | Draft outreach, Add opportunity | Draft opens the outreach panel. Add opportunity shows a simulated, not-saved message. |
 | Kanban cards, table rows, mobile cards | Select the opportunity (`aria-pressed`); already-selected is idempotent. |
 | Approve / Reject, outreach Approve / Discard | Existing decisions. |
-| Left icon rail, bell, avatar | Non-interactive (`aria-hidden` spans, not buttons). |
+| Left icon rail | Hidden (removed from the layout). |
+| Bell and avatar | Non-interactive (`aria-hidden` spans, not buttons). |
 
 ## Project Management `/ai-solutions/project-management`
 | Control | Behavior |
