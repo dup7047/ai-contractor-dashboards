@@ -1,13 +1,18 @@
-import { photos } from "@/data/photos";
+"use client";
+
+import { photosByProject } from "@/data/photos";
 import { formatDate } from "@/lib/demoDate";
+import { useDemo } from "@/state/DemoStateProvider";
 import { SitePhoto } from "./SitePhoto";
 
 export function PhotoGrid() {
+  const { state } = useDemo();
+  const list = photosByProject[state.activeProjectId];
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold text-muted">Illustration: placeholder for site photo</p>
+      <p className="mb-2 text-xs font-semibold text-muted">Sample photos for the active project · credits in README</p>
       <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
-        {photos.map((p) => (
+        {list.map((p) => (
           <li key={p.id}>
             <figure data-testid={`site-photo-${p.id}`}>
               <SitePhoto photo={p} />
