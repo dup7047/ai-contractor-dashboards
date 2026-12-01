@@ -25,7 +25,7 @@ async function checkSource(page: Page, findingId: string, clauseTestId: string, 
   await expect(page.locator('[data-testid="doc-viewer"] [aria-current="true"]')).toHaveCount(1);
 }
 
-test("Docs: KPIs, workspace rows, disclaimer, empty state before analysis", async ({ page }) => {
+test("Docs: KPIs, workspace rows, disclaimer, analysis populated on first load", async ({ page }) => {
   await page.goto(DOC);
   await expect(page.getByTestId("kpi-completion")).toContainText("180 days");
   await expect(page.getByTestId("kpi-damages")).toContainText("$2,500/day");
@@ -37,17 +37,18 @@ test("Docs: KPIs, workspace rows, disclaimer, empty state before analysis", asyn
   await expect(page.getByTestId("panel-findings")).toContainText("Review delay exposure and create draft notice reminder.");
   await expect(page.getByTestId("legal-disclaimer")).toContainText("Not legal advice");
   await expect(page.getByTestId("legal-disclaimer")).toContainText("require human verification");
-  await expect(page.getByTestId("analysis-progress")).toContainText("Not analyzed yet");
+  await expect(page.getByTestId("analysis-progress")).toContainText("Analysis complete · 6 findings");
+  await expect(page.getByTestId("finding-F-LD")).toBeVisible();
   await expect(page.getByTestId("doc-viewer")).toBeVisible();
   await expect(page.getByTestId("clause-8-2")).toContainText("$2,500 per day");
-  await expect(page.getByTestId("risk-register")).toHaveCount(0);
-  await expect(page.getByTestId("missing-facts")).toHaveCount(0);
-  await expect(page.getByTestId("obligation-calendar")).toHaveCount(0);
+  await expect(page.getByTestId("risk-register")).toBeVisible();
+  await expect(page.getByTestId("missing-facts")).toBeVisible();
+  await expect(page.getByTestId("obligation-calendar")).toBeVisible();
 });
 
 test("Docs: analyze shows findings, each source link highlights the matching clause", async ({ page }) => {
   await page.goto(DOC);
-  await page.getByTestId("primary-action").click();
+  await page.getByTestId("primary-action").click(); // re-run
   await expect(page.getByTestId("analysis-progress")).toContainText("Analysis complete · 6 findings");
   await expect(page.getByTestId("finding-F-COMPLETION")).toContainText("180");
   await expect(page.getByTestId("finding-F-COMPLETION")).toContainText("July 3, 2027");
@@ -79,7 +80,6 @@ test("Docs: analyze shows findings, each source link highlights the matching cla
 
 test("Docs: risk register, missing facts, obligation calendar", async ({ page }) => {
   await page.goto(DOC);
-  await page.getByTestId("primary-action").click();
   const reg = page.getByTestId("risk-register");
   await expect(reg.locator("tbody tr")).toHaveCount(3);
   await expect(reg).toContainText("$2,500/day for each calendar day of delay");
@@ -157,6 +157,20 @@ test("Docs: draft change-notice reminder, approve and discard (never sent)", asy
   await expect(page.getByTestId("notice-status")).toContainText("Discarded (demo, not sent)");
 });
 
+test("Docs: simulated Draft RFI for missing Exhibit C, approve and discard (never sent)", async ({ page }) => {
+  await page.goto(DOC);
+  await expect(page.getByTestId("rfi-draft")).toHaveCount(0);
+  await page.getByTestId("rfi-draft-button").click();
+  await expect(page.getByTestId("rfi-draft")).toContainText("Exhibit C");
+  await expect(page.getByTestId("rfi-status")).toContainText("awaiting approval (demo, not sent)");
+  await page.getByTestId("rfi-approve").click();
+  await expect(page.getByTestId("rfi-status")).toContainText("Approved (demo, not sent)");
+  await expect(page.getByTestId("rfi-approve")).toBeDisabled();
+  await page.getByTestId("rfi-draft-button").click();
+  await page.getByTestId("rfi-discard").click();
+  await expect(page.getByTestId("rfi-status")).toContainText("Discarded (demo, not sent)");
+});
+
 test("Docs: .txt upload is shown and analyzed; other files are rejected; sample restores", async ({ page }) => {
   await page.goto(DOC);
   const text = [
@@ -199,5 +213,6 @@ test("Docs: .txt upload is shown and analyzed; other files are rejected; sample 
   await page.getByTestId("doc-open-sample").click();
   await expect(page.getByTestId("doc-viewer")).toContainText("Harborview Office Partners");
   await expect(page.getByTestId("kpi-damages")).toContainText("$2,500/day");
-  await expect(page.getByTestId("finding-F-LD")).toHaveCount(0);
+  await expect(page.getByTestId("finding-F-LD")).toBeVisible();
+  await expect(page.getByTestId("analysis-progress")).toContainText("Analysis complete · 6 findings");
 });

@@ -21,6 +21,7 @@ import { MissingFacts } from "./MissingFacts";
 import { LegalDisclaimer } from "./LegalDisclaimer";
 import { NoticeDraft } from "./NoticeDraft";
 import { ObligationCalendar } from "./ObligationCalendar";
+import { RfiDraft, type RfiStatus } from "./RfiDraft";
 import { RiskRegister } from "./RiskRegister";
 import { SourcePicker } from "./SourcePicker";
 
@@ -62,6 +63,10 @@ export function DocumentsModule() {
     const pick = parsed.sections.filter((x) => x.n === 8 || x.n === 12);
     return pick.length ? pick : parsed.sections.slice(0, 2);
   }, [parsed]);
+  const analyzed = docs.analyzed || docs.source === "sample";
+  const [rfi, setRfi] = useState<RfiStatus>("none");
+  useEffect(() => setRfi("none"), [text]);
+  const rfiExhibit = facts.map((f) => /^(Exhibit [A-Z])\b/.exec(f)?.[1]).find(Boolean) ?? null;
   const [stage, setStage] = useState<number | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -200,17 +205,17 @@ export function DocumentsModule() {
           </div>
           <div className="min-w-0">
             <h3 className="mb-3 text-lg font-bold text-ink">AI Analysis</h3>
-            <AnalysisPanel analyzed={docs.analyzed} stage={stage} findings={findings} actions={recommendedActions(findings)} onSource={showSource} />
+            <AnalysisPanel analyzed={analyzed} stage={stage} findings={findings} actions={recommendedActions(findings)} onSource={showSource} />
           </div>
         </div>
       </section>
       <Card title="Risk register" id="doc-review">
-        {docs.analyzed ? <RiskRegister rows={buildRiskRegister(findings)} /> : <EmptyState testId="risk-register-empty" title="Run the analysis to build the risk register" />}
+        {analyzed ? <RiskRegister rows={buildRiskRegister(findings)} /> : <EmptyState testId="risk-register-empty" title="Run the analysis to build the risk register" />}
       </Card>
       <Card title="Obligation calendar">
-        {docs.analyzed ? <ObligationCalendar items={buildObligations(parsed.clauses)} /> : <EmptyState title="Run the analysis to build the calendar" />}
+        {analyzed ? <ObligationCalendar items={buildObligations(parsed.clauses)} /> : <EmptyState title="Run the analysis to build the calendar" />}
       </Card>
-      {docs.analyzed && <Card title="Missing facts"><MissingFacts facts={facts} /></Card>}
+      {analyzed && <Card title="Missing facts"><MissingFacts facts={facts} /></Card>}
       <Card title="Contract Q&A" id="doc-qa">
         <ContractQa history={docs.qa} onAsk={ask} />
       </Card>
@@ -222,6 +227,9 @@ export function DocumentsModule() {
           onApprove={() => patch({ notice: { status: "approved" } })}
           onDiscard={() => patch({ notice: { status: "discarded" } })}
         />
+      </Card>
+      <Card title="Draft RFI">
+        <RfiDraft status={rfi} exhibit={rfiExhibit} onDraft={() => setRfi("draft")} onApprove={() => setRfi("approved")} onDiscard={() => setRfi("discarded")} />
       </Card>
       <LegalDisclaimer />
       <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-card">
