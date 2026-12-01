@@ -12,7 +12,7 @@ export function TopBar({ search, onStub }: { search: ReactNode; onStub: (m: stri
         </span>
         Atlas CRM
       </div>
-      <nav aria-label="CRM sections" className="scroll order-3 -mx-1 flex max-w-full gap-1 overflow-x-auto px-1 py-0.5 lg:order-none">
+      <nav aria-label="CRM sections" className="order-3 flex max-w-full flex-wrap gap-1 py-0.5 lg:order-none">
         {TABS.map((t, i) => (
           <button
             key={t}

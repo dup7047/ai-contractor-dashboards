@@ -77,6 +77,15 @@ export function OpportunitiesModule() {
                 <h2 className="text-lg font-bold tracking-tight text-white">Opportunity Pipeline</h2>
                 <p className="text-xs text-slate-400">Track deal progress, pipeline health, and bid deadlines.</p>
               </div>
+              <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-testid="primary-action"
+                onClick={() => patch({ outreach: { oppId: selected.id, status: "draft" } })}
+                className="inline-flex items-center gap-1.5 rounded-full bg-teal-400 px-4 py-2 text-sm font-bold text-slate-950 shadow-[0_6px_16px_-6px_rgba(45,212,191,0.8)] hover:bg-teal-300"
+              >
+                Draft outreach <span aria-hidden="true">›</span>
+              </button>
               <button
                 type="button"
                 className={`${dark.solid} inline-flex items-center gap-1.5`}
@@ -84,16 +93,17 @@ export function OpportunitiesModule() {
               >
                 <IconPlus size={14} /> Add opportunity
               </button>
+              </div>
             </div>
 
             <FilterPanel filters={bd.filters} onChange={setFilters} onClear={() => patch({ query: "", filters: { ...EMPTY_FILTERS } })} />
 
             <KpiStrip
               items={[
-                { key: "discovered", value: summary.discovered, label: "Active opportunities", sub: "in the current view" },
-                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "Pipeline value", sub: "sum of listed bids" },
-                { key: "qualified", value: summary.qualified, label: "Qualified", sub: "fit score 85% or higher" },
-                { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "Avg days to bid", sub: "until the bid deadline" },
+                { key: "qualified", value: summary.qualified, label: "qualified", sub: "fit score 85% or higher" },
+                { key: "discovered", value: summary.discovered, label: "discovered", sub: "opportunities in the current view" },
+                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: "sum of listed bids" },
+                { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "avg to bid", sub: "until the bid deadline" },
               ]}
             />
 
@@ -150,16 +160,6 @@ export function OpportunitiesModule() {
           {toast}
         </p>
       )}
-
-      <button
-        type="button"
-        data-testid="primary-action"
-        onClick={() => patch({ outreach: { oppId: selected.id, status: "draft" } })}
-        className="flex w-full items-center justify-between rounded-2xl bg-blue-600 px-5 py-4 text-left text-base font-semibold text-white shadow-[0_12px_28px_-12px_rgba(37,99,235,0.9)] hover:bg-blue-500"
-      >
-        <span>Draft outreach</span>
-        <span aria-hidden="true">›</span>
-      </button>
 
       <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
         <p data-testid="agent-workflow" className="text-sm text-muted">
