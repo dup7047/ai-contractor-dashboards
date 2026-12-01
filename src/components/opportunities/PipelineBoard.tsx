@@ -1,6 +1,7 @@
 import type { Opportunity, OppStage } from "@/data/types";
 import { formatDate } from "@/lib/demoDate";
 import { formatCompactCurrency, formatCurrency } from "@/lib/format";
+import { isInboundOpportunityId } from "@/lib/inboundOpportunity";
 import { effectiveStage } from "@/lib/opportunities";
 import { IconCalendar } from "./Icons";
 import { avatarBg, fitTone, initials, ownerOf, tier } from "./crm";
@@ -60,7 +61,11 @@ export function PipelineBoard({
               <p className="text-xs font-medium tabular-nums text-slate-300">{formatCompactCurrency(total)} total</p>
             </div>
             <ul className="mt-2 space-y-2" aria-label={`${s.label} opportunities`}>
-              {list.slice(0, SHOWN).map((o) => {
+              {(() => {
+                const inbound = list.filter((o) => isInboundOpportunityId(o.id));
+                const rest = list.filter((o) => !isInboundOpportunityId(o.id));
+                return [...inbound, ...rest].slice(0, Math.max(SHOWN, inbound.length));
+              })().map((o) => {
                 const t = tier(o.value);
                 const sel = o.id === selectedId;
                 const owner = ownerOf(o);
@@ -69,6 +74,7 @@ export function PipelineBoard({
                     <button type="button" aria-pressed={sel} onClick={() => onSelect(o.id)} className="block w-full truncate text-left text-[13px] font-semibold text-white hover:text-sky-200">
                       {o.title}
                     </button>
+                    {isInboundOpportunityId(o.id) && <p data-testid={`inbound-badge-${o.id}`} className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">Inbound</p>}
                     <p className="truncate text-[11px] text-slate-400">{o.type} · {o.neighborhood}</p>
                     <p className="mt-1.5 text-lg font-bold tabular-nums text-white">{formatCurrency(o.value)}</p>
                     <div className="mt-1 flex items-center justify-between text-[11px] text-slate-300">

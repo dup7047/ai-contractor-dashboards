@@ -8,6 +8,8 @@ import { opportunities } from "@/data/opportunities";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
 import { effectiveStage, filterOpportunities, parseOpportunityQuery, rankOpportunities, recommendBid, summarizeOpportunities, EMPTY_FILTERS } from "@/lib/opportunities";
+import { select as demoSelect } from "@/lib/demoStore";
+import { inboundToOpportunity } from "@/lib/inboundOpportunity";
 import { useDemo } from "@/state/DemoStateProvider";
 import type { OppFilters } from "@/state/types";
 import { FilterPanel } from "./FilterPanel";
@@ -32,7 +34,15 @@ export function OpportunitiesModule() {
   const { bd } = state.global;
   const meta = moduleByKey("bd");
   const project = projectById(state.activeProjectId);
-  const scoped = useMemo(() => opportunities.filter((o) => o.linkedProjectId === state.activeProjectId), [state.activeProjectId]);
+  const inbound = useMemo(
+    () => demoSelect.inboundOpportunities(state).map((row) => inboundToOpportunity(row, state.activeProjectId)),
+    [state],
+  );
+  const scoped = useMemo(
+    () => [...opportunities.filter((o) => o.linkedProjectId === state.activeProjectId), ...inbound],
+    [state.activeProjectId, inbound],
+  );
+  const inboundCount = inbound.length;
   const results = useMemo(() => rankOpportunities(filterOpportunities(scoped, bd.filters)), [scoped, bd.filters]);
   const summary = summarizeOpportunities(results, bd.decisions);
   const qualifiedRows = results.filter((o) => o.fitScore >= 85 && bd.decisions[o.id] !== "rejected");
@@ -130,6 +140,7 @@ export function OpportunitiesModule() {
 
             <p data-testid="bd-results-count" aria-live="polite" className="text-sm font-medium text-slate-300">
               Showing {results.length} of {scoped.length} opportunities linked to {project.id} {project.name}
+              {inboundCount > 0 ? <span data-testid="bd-inbound-count"> · {inboundCount} inbound from EA</span> : null}
             </p>
 
             {results.length === 0 ? (
