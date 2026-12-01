@@ -6,7 +6,7 @@ import type { Finish } from "@/data/types";
 import type { Estimate } from "@/lib/estimator";
 import { formatCurrency } from "@/lib/format";
 import { CalcIcon } from "./icons";
-import css from "./estimation.module.css";
+import "./estimation.css";
 
 export const MIN_SQFT = 500;
 export const MAX_SQFT = 50000;
@@ -43,7 +43,7 @@ export function ScopeForm({
   const label = "mb-1.5 block text-sm font-medium text-muted";
   const clampM = (v: number) => Math.min(40, Math.max(0, Number.isFinite(v) ? Math.round(v) : 0));
   return (
-    <section aria-label="AI Construction Estimator" className={`${css.card} ${css.enter} p-5 sm:p-6`}>
+    <section aria-label="AI Construction Estimator" className={`est-card est-enter p-5 sm:p-6`}>
       <h2 className="flex items-center gap-2 text-lg font-semibold text-ink">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-teal-50 text-teal-700"><CalcIcon /></span>
         AI Construction Estimator
@@ -51,7 +51,7 @@ export function ScopeForm({
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="est-type" className={label}>Project type</label>
-          <select id="est-type" data-testid="est-project-type" className={`${css.field} w-full rounded-xl px-3 py-2.5 text-sm`} value={projectType} onChange={(e) => onType(e.target.value)}>
+          <select id="est-type" data-testid="est-project-type" className={`est-field w-full rounded-xl px-3 py-2.5 text-sm`} value={projectType} onChange={(e) => onType(e.target.value)}>
             {PROJECT_TYPES.map((t) => (
               <option key={t}>{t}</option>
             ))}
@@ -66,7 +66,7 @@ export function ScopeForm({
             max={MAX_SQFT}
             step={100}
             data-testid="est-sqft"
-            className={`${css.field} w-full rounded-full px-4 py-2.5 text-sm tabular-nums`}
+            className={`est-field w-full rounded-full px-4 py-2.5 text-sm tabular-nums`}
             value={text}
             aria-describedby="est-sqft-hint"
             aria-invalid={invalid || undefined}
@@ -84,10 +84,10 @@ export function ScopeForm({
         </div>
         <fieldset>
           <legend className={label}>Finish quality</legend>
-          <div className={`${css.seg} inline-flex gap-1 rounded-full bg-slate-100 p-1`}>
+          <div className={`est-seg inline-flex gap-1 rounded-full bg-slate-100 p-1`}>
             {(Object.keys(FINISH_LABELS) as Finish[]).map((f) => (
-              <label key={f} className="cursor-pointer rounded-full">
-                <input type="radio" className="sr-only" name="Finish quality" value={f} checked={finish === f} onChange={() => onFinish(f)} data-testid={`est-finish-${f}`} />
+              <label key={f} className="relative block cursor-pointer rounded-full">
+                <input type="radio" className="absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" name="Finish quality" value={f} checked={finish === f} onChange={() => onFinish(f)} data-testid={`est-finish-${f}`} />
                 <span className="block rounded-full px-4 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-white">{FINISH_LABELS[f]}</span>
               </label>
             ))}
@@ -106,7 +106,7 @@ export function ScopeForm({
                 data-testid="est-markup"
                 value={markupPct}
                 onChange={(e) => onMarkup(clampM(Number(e.target.value)))}
-                className={`${css.field} w-16 rounded-lg px-2 py-1 text-right text-base`}
+                className={`est-field w-16 rounded-lg px-2 py-1 text-right text-base`}
               />
               %
             </span>
@@ -119,7 +119,7 @@ export function ScopeForm({
             step={1}
             value={markupPct}
             data-testid="est-markup-slider"
-            className={css.slider}
+            className={"est-slider"}
             style={{ "--p": `${(markupPct / 40) * 100}%` } as React.CSSProperties}
             onChange={(e) => onMarkup(clampM(Number(e.target.value)))}
           />

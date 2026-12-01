@@ -8,13 +8,13 @@ import type { Estimate } from "@/lib/estimator";
 import { formatCurrency, formatPercent } from "@/lib/format";
 import { summaryFigures } from "./CostChart";
 import { CheckIcon, ListIcon } from "./icons";
-import css from "./estimation.module.css";
+import "./estimation.css";
 
 function Figure({ label, value, ok, testId }: { label: string; value: string; ok?: boolean; testId?: string }) {
   return (
     <label className="block">
       <span className="mb-0.5 block text-[11px] text-muted">{label}</span>
-      <span className={`relative block rounded-md px-2.5 py-1.5 text-right text-sm tabular-nums text-ink ${ok ? css.ok : "border border-[#e5e7eb] bg-slate-50"}`}>
+      <span className={`relative block rounded-md px-2.5 py-1.5 text-right text-sm tabular-nums text-ink ${ok ? "est-ok" : "border border-[#e5e7eb] bg-slate-50"}`}>
         <input readOnly tabIndex={-1} data-testid={testId} value={value} className="w-full bg-transparent pr-5 text-right outline-none" />
         {ok && (
           <span className="absolute left-2 top-1/2 -translate-y-1/2 text-green-700">
@@ -28,7 +28,7 @@ function Figure({ label, value, ok, testId }: { label: string; value: string; ok
 
 function Group({ title, children, delay }: { title: string; children: React.ReactNode; delay: string }) {
   return (
-    <section aria-label={title} className={`${css.card} ${css.enter} ${delay} flex flex-col gap-3 p-3.5`}>
+    <section aria-label={title} className={`est-card est-enter ${delay} flex flex-col gap-3 p-3.5`}>
       <h3 className="text-xs font-bold text-ink">{title}</h3>
       {children}
     </section>
@@ -98,7 +98,7 @@ export function CostTable({
                           data-testid={`est-line-${l}`}
                           value={est.lines[l]}
                           onChange={(e) => onOverride(l, Math.max(0, Math.round(Number(e.target.value) || 0)))}
-                          className={`${edited ? css.ok : css.field} w-32 rounded-md px-2 py-1.5 text-right text-sm tabular-nums ${edited ? "pl-7" : ""}`}
+                          className={`${edited ? "est-ok" : "est-field"} w-32 rounded-md px-2 py-1.5 text-right text-sm tabular-nums ${edited ? "pl-7" : ""}`}
                         />
                         {edited && (
                           <span className="pointer-events-none absolute left-2 text-green-700">
@@ -136,19 +136,19 @@ export function CostTable({
         </table>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Group title="Overhead Figures" delay={css.d1}>
+        <Group title="Overhead Figures" delay={"est-d1"}>
           <Figure label="Overhead (% of direct cost)" value={`${f.overheadPct.toFixed(2)}%`} ok />
           <Figure label="Overhead ($)" value={formatCurrency(f.overhead)} ok />
         </Group>
-        <Group title="Profit Figures" delay={css.d2}>
+        <Group title="Profit Figures" delay={"est-d2"}>
           <Figure label="Profit markup (% of cost)" value={`${markupPct.toFixed(4)}`} ok />
           <Figure label="Profit ($)" value={formatCurrency(est.profit)} ok />
         </Group>
-        <Group title="Cost Figures" delay={css.d3}>
+        <Group title="Cost Figures" delay={"est-d3"}>
           <Figure label="Unit cost ($/sf)" value={perSf(est.cost)} />
           <Figure label="Total cost ($)" value={formatCurrency(est.cost)} />
         </Group>
-        <Group title="Estimate Price" delay={css.d3}>
+        <Group title="Estimate Price" delay={"est-d3"}>
           <Figure label="Unit price ($/sf)" value={perSf(est.bid)} ok />
           <Figure label="Total price ($)" value={formatCurrency(est.bid)} ok />
         </Group>

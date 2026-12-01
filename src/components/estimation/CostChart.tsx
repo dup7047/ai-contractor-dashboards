@@ -2,7 +2,7 @@ import { COST_LINES, LINE_LABELS } from "@/data/rates";
 import type { Estimate } from "@/lib/estimator";
 import { formatCompactCurrency, formatCurrency } from "@/lib/format";
 import { ChartIcon } from "./icons";
-import css from "./estimation.module.css";
+import "./estimation.css";
 
 /** Illustrative blended crew rate (4-person crew, 8 h day). */
 export const CREW_DAY_RATE = 1800;
@@ -68,7 +68,7 @@ function Legend({ items }: { items: Slice[] }) {
 
 function Tile({ title, children, delay }: { title: string; children: React.ReactNode; delay: string }) {
   return (
-    <div className={`${css.tile} ${css.enter} ${delay} flex flex-col p-3`}>
+    <div className={`est-tile est-enter ${delay} flex flex-col p-3`}>
       <div className="flex-1">{children}</div>
       <h3 className="mt-2 text-center text-xs font-semibold text-ink">{title}</h3>
     </div>
@@ -99,15 +99,15 @@ export function CostChart({ est }: { est: Estimate }) {
         <span className="text-[11px] font-medium normal-case tracking-normal text-muted">Charts and chips update live; crew days illustrative</span>
       </figcaption>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Tile title="Item price representation" delay={css.d1}>
+        <Tile title="Item price representation" delay={"est-d1"}>
           <Radial slices={pie} r0={0} title="Item price representation" />
           <Legend items={pie} />
         </Tile>
-        <Tile title="Markup to cost comparison" delay={css.d2}>
+        <Tile title="Markup to cost comparison" delay={"est-d2"}>
           <Radial slices={donut} r0={32} title="Markup to cost comparison" />
           <Legend items={donut} />
         </Tile>
-        <Tile title="Cost summary by category" delay={css.d3}>
+        <Tile title="Cost summary by category" delay={"est-d3"}>
           <svg
             viewBox="0 0 160 120"
             role="img"
@@ -135,10 +135,10 @@ export function CostChart({ est }: { est: Estimate }) {
       </div>
       <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
         {chips.map(([label, value, pct]) => (
-          <li key={label} className={css.chip}>
+          <li key={label} className={"est-chip"}>
             {label}:
-            <span className={css.chipVal}>{value}</span>
-            {pct && <span className={css.chipVal}>{pct}</span>}
+            <span className={"est-chipVal"}>{value}</span>
+            {pct && <span className={"est-chipVal"}>{pct}</span>}
           </li>
         ))}
       </ul>
