@@ -42,6 +42,11 @@ test("Estimation: defaults and illustrative-rates label", async ({ page }) => {
   await expect(page.getByTestId("est-profit")).toContainText("$75,000");
   await expect(page.getByTestId("est-margin")).toContainText("13.0%");
   await expect(page.getByTestId("est-chart")).toBeVisible();
+  await expect(page.getByTestId("est-chart")).toContainText("Direct cost (excl. Other)");
+  await expect(page.getByTestId("est-chart")).toContainText("Other + profit");
+  await expect(page.getByTestId("est-chart")).toContainText("Total cost");
+  await expect(page.getByTestId("est-chart")).toContainText("$500,000");
+  await expect(page.getByTestId("est-chart")).not.toContainText("Total Cost: $475,000");
   await expect(page.getByTestId("est-finish-standard")).toBeChecked();
 });
 

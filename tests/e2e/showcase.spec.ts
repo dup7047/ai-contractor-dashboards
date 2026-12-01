@@ -80,6 +80,7 @@ test("showcase: story stepper advances after actions in each module", async ({ p
 
   await page.goto("/ai-solutions/business-development");
   await page.getByTestId("opp-approve").click();
+  await expect(page.getByTestId("opp-decision-status")).toContainText("Approved");
   await back();
   await expect(await stepStatus("discover")).toContainText("Done");
   await expect(await stepStatus("estimate")).toContainText("Not started");

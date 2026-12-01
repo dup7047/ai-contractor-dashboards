@@ -87,8 +87,9 @@ export function CostChart({ est }: { est: Estimate }) {
   const chips: [string, string, string?][] = [
     ["Overhead", formatCurrency(f.overhead), `${f.overheadPct.toFixed(2)} %`],
     ["Profit", formatCurrency(est.profit), `${f.profitPct.toFixed(2)} %`],
-    ["Total Markup", formatCurrency(f.markup), `${f.markupPct.toFixed(2)} %`],
-    ["Total Cost", formatCurrency(f.direct)],
+    ["Other + profit", formatCurrency(f.markup), `${f.markupPct.toFixed(2)} %`],
+    ["Direct cost (excl. Other)", formatCurrency(f.direct)],
+    ["Total cost", formatCurrency(est.cost)],
     ["Total Price", formatCurrency(est.bid)],
     ["Crew Days", f.crewDays.toFixed(2)],
   ];
