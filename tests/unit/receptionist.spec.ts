@@ -50,3 +50,32 @@ test("briefing reflects state", () => {
   st.projects["AT-001"].assistant.followUps[0].status = "approved";
   expect(buildBriefing(st).bullets.find((x) => x.id === "followups")!.text).toContain("2 follow-up");
 });
+
+function answerAll(answers: string[]) {
+  let s = startSession("L-105");
+  for (const a of answers) s = step(s, a);
+  return sessionToLead(s, "L-105");
+}
+
+test("contact with both email and phone keeps both", () => {
+  const lead = answerAll(["Maria Lopez, homeowner", "kitchen", "Brooklyn", "May", "$80k", "maria.lopez@example.com or 718-555-0199"]);
+  expect(lead.contact).toContain("maria.lopez@example.com");
+  expect(lead.contact).toContain("718-555-0199");
+});
+
+test("scope keeps the full phrase and accepts plain project phrases", () => {
+  expect(answerAll(["Maria Lopez, homeowner", "kitchen and two bathrooms"]).scope.toLowerCase()).toContain("kitchen and two bathrooms");
+  const roof = answerAll(["Maria Lopez, homeowner", "Roof repair"]).scope;
+  expect(roof).not.toBe("Unknown");
+  expect(roof.toLowerCase()).toContain("roof");
+});
+
+test("inbound mapper gives non-zero fit/value, residential type, not Dec 31", async () => {
+  const { leadToInboundOpportunity } = await import("../../src/lib/demoStore");
+  const { inboundToOpportunity } = await import("../../src/lib/inboundOpportunity");
+  const o = inboundToOpportunity(leadToInboundOpportunity({ id: "L-900", caller: "Maria Lopez (Homeowner)", scope: "Kitchen and two bathrooms", location: "Brooklyn", timeline: "May", budget: "$80k to $100k", contact: "x@example.com", nextStep: "", source: "simulated-call" }), "AT-002");
+  expect(o.type).toBe("Residential");
+  expect(o.fitScore).toBeGreaterThan(0);
+  expect(o.value).toBe(90000);
+  expect(o.deadline).not.toBe("2026-12-31");
+});

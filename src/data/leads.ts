@@ -10,7 +10,7 @@ const at001: Lead[] = [
 const at002: Lead[] = [
   { id: "L-201", caller: "Marisol Quintero (Brownstone owner)", scope: "Parlor-floor kitchen relocation", location: "Park Slope", timeline: "April", budget: "$220k to $260k", contact: "718-555-0171", nextStep: "Consultation booked (mock): Tue, Dec 8 · 11:30 AM", source: "seed" },
   { id: "L-202", caller: "Theodore Ashgrove (Landlord)", scope: "Two-unit garden-level conversion", location: "Carroll Gardens", timeline: "Summer", budget: "$300k to $340k", contact: "718-555-0172", nextStep: "Site visit pending", source: "seed" },
-  { id: "L-203", caller: "Wren Hollis (Architect)", scope: "Rear extension and roof deck", location: "Windsor Terrace", timeline: "Unknown", budget: "Unknown", contact: "929-555-0173", nextStep: "Consultation requested", source: "seed" },
+  { id: "L-203", caller: "Wren Hollis (Architect)", scope: "Rear extension and roof deck", location: "Windsor Terrace", timeline: "Unknown", budget: "$350k to $420k", contact: "929-555-0173", nextStep: "Consultation requested", source: "seed" },
 ];
 
 const at003: Lead[] = [

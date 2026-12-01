@@ -71,7 +71,7 @@ export function PipelineBoard({
                 const owner = ownerOf(o);
                 return (
                   <li key={o.id} data-testid={`opp-kcard-${o.id}`} className={`bd-lift rounded-xl border bg-[#15233f] p-3 ${sel ? "border-sky-400/70" : "border-white/10"}`}>
-                    <button type="button" aria-pressed={sel} onClick={() => onSelect(o.id)} className="block w-full truncate text-left text-[13px] font-semibold text-white hover:text-sky-200">
+                    <button type="button" aria-pressed={sel} onClick={() => onSelect(o.id)} title={o.title} className="block w-full whitespace-normal break-words text-left text-[13px] font-semibold leading-snug text-white hover:text-sky-200">
                       {o.title}
                     </button>
                     {isInboundOpportunityId(o.id) && <p data-testid={`inbound-badge-${o.id}`} className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">Inbound</p>}

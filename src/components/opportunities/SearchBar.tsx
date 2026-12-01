@@ -3,9 +3,18 @@
 import { IconSearch, IconSpark } from "./Icons";
 import { dark } from "./crm";
 
+import type { ProjectId } from "@/data/types";
+
 export const SAMPLE_QUERY = "Find commercial renovations in Manhattan, $250k–$5M";
 
-export function SearchBar({ query, onChange, onSearch }: { query: string; onChange: (q: string) => void; onSearch: (q: string) => void }) {
+/** Per-project sample searches; each returns at least one scoped opportunity. */
+export const SAMPLE_QUERIES: Record<ProjectId, string> = {
+  "AT-001": SAMPLE_QUERY,
+  "AT-002": "Find residential renovations in Brooklyn",
+  "AT-003": "Find commercial renovations in Queens",
+};
+
+export function SearchBar({ projectId, query, onChange, onSearch }: { projectId: ProjectId; query: string; onChange: (q: string) => void; onSearch: (q: string) => void }) {
   return (
     <form
       className="flex min-w-0 flex-1 flex-wrap items-center gap-2"
@@ -39,8 +48,8 @@ export function SearchBar({ query, onChange, onSearch }: { query: string; onChan
         data-testid="bd-sample-query"
         className={`${dark.ghost} inline-flex min-h-10 flex-[2] items-center justify-center gap-1.5 sm:flex-none`}
         onClick={() => {
-          onChange(SAMPLE_QUERY);
-          onSearch(SAMPLE_QUERY);
+          onChange(SAMPLE_QUERIES[projectId] ?? SAMPLE_QUERY);
+          onSearch(SAMPLE_QUERIES[projectId] ?? SAMPLE_QUERY);
         }}
       >
         <IconSpark size={13} /> Try sample search

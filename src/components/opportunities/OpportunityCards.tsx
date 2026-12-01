@@ -20,7 +20,7 @@ export function OpportunityCards({ rows, selectedId, decisions, onSelect }: { ro
               <span className="tabular-nums">{formatCurrency(o.value)}</span> · <strong className="text-white">{o.fitScore}% fit</strong> · due {formatDate(o.deadline)}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-2">
-              <Pill tone={rec.verdict === "Bid" ? "ok" : rec.verdict === "Review" ? "warn" : "neutral"}>{rec.verdict}</Pill>
+              {decisions[o.id] !== "rejected" && <Pill tone={rec.verdict === "Bid" ? "ok" : rec.verdict === "Review" ? "warn" : "neutral"}>{rec.verdict}</Pill>}
               {decisions[o.id] && <Pill tone={decisions[o.id] === "approved" ? "ok" : "danger"}>{decisions[o.id] === "approved" ? "Approved" : "Rejected"}</Pill>}
             </div>
           </li>

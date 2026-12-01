@@ -43,7 +43,7 @@ export function OpportunityDetail({
           <div data-testid="opp-recommendation">
             <h3 className="font-semibold text-white">
               Bid/no-bid recommendation:{" "}
-              <Pill tone={rec.verdict === "Bid" ? "ok" : rec.verdict === "Review" ? "warn" : "neutral"}>{rec.verdict}</Pill>
+              {decision === "rejected" ? <Pill tone="danger">Rejected</Pill> : <Pill tone={rec.verdict === "Bid" ? "ok" : rec.verdict === "Review" ? "warn" : "neutral"}>{rec.verdict}</Pill>}
             </h3>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               {rec.reasons.map((r) => (

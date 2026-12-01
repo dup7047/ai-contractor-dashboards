@@ -37,7 +37,7 @@ const ACTIVITY = [
   { t: "2 days ago", d: "Customer contacts matched to Atlas past projects" },
 ];
 
-export function Intelligence({ opp, rec, pipeline, qualified, children }: { opp: Opportunity; rec: BidRecommendation; pipeline: number; qualified: number; children?: ReactNode }) {
+export function Intelligence({ opp, top, rec, pipeline, qualified, children }: { opp: Opportunity; top?: Opportunity | null; rec: BidRecommendation; pipeline: number; qualified: number; children?: ReactNode }) {
   const [tab, setTab] = useState<"insights" | "activity">("insights");
   const days = daysBetween(DEMO_TODAY, opp.deadline);
   const verdictCls = rec.verdict === "Bid" ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/40" : rec.verdict === "Review" ? "bg-amber-500/20 text-amber-200 border-amber-400/40" : "bg-slate-500/25 text-slate-200 border-slate-400/40";
@@ -71,7 +71,7 @@ export function Intelligence({ opp, rec, pipeline, qualified, children }: { opp:
         <div id="bd-tabpanel-insights" role="tabpanel" aria-labelledby="bd-tab-insights" className="space-y-2 text-[13px] text-slate-200">
           <p className="rounded-xl border border-white/10 bg-white/5 p-3">
             <span className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Top recommendation</span>
-            Recommend Midtown: commercial fit-out experience.
+            {top ? `Recommend ${top.title} (${top.neighborhood}): ${top.type.toLowerCase()} experience, ${top.fitScore}% fit.` : "No opportunity matches the current filters; clear them to see a recommendation."}
           </p>
           <p className="rounded-xl border border-white/10 bg-white/5 p-3">
             {opp.title}: <strong className={`ml-0.5 inline-block rounded-full border px-2 py-0.5 text-[11px] ${verdictCls}`}>{rec.verdict}</strong> <span className="text-slate-300">{rec.reasons[rec.reasons.length - 1]}</span>

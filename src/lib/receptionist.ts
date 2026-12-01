@@ -72,13 +72,31 @@ function extractGreet(input: string): Record<string, string> {
   return { name, role: role === UNKNOWN ? role : role.toLowerCase() };
 }
 
-const TYPES = ["office", "retail", "restaurant", "clinic", "showroom", "warehouse", "kitchen", "bathroom", "apartment", "hotel", "lobby", "school", "store", "townhouse", "brownstone", "loft"];
+const TYPES = ["office", "retail", "restaurant", "clinic", "showroom", "warehouse", "kitchen", "bathroom", "apartment", "hotel", "lobby", "school", "store", "townhouse", "brownstone", "loft", "roof", "basement", "deck", "extension", "addition", "garage", "attic", "floor", "window", "facade"];
+const PLAIN_RE = /\b(repair|repairs|remodel|remodeling|renovat\w*|build-?out|fit-?out|conversion|upgrade|refresh|restor\w*|replace\w*|install\w*|paint\w*|flooring|siding|plumbing|electrical|hvac|waterproof\w*)\b/i;
+
+const typeRe = (t: string) => new RegExp(`\\b${t}(?:s|es)?\\b`, "i");
+
+/** Strips conversational filler so "We're looking to do a kitchen and two bathrooms." becomes "Kitchen and two bathrooms". */
+function cleanScopePhrase(input: string): string {
+  let t = input.trim().replace(/[.!?]+$/, "");
+  t = t.replace(/^(?:hi|hello|hey)[,!. ]+/i, "");
+  t = t.replace(/^(?:(?:we|i)(?:'re|'m| are| am)?\s+)?(?:(?:are\s+)?(?:looking|planning|hoping|wanting|trying)(?:\s+to)?|want(?:ed)?(?:\s+to)?|need(?:ed)?(?:\s+to)?|would like(?:\s+to)?)\s+(?:do|have|get|renovate|remodel|redo|fix|build)?\s*/i, "");
+  t = t.replace(/^(?:about|around|a|an|the|some|my|our)\s+/i, "").replace(/^(?:a|an|the)\s+/i, "");
+  return cap(t.replace(/\s+/g, " ").trim());
+}
 
 function extractScope(input: string): string {
   const sq = input.match(/([\d,]{3,7})\s*(?:sq\.?\s*ft\.?|square\s*feet|square\s*foot|sf|sqft)/i);
-  const type = TYPES.find((t) => new RegExp(`\\b${t}\\b`, "i").test(input));
+  const hits = TYPES.filter((t) => typeRe(t).test(input));
+  const type = hits[0];
   if (sq) return `${Number(sq[1].replace(/,/g, "")).toLocaleString("en-US")} sq. ft.${type ? ` ${type}` : ""}`;
+  const phrase = cleanScopePhrase(input);
+  const short = phrase.length > 0 && phrase.length <= 60;
+  if (hits.length >= 2 && short) return phrase;
+  if (type && short && PLAIN_RE.test(input) && /\b(?:repair|repairs|replace\w*|install\w*|restor\w*|upgrade)\b/i.test(input)) return phrase;
   if (type) return `${cap(type)} ${/renovat/i.test(input) ? "renovation" : "project"}`;
+  if (short && PLAIN_RE.test(input)) return phrase;
   return UNKNOWN;
 }
 
@@ -124,10 +142,12 @@ function extractBudget(input: string): string {
 }
 
 function extractContact(input: string): string {
-  const email = input.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);
-  if (email) return email[0];
-  const phone = input.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
-  return phone ? phone[0].trim() : UNKNOWN;
+  const email = input.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)?.[0];
+  const rawPhone = input.replace(email ?? "", " ").match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/)?.[0];
+  const d = rawPhone?.replace(/\D/g, "");
+  const phone = d ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : null;
+  if (email && phone) return `${email} · ${phone}`;
+  return email ?? phone ?? UNKNOWN;
 }
 
 const DAY_NAMES = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];

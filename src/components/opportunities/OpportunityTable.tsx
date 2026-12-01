@@ -55,7 +55,7 @@ export function OpportunityTable({ rows, selectedId, decisions, activeProjectId,
                   <td className="px-3 py-2 font-semibold tabular-nums text-white">{o.fitScore}%</td>
                   <td className="whitespace-nowrap px-3 py-2">{formatDate(o.deadline)}</td>
                   <td className="px-3 py-2">{cap(effectiveStage(o, decisions))}</td>
-                  <td className="px-3 py-2"><Pill tone={TONE[rec.verdict]}>{rec.verdict}</Pill></td>
+                  <td className="px-3 py-2">{decisions[o.id] === "rejected" ? <Pill tone="danger">Rejected</Pill> : <Pill tone={TONE[rec.verdict]}>{rec.verdict}</Pill>}</td>
                 </tr>
               );
             })}
