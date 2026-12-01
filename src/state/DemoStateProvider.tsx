@@ -22,6 +22,11 @@ export function DemoStateProvider({ children }: { children: ReactNode }) {
   const [hydrated, markHydrated] = useReducer((_: boolean, v: boolean) => v, false);
   const [resetMessage, setResetMessage] = useState("");
   const skipSave = useRef(false);
+  const latest = useRef(state);
+
+  useEffect(() => {
+    latest.current = state;
+  }, [state]);
 
   useEffect(() => {
     dispatch({ type: "HYDRATE", state: loadState() });
@@ -37,6 +42,16 @@ export function DemoStateProvider({ children }: { children: ReactNode }) {
     const t = setTimeout(() => saveState(state), 150);
     return () => clearTimeout(t);
   }, [state, hydrated]);
+
+  // Flush a pending debounced save when the page is left (reload / hard navigation).
+  useEffect(() => {
+    if (!hydrated) return;
+    const flush = () => {
+      if (!skipSave.current) saveState(latest.current);
+    };
+    window.addEventListener("pagehide", flush);
+    return () => window.removeEventListener("pagehide", flush);
+  }, [hydrated]);
 
   const resetDemo = useCallback(() => {
     clearAll();

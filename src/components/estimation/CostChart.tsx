@@ -16,14 +16,14 @@ export function CostChart({ est }: { est: Estimate }) {
   return (
     <figure data-testid="est-chart" className="m-0">
       <figcaption className="mb-1 text-sm font-semibold text-ink">Cost breakdown and bid (text equivalent: the cost table above)</figcaption>
-      <svg viewBox="0 0 600 150" role="img" aria-label={`Bid ${formatCompactCurrency(est.bid)} = cost ${formatCompactCurrency(est.cost)} plus profit ${formatCompactCurrency(est.profit)}`} className="w-full">
+      <svg viewBox="0 0 600 150" role="img" aria-label={`Bid ${formatCompactCurrency(est.bid)} = cost ${formatCompactCurrency(est.cost)} plus profit ${formatCompactCurrency(est.profit)}`} className="w-full max-w-[640px]">
         <text x="0" y="14" fontSize="12" fill="#16263d" fontWeight="600">Cost by line</text>
         {segs.map((s) => (
           <g key={s.l}>
             <rect x={s.x} y="20" width={Math.max(s.w, 0)} height="34" fill={s.fill} stroke="#fff" strokeWidth="1" />
-            {s.w > 62 && (
+            {s.w > 40 && (
               <text x={s.x + 6} y="41" fontSize="11" fill="#fff">
-                {LINE_LABELS[s.l]} {formatCompactCurrency(est.lines[s.l])}
+                {s.w > 130 ? `${LINE_LABELS[s.l]} ${formatCompactCurrency(est.lines[s.l])}` : formatCompactCurrency(est.lines[s.l])}
               </text>
             )}
           </g>
