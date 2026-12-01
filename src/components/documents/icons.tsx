@@ -15,3 +15,6 @@ export const ListIcon = () => <Svg><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12
 export const ShieldIcon = () => <Svg><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" /><path d="m9 12 2 2 4-4" /></Svg>;
 export const ChatIcon = () => <Svg><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></Svg>;
 export const ArrowRightIcon = () => <Svg size={14}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></Svg>;
+export const ClockIcon = () => <Svg size={20}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Svg>;
+export const AlertIcon = () => <Svg size={20}><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17h.01" /></Svg>;
+export const BellIcon = () => <Svg size={20}><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 21h4" /></Svg>;

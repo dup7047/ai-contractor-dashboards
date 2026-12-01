@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ModuleTemplate } from "@/components/module/ModuleTemplate";
+import { moduleByKey } from "@/data/modules";
+import { NextStepLink } from "@/components/ui/NextStepLink";
+import { PrimaryAction } from "@/components/ui/PrimaryAction";
+import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { agreementText, AGREEMENT_TITLE } from "@/data/agreement";
 import { buildRiskRegister, extractFindings, findMissingFacts, parseAgreement, recommendedActions, clauseDomId } from "@/lib/contract";
@@ -13,7 +16,8 @@ import { ContractQa } from "./ContractQa";
 import { DocumentViewer } from "./DocumentViewer";
 import { InsightsPanel } from "./InsightsPanel";
 import { clauseMarks, countTints } from "./insights";
-import { ChatIcon, FileIcon, ListIcon, ShieldIcon } from "./icons";
+import { AlertIcon, BellIcon, ChatIcon, ClockIcon, FileIcon, ListIcon, ShieldIcon } from "./icons";
+import { MissingFacts } from "./MissingFacts";
 import { LegalDisclaimer } from "./LegalDisclaimer";
 import { NoticeDraft } from "./NoticeDraft";
 import { ObligationCalendar } from "./ObligationCalendar";
@@ -51,7 +55,9 @@ export function DocumentsModule() {
   const parsed = useMemo(() => parseAgreement(text), [text]);
   const findings = useMemo(() => extractFindings(parsed.clauses), [parsed]);
   const marks = useMemo(() => clauseMarks(findings), [findings]);
-  const counts = docs.analyzed ? countTints(marks, parsed.clauses) : null;
+  const counts = useMemo(() => countTints(marks, parsed.clauses), [marks, parsed]);
+  const facts = useMemo(() => findMissingFacts(parsed), [parsed]);
+  const meta = moduleByKey("documents");
   const excerpt = useMemo(() => {
     const pick = parsed.sections.filter((x) => x.n === 8 || x.n === 12);
     return pick.length ? pick : parsed.sections.slice(0, 2);
@@ -106,30 +112,31 @@ export function DocumentsModule() {
     { f: chg, label: chg ? "Written change notice" : "Change notice: not found in the agreement" },
   ];
 
+  const kpis = [
+    { key: "completion", value: comp ? `${comp.value.split(" ")[0]} days` : NOT_FOUND_KPI, label: "Completion", icon: <ClockIcon />, red: false },
+    { key: "damages", value: ld ? ld.value : NOT_FOUND_KPI, label: "Delay damages", icon: <AlertIcon />, red: !!ld },
+    { key: "notice", value: chg ? `${chg.value.split(" ")[0]}-day notice` : NOT_FOUND_KPI, label: "Change notice", icon: <BellIcon />, red: false },
+  ];
+
   return (
-    <ModuleTemplate
-      moduleKey="documents"
-      kpis={[
-        { key: "completion", value: comp ? `${comp.value.split(" ")[0]} days` : NOT_FOUND_KPI, label: "completion" },
-        { key: "damages", value: ld ? ld.value : NOT_FOUND_KPI, label: "delay damages", tone: ld ? "red" : "teal" },
-        { key: "notice", value: chg ? `${chg.value.split(" ")[0]}-day notice` : NOT_FOUND_KPI, label: "change notice" },
-      ]}
-      workspace={
-        <div className="flex flex-col gap-3">
-          {state.activeProjectId !== "AT-001" && (
-            <p role="note" className="rounded-lg border border-sky-700 bg-sky-50 px-3 py-2 text-sm text-sky-900">Only sample agreement on file is for AT-001.</p>
-          )}
-          <ul className="divide-y divide-[#e5e7eb] text-sm">
-            {rows.map((r) => (
-              <li key={r.label} className="py-2">{r.f ? `${sectionOf(r.f.clauseId)} | ${r.label}` : r.label}</li>
-            ))}
-          </ul>
-        </div>
-      }
-      findings={<p className="text-sm">Review delay exposure and create draft notice reminder.</p>}
-      primary={{ label: "Analyze agreement", onClick: analyze, disabled: stage !== null }}
-    >
-      <div className="grid items-start gap-4 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)_320px]">
+    <div className="flex flex-col gap-4">
+      <header>
+        <h1 data-testid="module-title" className="text-2xl font-bold text-ink">{meta.title}</h1>
+        <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
+      </header>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {kpis.map((k) => (
+          <div key={k.key} data-testid={`kpi-${k.key}`} className="doc-lift flex items-center gap-3 rounded-2xl border border-[#e5e7eb] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_rgba(16,24,40,.06)]">
+            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${k.red ? "bg-red-50 text-red-700" : "bg-teal-50 text-teal-700"}`}>{k.icon}</span>
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-slate-700">{k.label}</div>
+              <div className={`text-xl font-bold tabular-nums ${k.red ? "text-red-700" : "text-ink"}`}>{k.value}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <PrimaryAction onClick={analyze} disabled={stage !== null}>Analyze agreement</PrimaryAction>
+      <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_320px]">
         <Card title="Documents" className="lg:row-span-1">
           <SourcePicker
             source={docs.source}
@@ -138,6 +145,17 @@ export function DocumentsModule() {
             onSample={() => (docs.source === "sample" ? undefined : patch({ source: "sample", uploadName: undefined, uploadText: undefined, analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } }))}
             onUpload={(name, t) => patch({ source: "upload", uploadName: name, uploadText: t, analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } })}
           />
+          <div data-testid="panel-workspace" className="mt-4 border-t border-[#e5e7eb] pt-3">
+            <h3 className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">Key terms</h3>
+            {state.activeProjectId !== "AT-001" && (
+              <p role="note" className="mb-2 rounded-lg border border-sky-700 bg-sky-50 px-3 py-2 text-xs text-sky-900">Only sample agreement on file is for AT-001.</p>
+            )}
+            <ul className="divide-y divide-[#e5e7eb] text-xs text-ink">
+              {rows.map((r) => (
+                <li key={r.label} className="py-1.5">{r.f ? `${sectionOf(r.f.clauseId)} | ${r.label}` : r.label}</li>
+              ))}
+            </ul>
+          </div>
         </Card>
         <section id="doc-pane" aria-label="Document viewer" className="min-w-0 scroll-mt-4 rounded-2xl border border-[#e5e7eb] bg-white p-3 shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_rgba(16,24,40,.06)]">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -150,15 +168,16 @@ export function DocumentsModule() {
             </nav>
             <p data-testid="doc-highlights" className="flex items-center gap-2 text-[11px] font-semibold text-slate-700">
               <span className="text-[10px] font-bold uppercase tracking-wider">Highlights</span>
-              <span className="tabular-nums"><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-red-600" />{counts ? counts.high : "–"} high</span>
-              <span className="tabular-nums"><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-orange-500" />{counts ? counts.med : "–"} med</span>
-              <span className="tabular-nums"><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-yellow-500" />{counts ? counts.low : "–"} low</span>
+              <span className="tabular-nums"><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-red-600" />{counts.high} high</span>
+              <span className="tabular-nums"><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-orange-500" />{counts.med} med</span>
+              <span className="tabular-nums"><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-yellow-500" />{counts.low} low</span>
             </p>
           </div>
-          <DocumentViewer parsed={parsed} title={title} activeClauseId={docs.activeClauseId} marks={docs.analyzed ? marks : null} />
+          <DocumentViewer parsed={parsed} title={title} activeClauseId={docs.activeClauseId} marks={marks} />
         </section>
         <Card title="Insights" id="doc-insights" className="lg:col-span-2 xl:col-span-1" actions={<span className="rounded-full border border-teal-700 bg-teal-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-teal-800">SIMULATED</span>}>
-          <InsightsPanel analyzed={docs.analyzed} findings={findings} counts={counts ?? { high: 0, med: 0, low: 0 }} facts={findMissingFacts(parsed)} onSource={showSource} />
+          <div data-testid="panel-findings" className="mb-3 rounded-xl border border-teal-700/30 bg-teal-50 p-3 text-xs text-ink"><div className="mb-1"><SimulatedBadge /></div><p>Review delay exposure and create draft notice reminder.</p></div>
+          <InsightsPanel findings={findings} counts={counts} facts={facts} onSource={showSource} />
         </Card>
       </div>
       <section id="doc-analysis" className="scroll-mt-4 rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,.05),0_8px_24px_rgba(16,24,40,.06)] sm:p-6">
@@ -191,6 +210,7 @@ export function DocumentsModule() {
       <Card title="Obligation calendar">
         {docs.analyzed ? <ObligationCalendar items={buildObligations(parsed.clauses)} /> : <EmptyState title="Run the analysis to build the calendar" />}
       </Card>
+      {docs.analyzed && <Card title="Missing facts"><MissingFacts facts={facts} /></Card>}
       <Card title="Contract Q&A" id="doc-qa">
         <ContractQa history={docs.qa} onAsk={ask} />
       </Card>
@@ -204,6 +224,10 @@ export function DocumentsModule() {
         />
       </Card>
       <LegalDisclaimer />
-    </ModuleTemplate>
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-card">
+        <p data-testid="agent-workflow" className="text-sm text-muted"><span className="font-semibold text-ink">Agent workflow:</span> {meta.workflow}</p>
+        <NextStepLink href={meta.nextStep.href} label={meta.nextStep.label} />
+      </footer>
+    </div>
   );
 }

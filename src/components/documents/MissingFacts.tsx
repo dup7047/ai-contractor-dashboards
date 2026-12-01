@@ -1,8 +1,8 @@
 import { XIcon } from "./icons";
 
-export function MissingFacts({ facts }: { facts: string[] }) {
+export function MissingFacts({ facts, testId = "missing-facts" }: { facts: string[]; testId?: string }) {
   return (
-    <div data-testid="missing-facts">
+    <div data-testid={testId}>
       {facts.length === 0 ? (
         <p className="text-xs text-slate-700">No missing facts flagged.</p>
       ) : (
