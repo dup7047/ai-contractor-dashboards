@@ -32,11 +32,12 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <ul className="flex flex-col gap-1">
       {NAV_ITEMS.map((item) => {
-        const active = pathname === item.href;
+        const href = item.key === "overview" ? "/ai-solutions" : item.href;
+        const active = pathname === href;
         return (
           <li key={item.key}>
             <Link
-              href={item.href}
+              href={href}
               data-testid={`nav-link-${item.key}`}
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}

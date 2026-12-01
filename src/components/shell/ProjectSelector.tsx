@@ -25,10 +25,7 @@ export function ProjectSelector() {
   const scoped = isProjectScoped(usePathname());
   const active = options.find((p) => p.id === state.activeProjectId) ?? options[0];
   return (
-    <div className="min-w-0 flex-1 sm:max-w-md">
-      <span id="project-selector-label" className="mb-1 block text-xs font-semibold text-slate-700">
-        Active project
-      </span>
+    <div className="min-w-0 flex-1 sm:max-w-md" data-testid="project-selector-wrap">
       <Select.Root
         value={state.activeProjectId}
         disabled={!scoped}
@@ -37,14 +34,18 @@ export function ProjectSelector() {
         <Select.Trigger
           id="project-selector"
           data-testid="project-selector"
-          aria-labelledby="project-selector-label project-selector"
+          aria-label={`Active project: ${active.name} (${active.id})`}
           aria-describedby={scoped ? undefined : "project-selector-note"}
           className="ps-trigger"
         >
+          <span className="ps-label max-sm:hidden">Active project</span>
           <Select.Value className="block min-w-0 flex-1 overflow-hidden">
-            <span className="flex min-w-0 items-center gap-2.5 overflow-hidden">
+            <span className="flex min-w-0 items-center gap-2 overflow-hidden">
+              <span data-testid="active-project-label" className="ps-name truncate">
+                {active.name}
+                <span className="ps-id max-sm:sr-only"> · {active.id}</span>
+              </span>
               <span aria-hidden="true" className={dotClass(active.risk)} />
-              <span data-testid="active-project-label" className="truncate"><span className="max-sm:hidden">Project </span>{active.id} · {active.name}</span>
             </span>
           </Select.Value>
           <Select.Icon className="ml-auto flex"><Chevron /></Select.Icon>
@@ -54,19 +55,19 @@ export function ProjectSelector() {
             <Select.Viewport className="ps-viewport">
               {options.map((p) => (
                 <Select.Item key={p.id} value={p.id} className="ps-item" data-testid={`project-option-${p.id}`}>
-                  <Select.ItemText>
-                    <span className="ps-item-top">
-                      <span aria-hidden="true" className={dotClass(p.risk)} />
-                      <span>{p.name}</span>
+                  <span className="ps-item-top">
+                    <span aria-hidden="true" className={dotClass(p.risk)} />
+                    <Select.ItemText>
+                      <span className="ps-item-name">{p.name}</span>
                       <span className="ps-item-id">{p.id}</span>
-                    </span>
-                    <span className="ps-item-meta">
-                      <span>{p.sqft.toLocaleString("en-US")} sf</span>
-                      <span>{p.percentComplete}% complete</span>
-                      <span>{p.phase}</span>
-                      <span>{RISK_TEXT[p.risk]}</span>
-                    </span>
-                  </Select.ItemText>
+                    </Select.ItemText>
+                  </span>
+                  <span className="ps-item-meta">
+                    <span>{p.sqft.toLocaleString("en-US")} sf</span>
+                    <span>{p.percentComplete}% complete</span>
+                    <span>{p.phase}</span>
+                    <span>{RISK_TEXT[p.risk]}</span>
+                  </span>
                 </Select.Item>
               ))}
             </Select.Viewport>
