@@ -16,6 +16,12 @@ export const QA_SUGGESTIONS = [
 
 /** `clauses` are text patterns (not fixed IDs) so answers also work on an uploaded agreement. */
 const INTENTS: { key: string; re: RegExp; clauses: RegExp[] }[] = [
+  { key: "sum", re: /contract sum|contract price|contract value|total price|how much (is|does) (the )?(contract|job|project)|price of the (contract|job)/i, clauses: [/Contract Sum is/i] },
+  { key: "termination", re: /terminat|cancel|breach|walk away|end (the|this) (agreement|contract)/i, clauses: [/terminate/i] },
+  { key: "scope", re: /scope|what (work|is included)|work consists/i, clauses: [/Work consists of/i] },
+  { key: "parties", re: /part(y|ies)|who is the (owner|contractor|client)|who (signed|are we)|owner|contractor name/i, clauses: [/This Agreement is made between/i] },
+  { key: "commencement", re: /commenc|start date|when (do|does|can) (we|the work|it) (start|begin)|begin/i, clauses: [/Commencement Date is/i] },
+  { key: "disputes", re: /disput|arbitrat|mediat|litigat|resolv/i, clauses: [/resolve any dispute/i, /dispute/i] },
   { key: "warranty", re: /warrant/i, clauses: [/warrant/i] },
   { key: "insurance", re: /insur|certificate/i, clauses: [/certificates of insurance[^.]*expire/i, /insurance of at least/i] },
   { key: "damages", re: /damage|penalt|liquidated|delay/i, clauses: [/liquidated damages/i] },

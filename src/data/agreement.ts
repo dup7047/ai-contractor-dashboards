@@ -8,7 +8,7 @@ const at1Text = `SECTION 1 — PARTIES
 SECTION 2 — SCOPE OF WORK
 2.1 The Work consists of the interior renovation of approximately 5,000 square feet of office space on floors 2–3 of the Premises in Midtown Manhattan.
 SECTION 3 — COMMENCEMENT
-3.1 The Commencement Date is January 4, 2027.
+3.1 The Commencement Date is November 2, 2026.
 SECTION 4 — CONTRACT SUM
 4.1 The Contract Sum is $575,000.
 SECTION 5 — PAYMENT
@@ -50,7 +50,7 @@ const derive = (swaps: Swap) => swaps.reduce((t, [a, b]) => {
 const at2Text = derive([
   ["Harborview Office Partners (fictional)", "Larkspur Family Trust (fictional)"],
   ["interior renovation of approximately 5,000 square feet of office space on floors 2–3 of the Premises in Midtown Manhattan", "renovation of an approximately 4,200 square foot four-story brownstone (the Premises) in Park Slope, Brooklyn"],
-  ["January 4, 2027", "January 11, 2027"],
+  ["November 2, 2026", "November 2, 2026"],
   ["$575,000", "$624,456"],
   ["(10%)", "(5%)"],
   ["ten percent", "five percent"],
@@ -64,7 +64,7 @@ const at2Text = derive([
 const at3Text = derive([
   ["Harborview Office Partners (fictional)", "Skyline Motors (fictional)"],
   ["interior renovation of approximately 5,000 square feet of office space on floors 2–3 of the Premises in Midtown Manhattan", "refresh of an approximately 3,000 square foot showroom (the Premises) in Long Island City, Queens"],
-  ["January 4, 2027", "December 14, 2026"],
+  ["November 2, 2026", "November 2, 2026"],
   ["$575,000", "$345,000"],
   ["thirty (30) days", "forty-five (45) days"],
   ["one hundred eighty (180)", "ninety (90)"],

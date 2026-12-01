@@ -67,6 +67,7 @@ export function DocumentsModule() {
   }, [parsed]);
   const analyzed = docs.analyzed || docs.source === "sample";
   const rfiExhibit = facts.map((f) => /^(Exhibit [A-Z])\b/.exec(f)?.[1]).find(Boolean) ?? null;
+  const [tab, setTab] = useState("doc-pane");
   const [stage, setStage] = useState<number | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -145,6 +146,8 @@ export function DocumentsModule() {
         <Card title="Documents" className="lg:row-span-1">
           <SourcePicker
             source={docs.source}
+            sampleName={agreement.title}
+            sampleText={agreement.text}
             uploadName={docs.uploadName}
             uploadText={docs.uploadText}
             onSample={() => (docs.source === "sample" ? undefined : patch({ source: "sample", uploadName: undefined, uploadText: undefined, analyzed: false, activeClauseId: null, qa: [], notice: { status: "none" } }))}
@@ -164,7 +167,7 @@ export function DocumentsModule() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <nav aria-label="Document sections" className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
               {TABS.map((t) => (
-                <button key={t.label} type="button" aria-current={t.id === "doc-pane" ? "true" : undefined} onClick={() => jump(t.id)} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${t.id === "doc-pane" ? "bg-white text-ink shadow-sm" : "text-slate-700 hover:bg-white/70"}`}>
+                <button key={t.label} type="button" data-testid={`doc-tab-${t.id}`} aria-current={t.id === tab ? "true" : undefined} onClick={() => { setTab(t.id); jump(t.id); }} className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${t.id === tab ? "bg-white text-ink shadow-sm" : "text-slate-700 hover:bg-white/70"}`}>
                   {t.icon}{t.label}
                 </button>
               ))}
@@ -221,6 +224,7 @@ export function DocumentsModule() {
         <NoticeDraft
           status={docs.notice.status}
           available={!!chg}
+          days={chg ? chg.value : undefined}
           onDraft={() => patch({ notice: { status: "draft" } })}
           onApprove={() => patch({ notice: { status: "approved" } })}
           onDiscard={() => patch({ notice: { status: "discarded" } })}

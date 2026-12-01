@@ -197,22 +197,23 @@ export interface RiskRow {
   ownerAction: string;
 }
 
-const REGISTER: Record<string, { exposure: (f: Finding) => string; action: string }> = {
+const REGISTER: Record<string, { exposure: (f: Finding) => string; action: string | ((f: Finding) => string) }> = {
   "F-LD": { exposure: (f) => `${f.value} for each calendar day of delay`, action: "Review schedule contingency against the completion date; confirm no cap with counsel." },
-  "F-CHANGE": { exposure: () => "Lost change-order recovery if notice is late", action: "Establish change-order notice reminders (5 business days)." },
+  "F-CHANGE": { exposure: () => "Lost change-order recovery if notice is late", action: (f) => `Establish change-order notice reminders (${f.value}).` },
   "F-INSURANCE": { exposure: (f) => `Coverage lapse after ${f.value}`, action: "Request renewed certificates before the expiry date." },
 };
 
 export function buildRiskRegister(findings: Finding[]): RiskRow[] {
   return findings
     .filter((f) => f.id in REGISTER)
-    .map((f) => ({ id: f.id, risk: f.title, severity: f.severity, exposure: REGISTER[f.id].exposure(f), clause: `§${f.clauseId}`, ownerAction: REGISTER[f.id].action }));
+    .map((f) => ({ id: f.id, risk: f.title, severity: f.severity, exposure: REGISTER[f.id].exposure(f), clause: `§${f.clauseId}`, ownerAction: typeof REGISTER[f.id].action === "string" ? (REGISTER[f.id].action as string) : (REGISTER[f.id].action as (f: Finding) => string)(f) }));
 }
 
 export function recommendedActions(findings: Finding[]): string[] {
   const out: string[] = [];
   const comp = findings.find((f) => f.id === "F-COMPLETION");
   if (comp) out.push(`Review schedule contingency against the ${comp.value.split(" ")[0]}-day completion date`);
-  if (findings.some((f) => f.id === "F-CHANGE")) out.push("Establish change-order notice reminders (5 business days)");
+  const chg = findings.find((f) => f.id === "F-CHANGE");
+  if (chg) out.push(`Establish change-order notice reminders (${chg.value})`);
   return out;
 }

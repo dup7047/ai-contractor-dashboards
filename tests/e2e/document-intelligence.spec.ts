@@ -51,7 +51,7 @@ test("Docs: analyze shows findings, each source link highlights the matching cla
   await page.getByTestId("primary-action").click(); // re-run
   await expect(page.getByTestId("analysis-progress")).toContainText("Analysis complete · 6 findings");
   await expect(page.getByTestId("finding-F-COMPLETION")).toContainText("180");
-  await expect(page.getByTestId("finding-F-COMPLETION")).toContainText("July 3, 2027");
+  await expect(page.getByTestId("finding-F-COMPLETION")).toContainText("May 1, 2027");
   await expect(page.getByTestId("finding-F-LD")).toContainText("$2,500/day");
   await expect(page.getByTestId("finding-F-LD")).toContainText("High financial risk");
   await expect(page.getByTestId("finding-F-CHANGE")).toContainText("5 business days");
@@ -71,7 +71,7 @@ test("Docs: analyze shows findings, each source link highlights the matching cla
   await expect(page.getByTestId("clause-5-2")).toHaveAttribute("aria-current", "true");
   await expect(page.getByTestId("clause-5-2")).toContainText("thirty (30) days");
   await page.getByTestId("finding-source-F-COMPLETION-3-1").click();
-  await expect(page.getByTestId("clause-3-1")).toContainText("January 4, 2027");
+  await expect(page.getByTestId("clause-3-1")).toContainText("November 2, 2026");
   await expect(page.getByTestId("clause-3-1")).toBeFocused();
   // the highlight survives a reload (persisted state)
   await page.reload();
@@ -91,14 +91,14 @@ test("Docs: risk register, missing facts, obligation calendar", async ({ page })
   await expect(missing).toContainText("Exhibit C (warranty) is referenced in §9.1 but not included.");
   await expect(missing).toContainText("No cap on liquidated damages found.");
   await expect(missing).toContainText("No weather or force-majeure time extension clause found.");
-  await expect(page.getByTestId("obligation-commencement")).toContainText("Jan 4, 2027");
+  await expect(page.getByTestId("obligation-commencement")).toContainText("Nov 2, 2026");
   await expect(page.getByTestId("obligation-insurance-reminder")).toContainText("Mar 1, 2027");
   await expect(page.getByTestId("obligation-insurance-expiry")).toContainText("Mar 31, 2027");
-  await expect(page.getByTestId("obligation-completion")).toContainText("Jul 3, 2027");
+  await expect(page.getByTestId("obligation-completion")).toContainText("May 1, 2027");
   await expect(page.getByTestId("obligation-change-notice")).toContainText("5 business days");
   await expect(page.getByTestId("obligation-calendar").locator('[data-testid^="obligation-pay-"]')).toHaveCount(6);
-  await expect(page.getByTestId("obligation-pay-2027-01")).toContainText("Jan 25, 2027");
-  await expect(page.getByTestId("obligation-pay-2027-06")).toContainText("Jun 25, 2027");
+  await expect(page.getByTestId("obligation-pay-2026-11")).toContainText("Nov 25, 2026");
+  await expect(page.getByTestId("obligation-pay-2027-04")).toContainText("Apr 25, 2027");
 });
 
 test("Docs: Q&A cites a clause, unknown questions are not found", async ({ page }) => {
@@ -113,7 +113,7 @@ test("Docs: Q&A cites a clause, unknown questions are not found", async ({ page 
   await expect(page.getByTestId("qa-citation")).toContainText("Liquidated damages of $2,500 per day");
   await expect(page.getByTestId("qa-input")).toHaveValue("");
   await page.getByTestId("qa-suggestion-1").click();
-  await expect(page.getByTestId("qa-answer")).toContainText("July 3, 2027");
+  await expect(page.getByTestId("qa-answer")).toContainText("May 1, 2027");
   await expect(page.getByTestId("qa-citation")).toContainText("§8.1");
   await page.getByTestId("qa-suggestion-3").click();
   await expect(page.getByTestId("qa-answer")).toContainText("five (5) business days");
@@ -141,7 +141,7 @@ test("Docs: draft change-notice reminder, approve and discard (never sent)", asy
   await page.getByTestId("notice-draft-button").click();
   const d = page.getByTestId("notice-draft");
   await expect(d).toContainText("§12.1");
-  await expect(d).toContainText("five (5) business days");
+  await expect(d).toContainText("5 business days");
   await expect(d).toContainText("Dec 8, 2026");
   await expect(page.getByTestId("notice-status")).toContainText("awaiting approval (demo, not sent)");
   await page.getByTestId("notice-approve").click();
