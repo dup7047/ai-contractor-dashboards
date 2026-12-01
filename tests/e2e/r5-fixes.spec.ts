@@ -31,9 +31,9 @@ test("R5-2: notice stepper is a what-if and the draft never contradicts the clau
   await expect(draft).toContainText("within 3 business days");
   await page.getByTestId("notice-days-inc").click();
   await expect(page.getByTestId("notice-days-input")).toHaveValue("4");
-  await expect(page.getByTestId("notice-days-label")).toContainText("What if notice were 4 days");
+  await expect(page.getByTestId("notice-days-label")).toContainText("What if notice were 4 business days");
   await expect(draft).toContainText("within 3 business days");
-  await expect(draft).toContainText("contract says 3 · what-if 4");
+  await expect(draft).toContainText("Contract: 3 business days · What-if: 4 business days");
   await expect(draft).not.toContainText("within 4 business days");
 });
 

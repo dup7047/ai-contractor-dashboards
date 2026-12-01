@@ -20,7 +20,8 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
       await expect(rec).toContainText(/Brooklyn/);
       await selectProject(page, "AT-003");
       await expect(page.getByTestId("panel-findings").first()).not.toContainText("Midtown");
-      await expect(page.getByTestId("panel-findings").first()).toContainText(/Queens/);
+      await expect(page.getByTestId("panel-findings").first()).not.toContainText("Queens hotel");
+      await expect(page.getByTestId("panel-findings").first()).toContainText(/Long Island City coworking|coworking floor/);
       await selectProject(page, "AT-001");
       await expect(page.getByTestId("panel-findings").first()).toContainText("Midtown");
     });

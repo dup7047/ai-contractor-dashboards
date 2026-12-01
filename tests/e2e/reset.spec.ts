@@ -1,5 +1,17 @@
 import { test, expect } from "./helpers";
 import { selectProject } from "./selectProject";
+import { opportunities } from "../../src/data/opportunities";
+import { leadsByProject } from "../../src/data/leads";
+import { summarizeOpportunities } from "../../src/lib/opportunities";
+import { formatCompactCurrency } from "../../src/lib/format";
+import { fromLead } from "../../src/lib/inboundOpportunity";
+
+const at001Pipeline = formatCompactCurrency(
+  summarizeOpportunities(
+    [...opportunities.filter((o) => o.linkedProjectId === "AT-001"), ...leadsByProject["AT-001"].map((l) => fromLead(l, "AT-001"))],
+    {},
+  ).pipeline,
+);
 
 test("reset restores every module to seeds", async ({ page }, info) => {
   const reset = async () => {
@@ -13,6 +25,9 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   await page.goto("/ai-solutions/estimation");
   await page.getByTestId("est-sqft").fill("3000");
   await page.getByTestId("primary-action").click();
+  await expect(page.getByTestId("proposal-preview")).toBeVisible();
+  await page.goto("/ai-solutions");
+  await expect(page.getByTestId("story-panel")).toContainText("1/5");
   await page.goto("/ai-solutions/project-management");
   await page.getByTestId("primary-action").click();
   await page.goto("/ai-solutions/document-intelligence");
@@ -30,8 +45,7 @@ test("reset restores every module to seeds", async ({ page }, info) => {
   await expect(page.getByTestId("kpi-qualified")).toContainText("4");
   await page.goto("/ai-solutions/estimation");
   await expect(page.getByTestId("kpi-bid")).toContainText("$575,000");
-  await page.getByTestId("primary-action").click();
-  await expect(page.getByTestId("proposal-preview")).toBeVisible();
+  await expect(page.getByTestId("proposal-preview")).toHaveCount(0);
   await page.goto("/ai-solutions/project-management");
   await expect(page.getByTestId("report-field-workforce")).toHaveCount(0);
   await page.goto("/ai-solutions/document-intelligence");
@@ -91,7 +105,7 @@ test("reset after persisted edits in several modules restores seeds, also after 
     await page.goto("/ai-solutions/business-development");
     await expect(page.getByTestId("kpi-qualified")).toContainText("4");
     await expect(page.getByTestId("kpi-discovered")).toContainText("15");
-    await expect(page.getByTestId("kpi-pipeline")).toContainText("$5.6M");
+    await expect(page.getByTestId("kpi-pipeline")).toContainText(at001Pipeline);
     await expect(page.getByTestId("bd-filter-type")).toHaveValue("");
     await expect(page.getByTestId("opp-decision-status")).toContainText("Awaiting decision");
     await page.goto("/ai-solutions/estimation");

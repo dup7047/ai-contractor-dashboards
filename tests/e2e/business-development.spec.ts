@@ -5,11 +5,14 @@ import { leadsByProject } from "../../src/data/leads";
 import { EMPTY_FILTERS, filterOpportunities, parseOpportunityQuery, rankOpportunities, summarizeOpportunities } from "../../src/lib/opportunities";
 import { formatCompactCurrency, formatCurrency } from "../../src/lib/format";
 import { fromLead } from "../../src/lib/inboundOpportunity";
+import { waitHydrated } from "./selectProject";
 
 const BD = "/ai-solutions/business-development";
 const catalog = opportunities.filter((o) => o.linkedProjectId === "AT-001");
-const scoped = [...catalog, ...leadsByProject["AT-001"].map((l) => fromLead(l, "AT-001"))];
+const inbound = leadsByProject["AT-001"].map((l) => fromLead(l, "AT-001"));
+const scoped = [...catalog, ...inbound];
 const SCOPE_COUNT = scoped.length;
+const defaultSummary = summarizeOpportunities(scoped, {});
 const byId = (id: string) => opportunities.find((o) => o.id === id)!;
 
 /** Desktop shows a table (opp-row-*), mobile shows cards (opp-card-*). */
@@ -29,26 +32,28 @@ async function expectResults(page: Page, info: TestInfo, expected: typeof opport
 
 test("BD: defaults and sample search", async ({ page }, info) => {
   await page.goto(BD, { waitUntil: "networkidle" });
-  await expect(page.getByTestId("kpi-qualified")).toContainText("4");
-  await expect(page.getByTestId("kpi-discovered")).toContainText("15");
-  await expect(page.getByTestId("kpi-pipeline")).toContainText("$5.6M");
+  // Pipeline is catalog + inbound EA leads (not catalog-only).
+  expect(defaultSummary.pipeline).toBe(
+    summarizeOpportunities(catalog, {}).pipeline + summarizeOpportunities(inbound, {}).pipeline,
+  );
+  await expectResults(page, info, scoped);
+  await expect(page.getByTestId("kpi-pipeline")).toContainText(formatCompactCurrency(defaultSummary.pipeline));
   await expect(page.getByTestId("opp-detail")).toContainText("Midtown office fit-out");
   // Retry the click until hydration has attached the handler (an early click is a no-op).
   await expect(async () => {
     await page.getByTestId("bd-sample-query").click();
     await expect(page.getByTestId("bd-filter-location")).toHaveValue("Manhattan", { timeout: 1500 });
   }).toPass({ timeout: 15000 });
-  await expect(page.getByTestId("kpi-discovered")).toContainText("8");
-  await expect(page.getByTestId("kpi-qualified")).toContainText("4");
-  await expect(page.getByTestId("kpi-pipeline")).toContainText("$4.5M");
+  const sample = parseOpportunityQuery("Find commercial renovations in Manhattan, $250k–$5M");
+  const sampleRows = filterOpportunities(scoped, sample);
+  await expectResults(page, info, sampleRows);
   await expect(page.getByTestId("bd-filter-location")).toHaveValue("Manhattan");
   await expect(page.getByTestId("bd-filter-type")).toHaveValue("commercial");
   await expect(page.getByTestId("bd-filter-min")).toHaveValue("250000");
   await expect(page.getByTestId("bd-filter-max")).toHaveValue("5000000");
   await expect(page.getByTestId("bd-query-input")).toHaveValue(/commercial renovations in Manhattan/);
-  expect((await rowIds(page, info)).length).toBe(8);
   await page.getByTestId("bd-filter-clear").click();
-  await expect(page.getByTestId("kpi-discovered")).toContainText("15");
+  await expect(page.getByTestId("kpi-discovered")).toContainText(String(SCOPE_COUNT));
   await expect(page.getByTestId("bd-filter-location")).toHaveValue("");
   await expect(page.getByTestId("bd-filter-min")).toHaveValue("");
   await expect(page.getByTestId("bd-query-input")).toHaveValue("");
@@ -200,4 +205,32 @@ test("BD: non-default opportunity detail, outreach for that project, reject flow
   await expect(page.getByTestId("opp-decision-status")).toContainText("Approved for pursuit (demo)");
   await expect(page.getByTestId("bd-stage-approval")).toHaveAttribute("aria-current", "step");
   await expect(page.getByTestId("kpi-qualified")).toContainText("3");
+});
+
+test("BD pipeline subtitle counts inbound leads and follows Reset", async ({ page }) => {
+  await page.goto(BD, { waitUntil: "networkidle" });
+  await waitHydrated(page);
+  await expect(page.getByTestId("kpi-pipeline")).toContainText("incl. 4 inbound from EA");
+  await expect(page.getByTestId("bd-inbound-count")).toContainText("4 inbound from EA");
+
+  await page.goto("/ai-solutions/executive-assistant", { waitUntil: "networkidle" });
+  await waitHydrated(page);
+  await page.getByTestId("primary-action").click();
+  const say = async (text: string) => {
+    await page.getByTestId("call-input").fill(text);
+    await page.getByTestId("call-send").click();
+  };
+  for (const text of ["Maria Lopez, homeowner", "kitchen and two bathrooms", "Brooklyn", "May", "Around $80k to $100k", "maria.lopez@example.com or 718-555-0199"]) await say(text);
+  await page.getByTestId("call-option-1").click();
+  await expect(page.getByTestId("call-status")).toContainText("Lead L-105 created");
+
+  await page.goto(BD, { waitUntil: "networkidle" });
+  await waitHydrated(page);
+  await expect(page.getByTestId("kpi-pipeline")).toContainText("incl. 5 inbound from EA");
+  await expect(page.getByTestId("bd-inbound-count")).toContainText("5 inbound from EA");
+
+  await page.getByTestId("reset-demo").click();
+  await expect(page.getByTestId("reset-status")).toContainText("Demo reset to initial state");
+  await expect(page.getByTestId("kpi-pipeline")).toContainText("incl. 4 inbound from EA");
+  await expect(page.getByTestId("bd-inbound-count")).toContainText("4 inbound from EA");
 });

@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { Opportunity } from "@/data/types";
 import { DEMO_TODAY, daysBetween } from "@/lib/demoDate";
 import { formatCompactCurrency } from "@/lib/format";
-import type { BidRecommendation } from "@/lib/opportunities";
+import { typeAffinity, type BidRecommendation } from "@/lib/opportunities";
 import { IconActivity, IconCheck, IconClock, IconSpark } from "./Icons";
 import { dark } from "./crm";
 import "./opportunities.module.css";
@@ -36,7 +36,7 @@ const ACTIVITY = [
   { t: "2 days ago", d: "Customer contacts matched to Atlas past projects" },
 ];
 
-export function Intelligence({ opp, top, rec, pipeline, qualified, children }: { opp: Opportunity; top?: Opportunity | null; rec: BidRecommendation; pipeline: number; qualified: number; children?: ReactNode }) {
+export function Intelligence({ opp, top, rec, pipeline, qualified, projectKind, children }: { opp: Opportunity; top?: Opportunity | null; rec: BidRecommendation; pipeline: number; qualified: number; projectKind?: string; children?: ReactNode }) {
   const [tab, setTab] = useState<"insights" | "activity">("insights");
   const days = daysBetween(DEMO_TODAY, opp.deadline);
   const verdictCls = rec.verdict === "Bid" ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/40" : rec.verdict === "Review" ? "bg-amber-500/20 text-amber-200 border-amber-400/40" : "bg-slate-500/25 text-slate-200 border-slate-400/40";
@@ -71,9 +71,11 @@ export function Intelligence({ opp, top, rec, pipeline, qualified, children }: {
             <span className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Top recommendation</span>
             {top ? `Recommend ${top.title} (${top.neighborhood}): ${top.type.toLowerCase()} experience, ${top.fitScore}% fit.` : "No opportunity matches the current filters; clear them to see a recommendation."}
           </p>
+          {!(projectKind && typeAffinity(projectKind, opp.type) === 0) && (
           <p className="rounded-xl border border-white/10 bg-white/5 p-3">
             {opp.title}: <strong className={`ml-0.5 inline-block rounded-full border px-2 py-0.5 text-[11px] ${verdictCls}`}>{rec.verdict}</strong> <span className="text-slate-300">{rec.reasons[rec.reasons.length - 1]}</span>
           </p>
+          )}
           <ul className="space-y-1.5 text-xs text-slate-300">
             <li className="flex gap-2"><span className="mt-0.5 text-emerald-300"><IconCheck size={13} /></span><span data-testid="bd-qualified-worth">{qualified} qualified {qualified === 1 ? "opportunity" : "opportunities"} worth {formatCompactCurrency(pipeline)} in the current view.</span></li>
             <li className="flex gap-2"><span className="mt-0.5 text-sky-300"><IconClock size={13} /></span>Bid due in {days} days; submitting a draft this week keeps estimating on schedule.</li>

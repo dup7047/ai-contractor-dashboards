@@ -8,9 +8,14 @@ import "./globals.css";
 import { AppShell } from "@/components/shell/AppShell";
 import { DemoStateProvider } from "@/state/DemoStateProvider";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: { default: "BMTech Client Showcase", template: "%s · Construction AI" },
   description: "Fictional demo: five AI application modules and an ROI calculator for Atlas Construction. Simulated AI, sample data only.",
+  icons: {
+    icon: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

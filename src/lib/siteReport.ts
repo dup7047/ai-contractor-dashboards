@@ -106,6 +106,16 @@ export function parseSiteNote(text: string): SiteReport {
   return { fields, additionalNotes };
 }
 
+/** Overlay workspace trade sliders onto a parsed site report so the generated % matches the workspace. */
+export function applyProgressToReport(report: SiteReport, progress: { key: string; percent: number }[]): SiteReport {
+  const fields = { ...report.fields };
+  for (const key of ["electrical", "plumbing"] as const) {
+    const item = progress.find((p) => p.key === key);
+    if (item) fields[key] = { value: `${item.percent}% complete`, source: fields[key]?.source };
+  }
+  return { ...report, fields };
+}
+
 export function reportToText(report: SiteReport, projectId: string, projectName: string): string {
   const lines = [
     `DAILY SITE REPORT: ${projectId} ${projectName}`,

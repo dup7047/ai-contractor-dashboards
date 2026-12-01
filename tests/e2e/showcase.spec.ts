@@ -1,11 +1,11 @@
 import { test, expect } from "./helpers";
 
 const TILES: [string, string, string, string, string][] = [
-  ["bd", "Find new construction contracts", "4 qualified · 4 inbound", "/ai-solutions/business-development", "Business Development"],
+  ["bd", "Find new construction contracts", "4 qualified · 4 inbound for AT-001", "/ai-solutions/business-development", "Business Development"],
   ["estimation", "Build accurate bid prices", "$575,000 draft bid", "/ai-solutions/estimation", "Estimation & Procurement"],
   ["pm", "Monitor construction activities", "8 in portfolio", "/ai-solutions/project-management", "Project Management"],
   ["documents", "Protect your business", "3 open risks across 8 projects · 1 on AT-001", "/ai-solutions/document-intelligence", "Document & Risk"],
-  ["assistant", "Automate communications", "4 new customer leads", "/ai-solutions/executive-assistant", "Executive Assistant"],
+  ["assistant", "Automate communications", "4 new customer leads for AT-001", "/ai-solutions/executive-assistant", "Executive Assistant"],
   ["roi", "Measure your business performance", "View AI impact & ROI", "/roi-calculator", "Business Analytics (ROI)"],
 ];
 
@@ -146,7 +146,7 @@ test("showcase: story stepper advances after actions in each module", async ({ p
   await expect(await stepStatus("discover")).toContainText("Done");
   await expect(await stepStatus("estimate")).toContainText("Not started");
   await expect(page.getByTestId("story-panel")).toContainText("1/5");
-  await expect(page.getByTestId("launch-metric-bd")).toContainText("4 qualified · 4 inbound");
+  await expect(page.getByTestId("launch-metric-bd")).toContainText("4 qualified · 4 inbound for AT-001");
 
   await page.goto("/ai-solutions/estimation");
   await page.getByTestId("primary-action").click();

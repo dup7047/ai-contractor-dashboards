@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { select } from "@/lib/demoStore";
 import { useDemo } from "@/state/DemoStateProvider";
 import { IconBell, IconLayers } from "./Icons";
@@ -14,12 +14,41 @@ const RECENT_ACTIVITY = [
   { t: "Yesterday", d: "Bid deadlines re-checked against the demo calendar" },
 ];
 
+const PANEL_MARGIN = 8;
+const PANEL_MAX = 328;
+
+function clampPanel(btn: DOMRect): CSSProperties {
+  const width = Math.min(PANEL_MAX, Math.max(200, window.innerWidth - PANEL_MARGIN * 2));
+  let left = btn.right - width;
+  if (left < PANEL_MARGIN) left = PANEL_MARGIN;
+  if (left + width > window.innerWidth - PANEL_MARGIN) left = window.innerWidth - PANEL_MARGIN - width;
+  let top = btn.bottom + 8;
+  const estimated = 360;
+  if (top + Math.min(estimated, 160) > window.innerHeight - PANEL_MARGIN) {
+    top = Math.max(PANEL_MARGIN, btn.top - 8 - Math.min(estimated, window.innerHeight - PANEL_MARGIN * 2));
+  }
+  return { position: "fixed", top, left, width, zIndex: 80, maxHeight: `calc(100vh - ${PANEL_MARGIN * 2}px)` };
+}
+
 export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab; onTab: (t: CrmTab) => void }) {
   const { state } = useDemo();
   const leads = select.leads(state);
   const calls = select.calls(state);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
+
+  const place = () => {
+    const r = btnRef.current?.getBoundingClientRect();
+    if (r) setPanelStyle(clampPanel(r));
+  };
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    place();
+  }, [open, leads.length]);
+
   useEffect(() => {
     if (!open) return;
     const onPtr = (e: PointerEvent) => {
@@ -28,13 +57,20 @@ export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    const onMove = () => place();
     document.addEventListener("pointerdown", onPtr);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onMove);
+    window.addEventListener("scroll", onMove, true);
     return () => {
       document.removeEventListener("pointerdown", onPtr);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onMove);
+      window.removeEventListener("scroll", onMove, true);
     };
   }, [open]);
+
+  const items = leads.length;
 
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-white/10 px-4 py-3">
@@ -63,6 +99,7 @@ export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab;
         <div ref={wrapRef} className="relative shrink-0">
           <button
             type="button"
+            ref={btnRef}
             data-testid="bd-bell"
             aria-label="Notifications"
             aria-expanded={open}
@@ -71,9 +108,9 @@ export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab;
             className="relative grid h-8 w-8 place-items-center rounded-full text-slate-300 hover:bg-white/10 hover:text-white"
           >
             <IconBell size={17} />
-            {leads.length > 0 && (
+            {items > 0 && (
               <span data-testid="bd-bell-badge" className="absolute -right-1 -top-1 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-red-600 px-0.5 text-[9px] font-bold text-white">
-                {leads.length}
+                {items}
               </span>
             )}
           </button>
@@ -83,7 +120,8 @@ export function TopBar({ search, tab, onTab }: { search: ReactNode; tab: CrmTab;
               data-testid="bd-notifications"
               role="dialog"
               aria-label="Notifications"
-              className="absolute right-0 z-30 mt-2 w-[min(20.5rem,calc(100vw-2rem))] rounded-xl border border-white/10 bg-[#0c162b] p-3 text-slate-200 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.8)]"
+              style={panelStyle}
+              className="overflow-auto rounded-xl border border-white/10 bg-[#0c162b] p-3 text-slate-200 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.8)]"
             >
               <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Inbound leads</p>
               <ul className="mt-1.5 max-h-48 space-y-1.5 overflow-auto text-sm">

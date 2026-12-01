@@ -86,7 +86,7 @@ export function inboundLeadCount(s: DemoState): number {
 export function bdHubKpi(s: DemoState): string {
   const inbound = inboundLeadCount(s);
   const qualified = projectQualified(s);
-  if (inbound > 0) return `${qualified} qualified · ${inbound} inbound`;
+  if (inbound > 0) return `${qualified} qualified · ${inbound} inbound for ${s.activeProjectId}`;
   return `${qualified} qualified opportunities`;
 }
 
@@ -99,7 +99,7 @@ export function launchMetrics(s: DemoState): Record<"bd" | "estimation" | "pm" |
     estimation: `${formatCurrency(estimateFor(s, s.activeProjectId).bid)} draft bid`,
     pm: `${projects.length} in portfolio · ${p.id} ${overallProgress(s, p.id)}% complete`,
     documents: `${risks.length} open risks across ${projects.length} projects · ${own} on ${p.id}`,
-    assistant: `${newLeadCount(s)} new customer leads`,
+    assistant: `${newLeadCount(s)} new customer leads for ${p.id}`,
     roi: "View AI impact & ROI",
   };
 }

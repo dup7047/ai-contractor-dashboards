@@ -23,16 +23,18 @@ function Timer({ active }: { active: boolean }) {
   return <span className="text-xs font-semibold tabular-nums text-violet-800" data-testid="call-timer">00:{mmss(sec)}</span>;
 }
 
-function Ctl({ label, onClick, pressed, danger, disabled, children }: { label: string; onClick?: () => void; pressed?: boolean; danger?: boolean; disabled?: boolean; children: ReactNode }) {
+function Ctl({ label, testId, onClick, pressed, danger, disabled, title, children }: { label: string; testId?: string; onClick?: () => void; pressed?: boolean; danger?: boolean; disabled?: boolean; title?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-1.5">
       <button
         type="button"
+        data-testid={testId}
         onClick={onClick}
         disabled={disabled}
+        title={title}
         aria-pressed={pressed}
-        aria-label={`${label} (simulated)`}
-        className={`ea-ctl flex h-11 w-11 items-center justify-center rounded-full shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:opacity-50 ${danger ? "bg-red-700 text-white hover:bg-red-800" : pressed ? "bg-violet-700 text-white" : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-violet-100"}`}
+        aria-label={title ?? `${label} (simulated)`}
+        className={`ea-ctl flex h-11 w-11 items-center justify-center rounded-full shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:pointer-events-none disabled:opacity-40 disabled:grayscale ${danger ? "bg-red-700 text-white hover:bg-red-800" : pressed ? "bg-violet-700 text-white" : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-violet-100"}`}
       >
         {children}
       </button>
@@ -94,12 +96,12 @@ export function CallCard({ active, done, leadId, lastText, onEnd, onStart, past,
       )}
 
       <div className="flex items-start justify-center gap-5 pt-1">
-        <Ctl label="Mute" pressed={muted} onClick={() => setMuted(!muted)}><IconMic size={18} /></Ctl>
-        <Ctl label="Keypad" pressed={pad} onClick={() => setPad(!pad)}><IconKeypad size={18} /></Ctl>
-        <Ctl label="Hold" pressed={hold} onClick={() => setHold(!hold)}><IconPause size={18} /></Ctl>
-        <Ctl label="End Call" danger disabled={!active} onClick={onEnd}><IconPhoneOff size={18} /></Ctl>
+        <Ctl label="Mute" testId="call-mute" pressed={muted} disabled={!active} title={!active ? "Start a call first" : undefined} onClick={() => setMuted(!muted)}><IconMic size={18} /></Ctl>
+        <Ctl label="Keypad" testId="call-keypad-btn" pressed={pad} disabled={!active} title={!active ? "Start a call first" : undefined} onClick={() => setPad(!pad)}><IconKeypad size={18} /></Ctl>
+        <Ctl label="Hold" testId="call-hold" pressed={hold} disabled={!active} title={!active ? "Start a call first" : undefined} onClick={() => setHold(!hold)}><IconPause size={18} /></Ctl>
+        <Ctl label="End Call" testId="call-end" danger disabled={!active} title={!active ? "Start a call first" : undefined} onClick={onEnd}><IconPhoneOff size={18} /></Ctl>
       </div>
-      {pad && (
+      {pad && active && (
         <div data-testid="call-keypad" role="group" aria-label="Keypad (simulated)" className="mx-auto flex w-full max-w-[220px] flex-col gap-2">
           <output data-testid="call-keypad-display" className="block h-7 rounded-lg bg-violet-50 px-3 py-1 text-center text-sm font-semibold tabular-nums text-slate-900">{dialed || "Tap digits (simulated)"}</output>
           <div className="grid grid-cols-3 gap-1.5">
