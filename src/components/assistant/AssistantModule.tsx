@@ -6,7 +6,7 @@ import { NextStepLink } from "@/components/ui/NextStepLink";
 import { PrimaryAction } from "@/components/ui/PrimaryAction";
 import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { Panel } from "@/components/ui/Panel";
-import { slotsByProject } from "@/data/slots";
+import { slotById, slotsByProject } from "@/data/slots";
 import { callBase } from "@/data/calls";
 import { leadBase } from "@/data/leads";
 import type { Slot } from "@/data/types";
@@ -103,12 +103,13 @@ export function AssistantModule() {
 
   const pickSlot = (s: Slot) => {
     if (inProgress) {
-      if (call!.step === "slots") advance(s.id);
+      if (call!.step === "slots" && /-w-?\d+$/.test(s.id)) setBookingMsg("During a call, pick a time from this week's open slots (or type one).");
+      else if (call!.step === "slots") advance(s.id);
       else setBookingMsg("Answer the call questions first, then pick a time.");
       return;
     }
     if (!latest) return;
-    const label = slots.find((x) => x.id === s.id)!.label;
+    const label = slotById(pid, s.id)?.label ?? s.label;
     patch({
       bookings: [...a.bookings, s.id],
       leads: a.leads.map((l) => (l.id === latest.id ? { ...l, nextStep: `Consultation booked (mock): ${label}` } : l)),
@@ -152,13 +153,13 @@ export function AssistantModule() {
             patch({ settings: { ...a.settings, [k]: nextOn } });
             setSettingNote({ pid, text: `${label} turned ${nextOn ? "On" : "Off"} for ${pid} (demo only).` });
           }} />}
-          {view === "calendar" && <div className="min-w-0 lg:col-span-2"><BookingCard key={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} /></div>}
+          {view === "calendar" && <div className="min-w-0 lg:col-span-2"><BookingCard key={pid} projectId={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} /></div>}
           {view === "calls" && (
             <>
               <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
                 {call && <CallPanel session={call} booked={a.bookings} slots={slots} onSend={advance} />}
               </CallCard>
-              <BookingCard key={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+              <BookingCard key={pid} projectId={pid} slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
               <div className="min-w-0 lg:col-span-2 lg:col-start-2">
                 <LeadCard lead={shown} live={inProgress} />
               </div>

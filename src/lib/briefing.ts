@@ -7,7 +7,7 @@ import { extractFindings, parseAgreement } from "@/lib/contract";
 import { formatCurrency } from "@/lib/format";
 import { estimateFor, followUpsAwaiting, qualifiedCount } from "@/state/selectors";
 import type { DemoState, ProjectId } from "@/state/types";
-import { slotsByProject } from "@/data/slots";
+import { slotById } from "@/data/slots";
 import { projectById } from "@/data/projects";
 
 export interface BriefingBullet {
@@ -39,7 +39,7 @@ export function buildBriefing(state: DemoState): Briefing {
   const sampleFindings = findingsByProject[pid];
   const est = estimateFor(state, pid);
   const proposal = state.projects[pid].estimate.proposal;
-  const proposalText = proposal === "none" ? "proposal not yet generated" : proposal === "draft" ? "proposal drafted, awaiting approval" : "proposal approved (demo, not sent)";
+  const proposalText = proposal === "none" ? "proposal not yet generated (preview available in Estimation)" : proposal === "draft" ? "proposal drafted, awaiting approval" : "proposal approved (demo, not sent)";
   const reviewed = new Set(Object.values(state.projects).flatMap((p) => p.pm.reviewedRiskIds));
   const open = risksForProject(pid).filter((r) => !reviewed.has(r.id));
   const comp = sampleFindings.find((f) => f.id === "F-COMPLETION");
@@ -47,7 +47,7 @@ export function buildBriefing(state: DemoState): Briefing {
   const lead = open.find((r) => r.projectId === pid && RISK_PHRASE[r.id]);
   const ea = state.projects[pid].assistant;
   const sim = ea.leads.filter((l) => l.source === "simulated-call").length;
-  const booked = ea.bookings.map((id) => slotsByProject[pid].find((s) => s.id === id)?.label).filter(Boolean);
+  const booked = ea.bookings.map((id) => slotById(pid, id)?.label).filter(Boolean);
   const topLead = ea.leads[0];
 
   const bullets: BriefingBullet[] = [

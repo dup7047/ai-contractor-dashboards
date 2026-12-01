@@ -56,9 +56,15 @@ function extractGreet(input: string): Record<string, string> {
   let role = UNKNOWN;
   const t = input.trim().replace(/[.!]+$/, "");
   const parts = t.split(/\s*,\s*|\s+[-–]\s+|\s+from\s+|\s+and I(?:'m| am)\s+/);
-  const intro = t.match(/(?:i'?m|i am|this is|my name is)\s+([A-Z][a-z'.-]+(?: [A-Z][a-z'.-]+)?)/);
-  if (intro) name = intro[1];
-  else if (NAME_RE.test(parts[0])) name = parts[0];
+  const intro = t.match(/\b(?:i'?m|i am|this is|my name is|name'?s|it'?s)\s+([a-z][a-z'.-]*(?:\s+[a-z][a-z'.-]*)?)/i);
+  const STOP = new Set(["a", "an", "the", "and", "from", "with", "at", "in", "of", "for", "looking", "calling", "the", "i", "owner", "manager", "property", "interested", "hoping", "trying", "wondering", "here", "just", "new", "not", "so", "on"]);
+  if (intro) {
+    const w = intro[1].split(/\s+/);
+    if (!STOP.has(w[0].toLowerCase()) && !ROLE_RE.test(w[0])) {
+      name = (w.length > 1 && !STOP.has(w[1].toLowerCase()) && !ROLE_RE.test(w[1]) ? w : [w[0]]).map(cap).join(" ");
+    }
+  }
+  if (name === UNKNOWN && NAME_RE.test(parts[0])) name = parts[0];
   const roleText = parts.slice(name !== UNKNOWN && parts[0] === name ? 1 : 0).join(" ").replace(/^(?:i'?m |i am |a |an |the |as )+/i, "");
   const roleMatch = roleText.match(new RegExp(`([a-z]+ )*(${ROLE_RE.source})( of [a-z ]+)?`, "i"));
   if (roleMatch && roleText.split(/\s+/).length <= 6) role = roleText.trim();
