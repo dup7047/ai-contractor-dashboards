@@ -22,7 +22,9 @@ function Chevron() {
 
 export function ProjectSelector() {
   const { state, dispatch } = useDemo();
-  const scoped = isProjectScoped(usePathname());
+  const pathname = usePathname();
+  // The hub (/ai-solutions) also switches the active project; the landing page hides the selector entirely.
+  const scoped = isProjectScoped(pathname) || (pathname ?? "").replace(/\/+$/, "") === "/ai-solutions";
   const active = options.find((p) => p.id === state.activeProjectId) ?? options[0];
   return (
     <div className="min-w-0 flex-1 sm:max-w-md" data-testid="project-selector-wrap">
@@ -39,7 +41,7 @@ export function ProjectSelector() {
           className="ps-trigger"
         >
           <span className="ps-label max-sm:hidden">Active project</span>
-          <Select.Value className="block min-w-0 flex-1 overflow-hidden">
+          <Select.Value>
             <span className="flex min-w-0 items-center gap-2 overflow-hidden">
               <span data-testid="active-project-label" className="ps-name truncate">
                 {active.name}
@@ -48,7 +50,7 @@ export function ProjectSelector() {
               <span aria-hidden="true" className={dotClass(active.risk)} />
             </span>
           </Select.Value>
-          <Select.Icon className="ml-auto flex"><Chevron /></Select.Icon>
+          <Select.Icon className="ps-icon"><Chevron /></Select.Icon>
         </Select.Trigger>
         <Select.Portal>
           <Select.Content className="ps-content" position="popper" sideOffset={6} align="start" collisionPadding={12}>

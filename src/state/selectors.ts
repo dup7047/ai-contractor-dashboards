@@ -1,5 +1,5 @@
 import { opportunities } from "@/data/opportunities";
-import { risks } from "@/data/risks";
+import { risks, risksForProject } from "@/data/risks";
 import { projects } from "@/data/projects";
 import { computeEstimate } from "@/lib/estimator";
 import { formatCurrency } from "@/lib/format";
@@ -66,14 +66,15 @@ export function bdHubKpi(s: DemoState): string {
   return `${qualified} qualified opportunities`;
 }
 
-/** Live metric text for each launch tile. */
+/** Live metric text for each launch tile. Estimation, PM and Documents follow the Active project. */
 export function launchMetrics(s: DemoState): Record<"bd" | "estimation" | "pm" | "documents" | "assistant" | "roi", string> {
-  const unreviewed = risks.length;
+  const p = projects.find((x) => x.id === s.activeProjectId) ?? projects[0];
+  const own = risksForProject(s.activeProjectId).filter((r) => r.projectId === s.activeProjectId).length;
   return {
     bd: bdHubKpi(s),
-    estimation: `${formatCurrency(estimateFor(s, "AT-001").bid)} draft bid`,
-    pm: `${projects.length} active projects`,
-    documents: `${unreviewed} risks identified`,
+    estimation: `${formatCurrency(estimateFor(s, s.activeProjectId).bid)} draft bid`,
+    pm: `${projects.length} active projects · ${p.id} ${p.percentComplete}% complete`,
+    documents: `${risks.length} risks identified · ${own} on ${p.id}`,
     assistant: `${newLeadCount(s)} new customer leads`,
     roi: "View AI impact & ROI",
   };

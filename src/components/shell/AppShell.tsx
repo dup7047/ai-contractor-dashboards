@@ -30,6 +30,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     return (
       <div data-testid="app-shell" className="min-h-screen">
         <ShowcaseTopBar back={!landing} landingLinks={landing} />
+        {path === "/ai-solutions" && (
+          <div className="mx-auto max-w-[1280px] px-4 pt-3 lg:px-8">
+            <TopBar />
+          </div>
+        )}
         <div className={landing ? "px-4 lg:px-8" : "mx-auto max-w-[1280px] px-4 lg:px-8"}>
           <DemoBanner />
         </div>

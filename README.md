@@ -70,5 +70,5 @@ Finish with **ROI calculator** (defaults: $108,000 annual value, $18,000 fees, $
 - Live LLM inference, real feeds, email/calendar/telephony, microphone transcription, PDF parsing and authentication are **Future** and not built. See `/status` and `docs/DECISIONS.md`.
 - Uploads accept `.txt` only and are read locally.
 - Rates are illustrative, not a quote. The ROI figure excludes setup costs and is not guaranteed savings.
-- Saved state lives in this browser's `localStorage` (keys `acd:v1:*`). **Reset demo** clears it.
+- Saved state lives in this browser's `localStorage` (keys `acd:v1:*`). **Reset demo** (top bar on the hub and module pages) clears it; or clear site data for the page in browser settings, or run `localStorage.clear()` in the console, then reload.
 - A few requirement rows are still "pending final audit" in `docs/REQUIREMENTS.md`. Task progress is in `docs/TASKS.md`.
