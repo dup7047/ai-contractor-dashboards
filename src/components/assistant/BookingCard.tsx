@@ -33,7 +33,7 @@ export function BookingCard({ slots, booked, status, onPick }: { slots: Slot[]; 
 
       <div role="group" aria-label="Choose a day" className="mt-3 grid grid-cols-5 gap-1 text-center">
         {days.map((d) => (
-          <button key={d} type="button" aria-pressed={sel === d} aria-label={dayLabel(d)} onClick={() => setSel(d)} className="flex flex-col items-center gap-1 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700">
+          <button key={d} type="button" aria-pressed={sel === d} onClick={() => setSel(d)} className="flex flex-col items-center gap-1 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-700">
             <span className="text-[10px] font-semibold tracking-wide text-slate-600">{dow(d)}</span>
             <span className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-colors ${sel === d ? "bg-violet-700 text-white shadow-md" : "text-slate-800 hover:bg-violet-100"}`}>{dayNum(d)}</span>
           </button>

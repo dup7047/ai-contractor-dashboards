@@ -89,7 +89,7 @@ export function Gantt({ projectId, selectedId, onSelect }: { projectId: ProjectI
                 <span className="w-7">#</span>Task
               </div>
               <div className="relative" style={{ width: trackW }}>
-                <span className="absolute top-full z-[3] rounded-br rounded-bl bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white" style={{ left: `${today}%` }}>Today</span>
+                <span className="absolute top-full z-[3] rounded-br rounded-bl bg-orange-800 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-white" style={{ left: `${today}%` }}>Today</span>
                 <div className="flex">
                   {months().map((m) => (
                     <div key={m.label} className="border-l border-[#e5e7eb] px-2 py-1 font-semibold text-slate-700" style={{ width: m.weeks * WEEK_W }}>

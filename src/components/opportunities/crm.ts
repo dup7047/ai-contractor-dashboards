@@ -11,7 +11,7 @@ export const initials = (s: string) =>
     .map((w) => w[0].toUpperCase())
     .join("");
 export const tier = (v: number) => (v >= 1_500_000 ? { label: "High value", cls: "bg-blue-500/20 text-blue-200 border-blue-400/40" } : v >= 600_000 ? { label: "Mid value", cls: "bg-violet-500/20 text-violet-200 border-violet-400/40" } : { label: "Standard", cls: "bg-slate-500/20 text-slate-200 border-slate-400/40" });
-const AV = ["bg-sky-600", "bg-indigo-600", "bg-emerald-700", "bg-fuchsia-700", "bg-amber-700"];
+const AV = ["bg-sky-800", "bg-indigo-800", "bg-emerald-800", "bg-fuchsia-800", "bg-amber-800"];
 export const avatarBg = (s: string) => AV[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % AV.length];
 export const fitTone = (f: number) => (f >= 85 ? "bg-emerald-400" : f >= 70 ? "bg-sky-400" : "bg-amber-400");
 
