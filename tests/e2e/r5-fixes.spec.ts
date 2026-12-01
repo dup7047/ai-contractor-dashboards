@@ -1,11 +1,12 @@
 import { test, expect } from "./helpers";
-import { selectProject } from "./selectProject";
+import { selectProject, waitHydrated } from "./selectProject";
 
 const BD = "/ai-solutions/business-development";
 const DOCS = "/ai-solutions/document-intelligence";
 
 test("R5-1: BD bell opens a notifications panel listing inbound leads and activity", async ({ page }) => {
   await page.goto(BD);
+  await waitHydrated(page);
   const bell = page.getByTestId("bd-bell");
   await expect(bell).toBeVisible();
   await expect(page.getByTestId("bd-bell-badge")).toHaveText("4");
@@ -22,6 +23,7 @@ test("R5-1: BD bell opens a notifications panel listing inbound leads and activi
 
 test("R5-2: notice stepper is a what-if and the draft never contradicts the clause", async ({ page }) => {
   await page.goto(DOCS);
+  await waitHydrated(page);
   await selectProject(page, "AT-003");
   await expect(page.getByTestId("notice-days-input")).toHaveValue("3");
   await page.getByTestId("notice-draft-button").click();
@@ -37,10 +39,15 @@ test("R5-2: notice stepper is a what-if and the draft never contradicts the clau
 
 test("R5-3: BD filters clear when the active project changes", async ({ page }) => {
   await page.goto(BD);
-  await page.getByTestId("bd-filter-type").selectOption("residential");
-  await page.getByTestId("bd-filter-location").selectOption("Brooklyn");
-  await expect(page.getByTestId("bd-filter-type")).toHaveValue("residential");
-  await expect(page.getByTestId("bd-filter-location")).toHaveValue("Brooklyn");
+  await waitHydrated(page);
+  await expect(async () => {
+    await page.getByTestId("bd-filter-type").selectOption("residential");
+    await expect(page.getByTestId("bd-filter-type")).toHaveValue("residential", { timeout: 1500 });
+  }).toPass();
+  await expect(async () => {
+    await page.getByTestId("bd-filter-location").selectOption("Brooklyn");
+    await expect(page.getByTestId("bd-filter-location")).toHaveValue("Brooklyn", { timeout: 1500 });
+  }).toPass();
   await selectProject(page, "AT-002");
   await expect(page.getByTestId("bd-filter-type")).toHaveValue("");
   await expect(page.getByTestId("bd-filter-location")).toHaveValue("");
@@ -48,6 +55,7 @@ test("R5-3: BD filters clear when the active project changes", async ({ page }) 
 
 test("R5-4: reset toast appears once and does not return after navigation", async ({ page }) => {
   await page.goto(BD);
+  await waitHydrated(page);
   await page.getByTestId("reset-demo").click();
   await expect(page.getByTestId("reset-toast")).toHaveText("Demo reset to initial state");
   await expect(page.getByTestId("reset-toast")).toHaveText("", { timeout: 7000 });
