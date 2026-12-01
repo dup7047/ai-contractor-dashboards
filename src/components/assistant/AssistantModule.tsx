@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ModuleTemplate } from "@/components/module/ModuleTemplate";
+import { moduleByKey } from "@/data/modules";
+import { KpiCard } from "@/components/ui/KpiCard";
+import { NextStepLink } from "@/components/ui/NextStepLink";
+import { PrimaryAction } from "@/components/ui/PrimaryAction";
+import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { Panel } from "@/components/ui/Panel";
 import { slots } from "@/data/slots";
 import type { Slot } from "@/data/types";
@@ -16,7 +20,10 @@ import { ExecBriefing } from "./ExecBriefing";
 import { FollowUps } from "./FollowUps";
 import { LeadCard } from "./LeadCard";
 import { LeadsTable } from "./LeadsTable";
-import { SlotCalendar } from "./SlotCalendar";
+import { AppNav } from "./AppNav";
+import { BookingCard } from "./BookingCard";
+import { CallCard } from "./CallCard";
+import s from "./assistant.module.css";
 
 export function AssistantModule() {
   const { state, dispatch } = useDemo();
@@ -90,25 +97,41 @@ export function AssistantModule() {
   const shown = inProgress ? leadPreview(call!) : latest;
   const briefing = buildBriefing(state);
 
+  const end = () => {
+    if (!inProgress) return;
+    patch({ call: null });
+    setBookingMsg("Call ended before completion. No lead created (mock).");
+  };
+  const meta = moduleByKey("assistant");
+  const lastText = call && call.turns.length ? call.turns[call.turns.length - 1].text : "Start a simulated call to see the live transcript.";
+
   return (
-    <ModuleTemplate
-      moduleKey="assistant"
-      kpis={[
-        { key: "leads", value: a.leads.length, label: "new leads" },
-        { key: "calls", value: a.calls.length, label: "sample calls" },
-        { key: "followups", value: followUpsAwaiting(state), label: "follow-ups" },
-      ]}
-      workspace={
-        <div className="flex flex-col gap-3">
-          <LeadCard lead={shown} live={inProgress} />
-          {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
+    <div className="flex flex-col gap-4">
+      <header>
+        <h1 data-testid="module-title" className="text-2xl font-bold text-ink">{meta.title}</h1>
+        <p data-testid="module-subtitle" className="text-xs font-semibold tracking-wide text-muted">ATLAS CONSTRUCTION / SAMPLE DATA</p>
+      </header>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <KpiCard testId="kpi-leads" value={a.leads.length} label="new leads" />
+        <KpiCard testId="kpi-calls" value={a.calls.length} label="sample calls" />
+        <KpiCard testId="kpi-followups" value={followUpsAwaiting(state)} label="follow-ups" />
+      </div>
+      <section data-testid="panel-workspace" aria-label="Workspace" className={`${s.hero} rounded-2xl p-3 sm:p-6 lg:p-8`}>
+        <div className={`${s.app} grid gap-4 rounded-2xl p-3 sm:p-4 lg:grid-cols-[150px_minmax(0,1.15fr)_minmax(0,1fr)]`}>
+          <AppNav />
+          <CallCard active={inProgress} done={!!call?.done} leadId={call?.leadId} lastText={lastText} onEnd={end}>
+            {call && <CallPanel session={call} booked={a.bookings} onSend={advance} />}
+          </CallCard>
+          <div className="flex min-w-0 flex-col gap-4">
+            <BookingCard slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+            <LeadCard lead={shown} live={inProgress} />
+          </div>
         </div>
-      }
-      findings={<p className="text-sm">Capture contact and timing; confirm mock appointment.</p>}
-      primary={{ label: "Start simulated call", onClick: start }}
-    >
-      <Panel title="Appointment calendar">
-        <SlotCalendar slots={slots} booked={a.bookings} status={bookingMsg} onPick={pickSlot} />
+      </section>
+      <PrimaryAction onClick={start}>Start simulated call</PrimaryAction>
+      <Panel title="AI findings" testId="panel-findings" live>
+        <div className="mb-2"><SimulatedBadge /></div>
+        <p className="text-sm">Capture contact and timing; confirm mock appointment.</p>
       </Panel>
       <Panel title="Call history">
         <CallHistory calls={a.calls} />
@@ -122,6 +145,10 @@ export function AssistantModule() {
       <Panel title="Daily executive briefing">
         <ExecBriefing briefing={briefing} />
       </Panel>
-    </ModuleTemplate>
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
+        <p data-testid="agent-workflow" className="text-sm text-muted"><span className="font-semibold text-ink">Agent workflow:</span> {meta.workflow}</p>
+        <NextStepLink href={meta.nextStep.href} label={meta.nextStep.label} />
+      </footer>
+    </div>
   );
 }

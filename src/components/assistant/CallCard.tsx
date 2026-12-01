@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import s from "./assistant.module.css";
+import { IconKeypad, IconMic, IconPause, IconPhoneOff, IconSparkle, IconUser } from "./icons";
+
+const BARS = Array.from({ length: 44 }, (_, i) => {
+  const env = Math.sin((i / 43) * Math.PI);
+  const h = 14 + Math.abs(Math.sin(i * 1.7) * 0.6 + Math.cos(i * 0.6) * 0.4) * 70 * (0.35 + env * 0.65);
+  return { h: Math.round(h), d: (i % 9) * 0.11 };
+});
+
+const mmss = (n: number) => `00:${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`.slice(3);
+
+function Timer({ active }: { active: boolean }) {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const id = setInterval(() => setSec((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [active]);
+  return <span className="text-xs font-semibold tabular-nums text-violet-800" data-testid="call-timer">00:{mmss(sec)}</span>;
+}
+
+function Ctl({ label, onClick, pressed, danger, disabled, children }: { label: string; onClick?: () => void; pressed?: boolean; danger?: boolean; disabled?: boolean; children: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={disabled}
+        aria-pressed={pressed}
+        aria-label={`${label} (simulated)`}
+        className={`${s.ctl} flex h-11 w-11 items-center justify-center rounded-full shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:opacity-50 ${danger ? "bg-red-700 text-white hover:bg-red-800" : pressed ? "bg-violet-700 text-white" : "border border-slate-200 bg-slate-100 text-slate-700 hover:bg-violet-100"}`}
+      >
+        {children}
+      </button>
+      <span className="text-[11px] font-medium text-slate-600">{label}</span>
+    </div>
+  );
+}
+
+export function CallCard({ active, done, leadId, lastText, onEnd, children }: { active: boolean; done: boolean; leadId?: string; lastText: string; onEnd: () => void; children?: ReactNode }) {
+  const [muted, setMuted] = useState(false);
+  const [hold, setHold] = useState(false);
+  const [pad, setPad] = useState(false);
+  return (
+    <section data-testid="call-card" aria-label="Call" className={`${s.card} flex min-w-0 flex-col gap-4 p-5`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold tracking-wide text-violet-800">
+              <span className={`h-1.5 w-1.5 rounded-full bg-violet-700 ${active ? s.pulse : ""}`} aria-hidden="true" />
+              {active ? "LIVE CALL" : done ? "CALL ENDED" : "LIVE CALL · STANDBY"}
+            </span>
+            <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-600">Simulated</span>
+          </div>
+          <h2 className="mt-3 text-xl font-bold text-slate-900">Incoming Call</h2>
+          <p className="text-sm tabular-nums text-slate-600">(212) 555-0137</p>
+        </div>
+        <div className="flex shrink-0 flex-col items-center gap-1">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-violet-100 text-violet-700 ring-4 ring-violet-50"><IconUser size={30} /></div>
+          <Timer key={leadId ?? "idle"} active={active} />
+        </div>
+      </div>
+
+      <div className="flex h-24 items-center justify-center gap-[3px]" role="img" aria-label={active ? "Call audio waveform, animated" : "Call audio waveform, idle"}>
+        {BARS.map((b, i) => (
+          <span key={i} className={`${active ? s.bar : ""} w-[3px] rounded-full bg-gradient-to-b from-violet-500 to-violet-800`} style={{ height: active ? `${b.h}%` : `${Math.max(8, b.h / 3)}%`, animationDelay: `${b.d}s`, opacity: active ? 1 : 0.55 }} />
+        ))}
+      </div>
+
+      <div>
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-800"><span className="text-violet-700"><IconSparkle size={14} /></span>Live Transcript</p>
+        <div className="rounded-xl bg-violet-50 px-4 py-3 text-sm text-slate-800" data-testid="live-transcript">{lastText}</div>
+      </div>
+
+      <div className="flex items-start justify-center gap-5 pt-1">
+        <Ctl label="Mute" pressed={muted} onClick={() => setMuted(!muted)}><IconMic size={18} /></Ctl>
+        <Ctl label="Keypad" pressed={pad} onClick={() => setPad(!pad)}><IconKeypad size={18} /></Ctl>
+        <Ctl label="Hold" pressed={hold} onClick={() => setHold(!hold)}><IconPause size={18} /></Ctl>
+        <Ctl label="End Call" danger disabled={!active} onClick={onEnd}><IconPhoneOff size={18} /></Ctl>
+      </div>
+      <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-violet-800"><IconSparkle size={13} />{active ? "AI is listening..." : "AI is standing by · start a simulated call"}</p>
+      {children}
+    </section>
+  );
+}

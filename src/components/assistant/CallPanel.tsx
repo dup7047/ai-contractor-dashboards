@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Field, inputClass } from "@/components/ui/Field";
-import { SolidButton } from "@/components/ui/PrimaryAction";
+
 import { StatusPill } from "@/components/ui/StatusPill";
 import { stepOptions, STEPS } from "@/lib/receptionist";
 import type { CallSession } from "@/state/types";
@@ -17,9 +17,9 @@ export function CallPanel({ session, booked, onSend }: { session: CallSession; b
     setText("");
   };
   return (
-    <section data-testid="call-panel" aria-label="Simulated call" className="flex flex-col gap-3 rounded-lg border border-teal-700 bg-card p-3">
+    <section data-testid="call-panel" aria-label="Simulated call" className="flex flex-col gap-3 border-t border-slate-200 pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-teal-700">Simulated call · text only · no telephony</h3>
+        <h3 className="text-xs font-bold text-violet-800">Simulated call · text only · no telephony</h3>
         <span data-testid="call-status" role="status" aria-live="polite">
           <StatusPill tone={session.done ? "ok" : "info"}>{session.done ? `Call complete · Lead ${session.leadId} created (mock)` : `Call in progress · question ${idx + 1} of ${STEPS.length - 1}`}</StatusPill>
         </span>
@@ -32,7 +32,7 @@ export function CallPanel({ session, booked, onSend }: { session: CallSession; b
             <Field id="call-input" label="Or type the caller's reply" className="min-w-[200px] flex-1">
               <input id="call-input" data-testid="call-input" className={inputClass} value={text} onChange={(e) => setText(e.target.value)} />
             </Field>
-            <SolidButton type="submit" data-testid="call-send">Send</SolidButton>
+            <button type="submit" data-testid="call-send" className="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700">Send</button>
           </form>
         </>
       )}
