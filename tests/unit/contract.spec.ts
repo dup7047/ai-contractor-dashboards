@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+import { agreementText } from "../../src/data/agreement";
+import { buildRiskRegister, extractFindings, findMissingFacts, parseAgreement, recommendedActions } from "../../src/lib/contract";
+import { answerQuestion, QA_SUGGESTIONS } from "../../src/lib/contractQa";
+import { buildObligations } from "../../src/lib/obligations";
+
+const parsed = parseAgreement(agreementText);
+const findings = extractFindings(parsed.clauses);
+
+test("parses sections and clauses", () => {
+  expect(parsed.sections.length).toBe(14);
+  expect(parsed.clauses.find((c) => c.id === "8.2")?.text).toContain("$2,500");
+});
+
+test("six findings; every quote is a substring of its clause", () => {
+  expect(findings.map((f) => f.id)).toEqual(["F-COMPLETION", "F-LD", "F-CHANGE", "F-PAYMENT", "F-RETAINAGE", "F-INSURANCE"]);
+  for (const f of findings) for (const s of f.sources) expect(parsed.clauses.find((c) => c.id === s.clauseId)!.text).toContain(s.quote);
+});
+
+test("completion date is 2027-07-03", () => {
+  const f = findings.find((x) => x.id === "F-COMPLETION")!;
+  expect(f.value).toContain("July 3, 2027");
+  expect(f.severity).toBe("deadline");
+  expect(findings.find((x) => x.id === "F-LD")!.severity).toBe("high");
+});
+
+test("missing facts and risk register", () => {
+  expect(findMissingFacts(parsed)).toEqual([
+    "Exhibit C (warranty) is referenced in §9.1 but not included.",
+    "No cap on liquidated damages found.",
+    "No weather or force-majeure time extension clause found.",
+  ]);
+  expect(buildRiskRegister(findings).map((r) => r.id)).toEqual(["F-LD", "F-CHANGE", "F-INSURANCE"]);
+  expect(recommendedActions(findings)).toHaveLength(2);
+});
+
+test("Q&A cites clauses; out-of-scope is not found", () => {
+  for (const q of QA_SUGGESTIONS.slice(0, 5)) {
+    const a = answerQuestion(q, parsed.clauses);
+    expect(a.found).toBe(true);
+    expect(a.citations.length).toBeGreaterThan(0);
+  }
+  expect(answerQuestion(QA_SUGGESTIONS[0], parsed.clauses).text).toContain("July 3, 2027");
+  expect(answerQuestion("Who pays for parking?", parsed.clauses).text).toBe("Not found in the agreement.");
+  const w = answerQuestion("Is there a warranty period?", parsed.clauses);
+  expect(w.text).toContain("Not found in the agreement.");
+  expect(w.text).toContain("Exhibit C is referenced in §9.1 but not included.");
+});
+
+test("obligations", () => {
+  const o = buildObligations(parsed.clauses);
+  const dates = Object.fromEntries(o.map((x) => [x.id, x.date]));
+  expect(dates.commencement).toBe("2027-01-04");
+  expect(dates["insurance-reminder"]).toBe("2027-03-01");
+  expect(dates["insurance-expiry"]).toBe("2027-03-31");
+  expect(dates.completion).toBe("2027-07-03");
+  expect(o.filter((x) => x.id.startsWith("pay-")).map((x) => x.date)).toEqual(["2027-01-25", "2027-02-25", "2027-03-25", "2027-04-25", "2027-05-25", "2027-06-25"]);
+  expect(dates["change-notice"]).toBeNull();
+});
+
+test("agreement without clauses yields nothing", () => {
+  const p = parseAgreement("Just some text.");
+  expect(extractFindings(p.clauses)).toEqual([]);
+  expect(answerQuestion("When must the work be completed?", p.clauses).text).toBe("Not found in the agreement.");
+});

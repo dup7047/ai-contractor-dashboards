@@ -41,8 +41,11 @@ mark.clause-mark { background: #fde68a; color: var(--color-ink); padding: 0 2px;
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Print: only the report area prints (used by the daily report in M3). */
+/* Print: only the daily report area prints. */
 @media print {
   body { background: #fff; }
-  [data-print-hide], [data-testid="sidebar"], [data-testid="demo-banner"] { display: none !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  [data-print-hide] { display: none !important; }
 }

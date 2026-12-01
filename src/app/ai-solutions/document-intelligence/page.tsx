@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ModuleStub } from "@/components/module/ModuleStub";
+import { DocumentsModule } from "@/components/documents/DocumentsModule";
 
 export const metadata: Metadata = { title: "Documents" };
 
 export default function Page() {
-  return <ModuleStub moduleKey="documents" />;
+  return <DocumentsModule />;
 }
