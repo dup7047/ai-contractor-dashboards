@@ -7,7 +7,7 @@ import { LaunchTile, type TileStyle } from "./LaunchTile";
 
 const STYLES: Record<string, TileStyle> = {
   bd: { icon: "target", iconClass: "text-teal-600", tintClass: "bg-teal-50", metricClass: "text-teal-700", subtitle: "Find new construction contracts" },
-  estimation: { icon: "calculator", iconClass: "text-blue-500", tintClass: "bg-blue-50", metricClass: "text-blue-700", subtitle: "Protect profit margins" },
+  estimation: { icon: "calculator", iconClass: "text-blue-500", tintClass: "bg-blue-50", metricClass: "text-blue-700", subtitle: "Build accurate bid prices" },
   pm: { icon: "hardhat", iconClass: "text-orange-500", tintClass: "bg-orange-50", metricClass: "text-amber-800", subtitle: "Monitor construction activities" },
   documents: { icon: "shield", iconClass: "text-purple-500", tintClass: "bg-purple-50", metricClass: "text-purple-700", subtitle: "Protect your business" },
   assistant: { icon: "headset", iconClass: "text-emerald-500", tintClass: "bg-emerald-50", metricClass: "text-emerald-800", subtitle: "Automate communications" },

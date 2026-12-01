@@ -2,7 +2,7 @@ import { test, expect } from "./helpers";
 
 const TILES: [string, string, string, string, string][] = [
   ["bd", "Find new construction contracts", "7 qualified opportunities", "/ai-solutions/business-development", "Opportunity pipeline"],
-  ["estimation", "Protect profit margins", "$575,000 draft bid", "/ai-solutions/estimation", "Estimate workspace"],
+  ["estimation", "Build accurate bid prices", "$575,000 draft bid", "/ai-solutions/estimation", "Estimate workspace"],
   ["pm", "Monitor construction activities", "8 active projects", "/ai-solutions/project-management", "Project command center"],
   ["documents", "Protect your business", "3 risks identified", "/ai-solutions/document-intelligence", "Contract intelligence"],
   ["assistant", "Automate communications", "4 new customer leads", "/ai-solutions/executive-assistant", "Receptionist workspace"],
