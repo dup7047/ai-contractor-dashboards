@@ -10,12 +10,12 @@ import type { ProjectId } from "@/state/types";
 import { Gantt, effectiveDates, groupOf } from "./Gantt";
 import { BarChartIcon, CalendarIcon, CameraIcon, ExternalIcon, FileTextIcon, SettingsIcon } from "./icons";
 
-const NAV: { label: string; href: string; Icon: typeof CameraIcon }[] = [
-  { label: "Site cameras", href: "#site-photos", Icon: CameraIcon },
-  { label: "Schedule", href: "#schedule", Icon: CalendarIcon },
-  { label: "Daily report", href: "#daily-report", Icon: FileTextIcon },
-  { label: "Reports", href: "#alerts", Icon: BarChartIcon },
-  { label: "Settings", href: "#task-queue", Icon: SettingsIcon },
+const NAV: { id: string; label: string; href: string; Icon: typeof CameraIcon }[] = [
+  { id: "site-cameras", label: "Site photos", href: "#site-photos", Icon: CameraIcon },
+  { id: "schedule", label: "Schedule", href: "#schedule", Icon: CalendarIcon },
+  { id: "daily-report", label: "Daily report", href: "#daily-report", Icon: FileTextIcon },
+  { id: "reports", label: "AI alerts", href: "#alerts", Icon: BarChartIcon },
+  { id: "settings", label: "Task queue", href: "#task-queue", Icon: SettingsIcon },
 ];
 
 const TABS = [
@@ -39,9 +39,9 @@ export function ScheduleApp() {
     dispatch({ type: "PM_PATCH", projectId: pid, patch: { delayEdits: { ...delayEdits, [id]: Math.max(0, Math.min(60, Math.round(v) || 0)) } } });
   const [sel, setSel] = useState("drywall");
   const [tab, setTab] = useState("am");
-  const [navKey, setNavKey] = useState("Schedule");
+  const [navKey, setNavKey] = useState("schedule");
   useEffect(() => {
-    const sync = () => { const n = NAV.find((x) => x.href === window.location.hash); if (n) setNavKey(n.label); };
+    const sync = () => { const n = NAV.find((x) => x.href === window.location.hash); if (n) setNavKey(n.id); };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -75,17 +75,18 @@ export function ScheduleApp() {
               className="pm-focus w-full rounded-lg border border-white/15 bg-[#3a3f48] px-2 py-1.5 text-xs font-medium text-white"
             >
               {projects.filter((p) => p.selectable).map((p) => (
-                <option key={p.id} value={p.id}>{p.id} · {p.name}</option>
+                <option key={p.id} value={p.id}>{p.id}</option>
               ))}
             </select>
+            <p data-testid="pm-project-name" className="mt-1.5 break-words text-xs font-medium leading-snug text-slate-100">{proj?.name}</p>
           </div>
           <ul className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
-            {NAV.map(({ label, href, Icon }) => { const active = navKey === label; return (
-              <li key={label} className="shrink-0">
+            {NAV.map(({ id, label, href, Icon }) => { const active = navKey === id; return (
+              <li key={id} className="shrink-0">
                 <a
                   href={href}
-                  data-testid={`pm-nav-${label.toLowerCase().replace(/\s+/g, "-")}`}
-                  onClick={(e) => go(e, label, href)}
+                  data-testid={`pm-nav-${id}`}
+                  onClick={(e) => go(e, id, href)}
                   aria-current={active ? "page" : undefined}
                   className={`pm-focus flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition ${active ? "bg-[#14181f] text-amber-300" : "text-slate-200 hover:bg-white/10"}`}
                 >

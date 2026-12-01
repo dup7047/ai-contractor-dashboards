@@ -57,7 +57,7 @@ export function ProjectsModule() {
     }
   }, [pm.report]);
 
-  const report = pm.report ?? parseSiteNote(pm.siteNote);
+  const report = pm.report;
 
   const generate = () => {
     generated.current = true;
@@ -65,8 +65,9 @@ export function ProjectsModule() {
   };
   const label = `${project.id} · ${project.name}`;
   const assign = (assignee: string) => {
-    const action = report.fields.recommendedAction.value;
+    const action = report?.fields.recommendedAction.value;
     const title = action && action !== "Unknown" ? action : "Review today's site report and confirm follow-ups";
+    if (pm.tasks.some((t) => t.status === "draft" && t.title === title && t.assignee === assignee)) return;
     const n = pm.tasks.length + 1;
     patch({ tasks: [...pm.tasks, { id: `T-${n}`, title, assignee, due: addDays(DEMO_TODAY, 2), status: "draft" }] });
   };
@@ -99,7 +100,7 @@ export function ProjectsModule() {
           <div className="mb-2"><SimulatedBadge /></div>
           <div className="space-y-2 text-sm text-slate-800">
             <p>{FINDING[id]}</p>
-            {report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {report.fields.recommendedAction.value}</p>}
+            {report && report.fields.recommendedAction.value !== "Unknown" && <p>Latest report: {report.fields.recommendedAction.value}</p>}
           </div>
         </Card>
       </div>
@@ -112,7 +113,7 @@ export function ProjectsModule() {
             <DailyReport
               report={report}
               projectLabel={label}
-              onDownload={() => downloadText(`atlas-${id}-daily-report-${DEMO_TODAY}.txt`, reportToText(report, id, project.name))}
+              onDownload={() => report && downloadText(`atlas-${id}-daily-report-${DEMO_TODAY}.txt`, reportToText(report, id, project.name))}
             />
           </div>
         </div>
