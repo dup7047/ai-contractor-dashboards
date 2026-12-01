@@ -2,7 +2,7 @@ import type { Risk } from "@/data/types";
 
 export function RiskDetail({ risk }: { risk: Risk | null }) {
   return (
-    <div data-testid="risk-detail" aria-live="polite" className="rounded-lg border border-border bg-surface p-3 text-sm">
+    <div data-testid="risk-detail" aria-live="polite" className="rounded-xl border border-[#e5e7eb] bg-slate-50 p-3 text-sm">
       {!risk ? (
         <p className="text-muted">Select “Inspect” on a risk to see evidence, affected tasks and the suggested action.</p>
       ) : (

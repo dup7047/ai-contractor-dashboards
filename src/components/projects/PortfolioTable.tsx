@@ -6,10 +6,10 @@ import { formatDate } from "@/lib/demoDate";
 export function PortfolioTable({ activeId }: { activeId: string }) {
   return (
     <ScrollRegion label="Portfolio table">
-      <table data-testid="portfolio-table" className="w-full min-w-[640px] text-left text-sm">
+      <table data-testid="portfolio-table" className="pm-table w-full min-w-[640px] text-left text-sm">
         <caption className="sr-only">Active jobs portfolio</caption>
         <thead>
-          <tr className="border-b border-border text-xs text-muted">
+          <tr className="border-b border-[#e5e7eb] bg-slate-50 pm-th">
             <th scope="col" className="px-3 py-2">Name</th>
             <th scope="col" className="px-3 py-2">Phase</th>
             <th scope="col" className="px-3 py-2 text-right">% complete</th>
@@ -19,7 +19,7 @@ export function PortfolioTable({ activeId }: { activeId: string }) {
         </thead>
         <tbody>
           {projects.map((p) => (
-            <tr key={p.id} className={`border-b border-border ${p.id === activeId ? "bg-teal-50" : ""}`}>
+            <tr key={p.id} className={`border-b border-[#eef0f3] ${p.id === activeId ? "bg-teal-50" : ""}`}>
               <th scope="row" className="px-3 py-2 font-medium text-ink">
                 {p.id} · {p.name}
                 {p.id === activeId && <span className="ml-1 text-xs text-muted">(active)</span>}

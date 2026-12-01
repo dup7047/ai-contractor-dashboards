@@ -16,7 +16,7 @@ export function TaskQueue({ tasks, dueDate, onAssign, onApprove }: { tasks: Task
     <div data-testid="task-queue" className="flex flex-col gap-3">
       <ul className="flex flex-col gap-2">
         {tasks.map((t) => (
-          <li key={t.id} data-testid={`task-${t.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card p-3 text-sm">
+          <li key={t.id} data-testid={`task-${t.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e5e7eb] bg-white p-3 text-sm shadow-sm transition hover:shadow-md">
             <div>
               <p className="font-semibold text-ink">{t.title}</p>
               <p className="text-xs text-muted">{t.assignee} · due {formatDate(t.due)}</p>

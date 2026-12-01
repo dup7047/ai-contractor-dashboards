@@ -4,10 +4,10 @@ import { subcontractors } from "@/data/subcontractors";
 export function SubcontractorTable() {
   return (
     <ScrollRegion label="Subcontractor assignments (scrollable)">
-      <table data-testid="subcontractor-table" className="w-full min-w-[620px] text-left text-sm">
+      <table data-testid="subcontractor-table" className="pm-table w-full min-w-[620px] text-left text-sm">
         <caption className="sr-only">Subcontractor assignments</caption>
         <thead>
-          <tr className="border-b border-border text-xs text-muted">
+          <tr className="border-b border-[#e5e7eb] bg-slate-50 pm-th">
             <th scope="col" className="px-3 py-2">Trade</th>
             <th scope="col" className="px-3 py-2">Company</th>
             <th scope="col" className="px-3 py-2 text-right">Crew</th>
@@ -17,7 +17,7 @@ export function SubcontractorTable() {
         </thead>
         <tbody>
           {subcontractors.map((s) => (
-            <tr key={s.id} className="border-b border-border">
+            <tr key={s.id} className="border-b border-[#eef0f3]">
               <th scope="row" className="px-3 py-2 font-medium text-ink">{s.trade}</th>
               <td className="px-3 py-2">{s.company}</td>
               <td className="px-3 py-2 text-right tabular-nums">{s.crew}</td>

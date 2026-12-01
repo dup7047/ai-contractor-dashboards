@@ -8,7 +8,7 @@ export function RiskList({ risks, reviewed, inspectedId, onInspect, onReview }: 
       {risks.map((r) => {
         const done = reviewed.includes(r.id);
         return (
-          <li key={r.id} data-testid={`risk-item-${r.id}`} className={`rounded-lg border p-3 ${inspectedId === r.id ? "border-teal-700 bg-teal-50" : "border-border bg-card"}`}>
+          <li key={r.id} data-testid={`risk-item-${r.id}`} className={`rounded-xl border p-3 shadow-sm transition ${inspectedId === r.id ? "border-teal-700 bg-teal-50" : "border-[#e5e7eb] bg-white hover:shadow-md"}`}>
             <div className="flex flex-wrap items-center gap-2">
               <StatusPill tone={r.severity === "high" ? "danger" : "warn"}>{r.severity === "high" ? "High" : "Medium"}</StatusPill>
               <span className="text-sm font-semibold text-ink">{r.title}</span>
