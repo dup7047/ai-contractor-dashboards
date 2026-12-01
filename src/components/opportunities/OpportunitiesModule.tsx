@@ -140,7 +140,7 @@ export function OpportunitiesModule() {
               items={[
                 { key: "qualified", value: summary.qualified, label: "qualified", sub: rejectedHigh > 0 ? `fit score 85% or higher, excluding ${rejectedHigh} rejected` : "fit score 85% or higher" },
                 { key: "discovered", value: summary.discovered, label: "discovered", sub: "opportunities in the current view" },
-                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: "sum of listed bids" },
+                { key: "pipeline", value: formatCompactCurrency(summary.pipeline), label: "pipeline", sub: inboundCount > 0 ? `sum of listed bids, incl. ${inboundCount} inbound from EA` : "sum of listed bids" },
                 { key: "cycle", value: results.length ? `${avgDays} days` : "—", label: "avg to bid", sub: "until the bid deadline" },
               ]}
             />
